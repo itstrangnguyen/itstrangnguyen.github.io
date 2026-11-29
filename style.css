@@ -208,6 +208,15 @@ section + section,section.divided{border-top:1px solid var(--line);}
 }
 
 .tags{display:flex;flex-wrap:wrap;gap:8px;}
+/* Published date: a small tab hanging from the card's top edge, right side */
+.card{position:relative;}
+.card .card-date{position:absolute;top:-1px;right:24px;padding:5px 10px 6px;font-size:12px;font-weight:500;letter-spacing:0.08em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink-2);background:color-mix(in srgb, var(--brand) 18%, var(--surface-2));border:1px solid color-mix(in srgb, var(--brand) 45%, var(--line));border-top:0;border-radius:0 0 8px 8px;transition:border-color .2s ease;}
+.card:hover .card-date{border-color:var(--accent);}
+/* Room between the tab and the tags below it */
+.card .card-date + .tags{margin-top:13px;}
+.card-feature .feature-grid{margin-top:9px;}
+@media (max-width:760px){ .card-feature .feature-grid{margin-top:17px;} }
+.pub-date{margin:12px 0 0;font-size:14px;color:var(--ink-3);}
 .tag{
   font-size:13px;font-weight:600;color:var(--ink);
   background:var(--surface-2);border-radius:10px;padding:5px 12px;
