@@ -42,7 +42,10 @@
         <div>
           <p class="eyebrow">Email QA · Claude skill · HubSpot</p>
           <h1>Campaign QA skill: check every email before it goes out</h1>
-          <p class="lead">A Claude skill that compares each email's code with its brief and returns one report: every issue, how serious it is and how to fix it. It never sends anything. A person approves every fix.</p>
+          <p class="lead">A Claude skill that checks each email's code against its brief and returns one report: every issue, its severity and a fix. It never sends anything. A person approves every fix.</p>
+          <div class="actions qa-hero-actions">
+            <a class="btn btn-ghost" href="https://github.com/itstrangnguyen/campaign-qa-skill" target="_blank" rel="noopener">View the skill on GitHub</a>
+          </div>
           <p class="pub-date">Published November 2026</p>
         </div>
         <!-- Decorative: a preview of the report, with real rows from the round 2 test -->
@@ -60,23 +63,19 @@
       </div>
       <dl class="meta meta-fit">
         <div><dt>Role</dt><dd>Solo</dd></div>
-        <div><dt>Context</dt><dd>Self-initiated, built on my Fit &amp; Frisch emails</dd></div>
+        <div><dt>Context</dt><dd>Self-initiated</dd></div>
         <div><dt>Time</dt><dd>2 days</dd></div>
         <div><dt>Tools</dt><dd>Claude, HubSpot</dd></div>
+        <div><dt>Result</dt><dd>27/27 errors caught, 0 false flags</dd></div>
       </dl>
-      <p class="ff-about"><strong>About this project:</strong> Fit &amp; Frisch is a fictional brand from my <a href="fit-frisch">earlier case study</a>. Every error in the test emails was planted on purpose: by me in round 1, by a classmate in round 2. The skill reads files only. It has no access to HubSpot and can’t send.</p>
-      <div class="actions qa-actions qa-hero-actions">
-        <a class="btn btn-ghost" href="https://github.com/itstrangnguyen/campaign-qa-skill" target="_blank" rel="noopener">View the skill on GitHub</a>
-      </div>
+      <p class="ff-about"><strong>About this project:</strong> Fit &amp; Frisch is a fictional brand from my <a href="fit-frisch">earlier case study</a>. All test errors were planted on purpose: by me in round 1, by a classmate in round 2. The skill reads files only and has no access to HubSpot. The skill, round 1 test set and results are on GitHub under the MIT license.</p>
       <nav class="subnav ff-subnav" aria-label="On this page">
         <a href="#problem">01 · The problem</a>
         <a href="#how">02 · How it works</a>
         <a href="#checklist">03 · The checklist</a>
-        <a href="#testing">04 · How I tested it</a>
-        <a href="#results">05 · Results</a>
-        <a href="#fixes">06 · What the tests changed</a>
-        <a href="#process">How I built it</a>
-        <a href="#production">What I’d change</a>
+        <a href="#testing">04 · Tests and results</a>
+        <a href="#fixes">05 · What the tests changed</a>
+        <a href="#next">06 · Limits and next steps</a>
       </nav>
     </div>
   </div>
@@ -86,8 +85,8 @@
     <div class="wrap two-col">
       <div><h2>The problem</h2></div>
       <div>
-        <p>Before a campaign goes out, someone checks every email by hand: open the preview, click each link, compare the copy with the brief. I did this for every send at Studydrive, and with agency partners during a template migration at Spark Networks.</p>
-        <p>The errors that slip through sit in parts the preview doesn’t show: the preheader, image alt text, the tracking tags on a link. A checklist helps, but a person still has to read hundreds of lines of code to apply it.</p>
+        <p>Before a send, someone checks every email by hand: preview it, click each link, compare the copy with the brief. I did this for every send at Studydrive and during a template migration at Spark Networks.</p>
+        <p>Errors slip through where the preview doesn’t show them: the preheader, image alt text, the tracking tags on a link.</p>
         <p><strong>My question:</strong> can a Claude skill apply the checklist to the code the same way every time, while a person keeps the decision?</p>
         <details>
           <summary>Terms on this page</summary>
@@ -114,17 +113,17 @@
       <div class="two-col">
         <div><h3>Six steps</h3></div>
         <ol class="steps">
-          <li><div><strong>Upload</strong><span>Upload the email files (HTML) and the brief sheet (CSV) in a Claude chat and type <code>/campaign-qa</code>.</span></div></li>
-          <li><div><strong>Match</strong><span>The skill matches each email to its brief row by the email ID in the file name: <code>FF08_B.html</code> → row FF08. If a file matches no row, it asks.</span></div></li>
-          <li><div><strong>List everything</strong><span>A script lists every link, image, personalization tag, the subject, the preheader and the body text, and measures lengths and file size.</span></div></li>
-          <li><div><strong>Check</strong><span>The skill runs 42 checks against that list and the brief row. Every issue must quote the exact line of code.</span></div></li>
-          <li><div><strong>Report</strong><span>One Excel file. A Summary tab with one row per email and a verdict (“Not ready to send” or “Ready after review”), and an Issues tab with every issue, its severity, owner and suggested fix.</span></div></li>
-          <li><div><strong>Decide</strong><span>A person reads the report, fixes the emails and does a test send. The skill never edits or sends anything.</span></div></li>
+          <li><div><strong>Upload</strong><span>The emails (HTML) and the brief sheet (CSV) in a Claude chat, then <code>/campaign-qa</code>.</span></div></li>
+          <li><div><strong>Match</strong><span>Each email to its brief row by ID: <code>FF08_B.html</code> → FF08. No match, it asks.</span></div></li>
+          <li><div><strong>List everything</strong><span>A script extracts links, images, personalization tags, subject, preheader and body, and measures lengths and file size.</span></div></li>
+          <li><div><strong>Check</strong><span>42 checks against that list and the brief. Every issue quotes the exact line.</span></div></li>
+          <li><div><strong>Report</strong><span>One Excel file: a verdict per email, then every issue with its severity, owner and fix.</span></div></li>
+          <li><div><strong>Decide</strong><span>A person fixes the emails and does a test send. The skill never edits or sends.</span></div></li>
         </ol>
       </div>
 
       <h3 class="qa-sub">One row from the report</h3>
-      <p class="sub-intro">From the round 2 test. The skill quotes the line, compares it with the approved copy in the brief and names the risk.</p>
+      <p class="sub-intro">From round 2: the skill quotes the line, compares it with the brief and names the risk.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Email</th><th>Check</th><th>Location</th><th>Issue</th><th>Severity</th><th>Owner</th><th>Suggested fix</th></tr></thead>
@@ -133,10 +132,10 @@
               <td>FF08_A</td>
               <td><strong>I4</strong></td>
               <td>Line 142: “You signed up a week ago and haven’t placed your first order yet.”</td>
-              <td>Body copy differs from the brief. Approved: “Your first order was a week ago.” The audience has exactly one order, so the sentence is false for everyone who gets it.</td>
+              <td>Differs from the approved copy. The audience has exactly one order, so the sentence is false for everyone.</td>
               <td><span class="qa-sev sev-major">Major</span></td>
               <td>Content</td>
-              <td>Replace the first sentence with “Your first order was a week ago.”</td>
+              <td>Use the approved sentence: “Your first order was a week ago.”</td>
             </tr>
           </tbody>
         </table>
@@ -145,8 +144,8 @@
       <div class="two-col qa-brief">
         <div><h3>The brief sheet</h3></div>
         <div>
-          <p>The skill can only compare what it has. Each email gets one row with 20 columns: campaign ID, audience, subject, preheader, approved body copy, code, button links, UTM values, required blocks and approved exceptions. One upload covers a whole campaign.</p>
-          <p>The approved body copy column mirrors a real content sheet, where the copywriter hands over the final text. The exceptions column stops false alarms: FF07’s two feedback buttons carry different UTM values on purpose, and the brief says so, so the skill doesn’t flag them.</p>
+          <p>One row per email: subject, preheader, approved copy, code, links, UTM values, required blocks and approved exceptions. One upload covers a whole campaign.</p>
+          <p>Exceptions stop false alarms: FF07’s two buttons carry different UTM values on purpose, so the skill doesn’t flag them.</p>
           <div class="actions qa-actions">
             <a class="btn btn-ghost" href="https://github.com/itstrangnguyen/campaign-qa-skill/blob/main/examples/brief-sheet-example.csv" target="_blank" rel="noopener">Brief sheet example (CSV)</a>
             <a class="btn btn-ghost" href="https://github.com/itstrangnguyen/campaign-qa-skill/raw/main/examples/report-example.xlsx">Report example (Excel)</a>
@@ -160,22 +159,22 @@
   <section id="checklist">
     <div class="wrap">
       <h2>The checklist</h2>
-      <p class="section-intro">42 checks in seven groups, from my own QA routine and German email rules. Each check has an ID, so a test can score whether the skill picked the right one.</p>
+      <p class="section-intro">42 checks in seven groups, from my own QA routine and German email rules. Each has an ID, so tests can score whether the right one fired.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Group</th><th>Checks</th><th>Examples</th></tr></thead>
           <tbody>
-            <tr><td><strong>A</strong> Links</td><td>10</td><td>Empty or “#” links, http instead of https, missing or wrong UTM tags, a button that opens another page than the brief says</td></tr>
+            <tr><td><strong>A</strong> Links</td><td>10</td><td>Empty links, http instead of https, missing or wrong UTM tags, a button to the wrong page</td></tr>
             <tr><td><strong>B</strong> Personalization</td><td>5</td><td>Tags without a fallback, unclosed tags, test names like “Hi Max”</td></tr>
             <tr><td><strong>C</strong> Images</td><td>7</td><td>Missing alt text, alt text that is a file name or names the wrong product, missing width</td></tr>
             <tr><td><strong>D</strong> Subject and preheader</td><td>6</td><td>Wrong offer or date, a preheader that repeats the subject, length limits</td></tr>
             <tr><td><strong>E</strong> Consent and legal</td><td>6</td><td>Unsubscribe link, imprint, privacy link, terms link for a voucher</td></tr>
-            <tr><td><strong>H</strong> Technical</td><td>3</td><td>“Lorem ipsum” left in, file over 100 KB (Gmail cuts the email, footer included), missing language tag</td></tr>
+            <tr><td><strong>H</strong> Technical</td><td>3</td><td>“Lorem ipsum” left in, file over 100 KB (Gmail clips it), missing language tag</td></tr>
             <tr><td><strong>I</strong> Brief match</td><td>5</td><td>Code, button link, deadline or body copy that differs from the brief</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">Group F (claims) stays empty. Rules for price, health or finance claims differ by company, so I add them when I tailor the skill to one. I dropped a group for AI labels (G): whether a marketing email needs one is a company policy decision.</p>
+      <p class="note">Group F (claims) stays empty: claim rules differ by company. I dropped G (AI labels): that’s a company policy call.</p>
 
       <div class="two-col qa-brief">
         <div><h3>Three severities</h3></div>
@@ -190,12 +189,12 @@
         <div><h3>Rules the skill follows</h3></div>
         <div>
           <ul class="ff-prod">
-            <li>Never send, schedule or edit anything. Fixes are suggestions in the report.</li>
-            <li>Quote the exact line for every issue. No quote, no issue.</li>
-            <li>If it can’t verify something, list it under “Not checked” instead of guessing.</li>
-            <li>One problem, one issue, filed under the most specific check.</li>
-            <li>Measure lengths and file size with code, not by eye.</li>
-            <li>Don’t flag what the brief approves in writing.</li>
+            <li>Never send, schedule or edit. Fixes are suggestions.</li>
+            <li>No quoted line, no issue.</li>
+            <li>Can’t verify it? List it under “Not checked”, don’t guess.</li>
+            <li>One problem, one issue, under the most specific check.</li>
+            <li>Measure lengths and file size with code.</li>
+            <li>Don’t flag what the brief approves.</li>
           </ul>
           <div class="actions qa-actions">
             <a class="btn btn-ghost" href="https://github.com/itstrangnguyen/campaign-qa-skill/blob/main/campaign-qa/SKILL.md" target="_blank" rel="noopener">Read the full skill on GitHub</a>
@@ -205,31 +204,26 @@
     </div>
   </section>
 
-  <!-- ================= 5. TESTING ================= -->
+  <!-- ================= 5. TESTS AND RESULTS ================= -->
   <section id="testing">
     <div class="wrap">
-      <h2>How I tested it</h2>
-      <p class="section-intro">Seven Fit &amp; Frisch emails. I left out the two transactional emails (sign-up confirmation, order confirmation): they follow other rules. First I fixed the existing issues in the originals, so each test email holds only the planted errors.</p>
+      <h2>Tests and results</h2>
+      <p class="section-intro">Seven Fit &amp; Frisch marketing emails, cleaned first so each test email holds only the planted errors.</p>
       <div class="boxes qa-rounds">
         <div class="box">
           <p class="label">Round 1 · My errors</p>
           <p class="ff-big"><b>7</b><span>emails</span><b>21</b><span>errors</span><b>3</b><span>traps</span></p>
-          <p>I planted 3 errors per email, each matching one check, and logged them in an answer key. A trap looks wrong but is correct, e.g. two buttons with different UTM values that the brief approves. A flagged trap counts as a false flag.</p>
+          <p>3 errors per email, logged in an answer key. Traps look wrong but are correct; flagging one counts as a false flag.</p>
         </div>
         <div class="box">
           <p class="label">Round 2 · Blind test</p>
           <p class="ff-big"><b>6</b><span>emails</span><b>6</b><span>errors</span></p>
-          <p>A classmate, Duy, got the clean emails, no checklist, and planted one error per copy. I checked the 6 emails by hand first and timed it. Then I ran the skill on the same files.</p>
+          <p>A classmate, Duy, planted one error per email without seeing the checklist. I checked them by hand first, timed, then ran the skill.</p>
         </div>
       </div>
-      <p class="note">Round 1 is the easy test: I wrote both the errors and the rules. Round 2 shows what the skill does with errors it wasn’t written for. Each run happened in a new chat, so the skill never saw an answer key.</p>
-    </div>
-  </section>
+      <p class="note">Round 1 is the easy test: I wrote both errors and rules. Round 2 tests errors the skill wasn’t written for. Every run used a new chat, with no answer key.</p>
 
-  <!-- ================= 6. RESULTS ================= -->
-  <section id="results">
-    <div class="wrap">
-      <h2>Results</h2>
+      <h3 class="qa-sub" id="results">Results</h3>
       <div class="stats">
         <div class="stat"><div class="num">27 / 27</div><div class="label">Planted errors caught</div><div class="calc">Final version, both rounds</div></div>
         <div class="stat"><div class="num">0</div><div class="label">False flags</div><div class="calc">Final version. First runs: 1 in round 1, 8 in round 2</div></div>
@@ -237,12 +231,8 @@
         <div class="stat"><div class="num">3 of 6</div><div class="label">Errors I found by hand</div><div class="calc">Round 2, same 6 emails</div></div>
       </div>
 
-      <div class="two-col qa-brief">
-        <div><h3>What I missed by hand</h3></div>
-        <div>
-          <p>The three errors I missed sat in the code, not in the preview: the hidden preheader, an image’s alt text and one UTM tag. I read the email the way a recipient does. The skill reads every line.</p>
-        </div>
-      </div>
+      <h3 class="qa-sub">What I missed by hand</h3>
+      <p class="sub-intro">All three sat in code the preview doesn’t show. I read the email like a recipient; the skill reads every line.</p>
 
       <div class="table-wrap">
         <table>
@@ -257,7 +247,7 @@
           </tbody>
         </table>
       </div>
-      <p class="note">A small test set with planted errors and a made-up brand: these numbers show the method works on this set, not a catch rate for live campaigns. The test chats couldn’t reach the landing pages, so the skill listed links as “Not checked”. A click test on a test send stays part of QA.</p>
+      <p class="note">A small, planted test set on a made-up brand: the numbers show the method works, not a catch rate for live campaigns.</p>
     </div>
   </section>
 
@@ -265,80 +255,55 @@
   <section id="fixes">
     <div class="wrap">
       <h2>What the tests changed</h2>
-      <p class="section-intro">After each run, I compared the report with the answer key row by row and changed the rule behind each miss.</p>
+      <p class="section-intro">After each run, I scored the report against the answer key and changed the rule behind each miss.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Version</th><th>What went wrong</th><th>What I changed</th><th>Result</th></tr></thead>
           <tbody>
             <tr>
               <td><strong>v1 → v2</strong></td>
-              <td>Round 1: the skill made up a “claim” check that isn’t in the checklist, filed a wrong UTM value as a brief mismatch, and rated a repeated preheader too high.</td>
-              <td>Only checks from the checklist. One problem goes to the most specific check, with that check’s severity.</td>
-              <td>Rerun of the 3 emails: all 3 fixed.</td>
+              <td>Round 1: made up a check not in the checklist; filed two issues under the wrong check or severity.</td>
+              <td>Only checklist checks, each problem under the most specific one.</td>
+              <td>All 3 fixed on rerun.</td>
             </tr>
             <tr>
               <td><strong>v2 → v3</strong></td>
-              <td>Round 2: no check for copy that contradicts the audience, or for alt text that names the wrong product. 8 extra flags: the made-up imprint, and a subject length judged differently than in round 1.</td>
-              <td>An approved body copy column in the brief, compared block by block. A new alt-text check (C7). Subject length as a fixed limit. The made-up imprint as an approved exception.</td>
-              <td>Round 2: 6 of 6 under the right checks, 0 extra flags. Round 1 rerun: 21 of 21, 0 false flags.</td>
+              <td>Round 2: no check for copy that contradicts the audience or wrong-product alt text. 8 extra flags.</td>
+              <td>Approved-copy column in the brief, new check C7, fixed subject limit, the made-up imprint as an approved exception.</td>
+              <td>Round 2: 6/6, 0 extra flags. Round 1: 21/21, 0 false flags.</td>
             </tr>
             <tr>
               <td><strong>v3 → v4</strong></td>
-              <td>The same 27-character preheader was flagged by v1 and v2, but not by v3.</td>
-              <td>Measure subject, preheader and file size with code.</td>
-              <td>Rerun: flagged, with “27 characters” in the report.</td>
+              <td>A 27-character preheader flagged by v1 and v2, missed by v3.</td>
+              <td>Lengths and file size measured with code.</td>
+              <td>Flagged again, with the exact count.</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <blockquote class="qa-takeaway">Rules with a number, like lengths and sizes, belong in code. Rules that need judgment, like “does this copy fit the audience?”, stay with the model, backed by a brief to compare against.</blockquote>
+      <blockquote class="qa-takeaway">Rules with a number belong in code. Rules that need judgment, like “does this copy fit the audience?”, stay with the model, backed by a brief.</blockquote>
     </div>
   </section>
 
-  <!-- ================= 8. LIMITS ================= -->
-  <section id="limits">
+  <!-- ================= 8. LIMITS AND NEXT STEPS ================= -->
+  <section id="next">
     <div class="wrap two-col">
-      <div><h2>What it doesn’t check</h2></div>
+      <div><h2>Limits and next steps</h2></div>
       <div>
+        <h3 class="qa-list-h">What it doesn’t check</h3>
         <ul class="ff-prod">
-          <li>How the email looks in Outlook, Gmail or on a phone. That needs a test send or a rendering tool.</li>
-          <li>Whether links load. In my test chats the network was blocked, so the skill listed links under “Not checked”.</li>
-          <li>Settings stored in HubSpot, not in the code: fallback values set in the editor, the audience list, consent records.</li>
-          <li>Whether a claim is legal. The skill can flag one; a person decides.</li>
+          <li>How the email renders in Outlook, Gmail or on a phone: that needs a test send.</li>
+          <li>Whether links load: blocked in my test chats, so listed as “Not checked”.</li>
+          <li>Settings stored in HubSpot, not the code: fallback values, audience lists, consent.</li>
+          <li>Whether a claim is legal: the skill can flag it, a person decides.</li>
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 9. PROCESS ================= -->
-  <section id="process">
-    <div class="wrap two-col">
-      <div><h2>How I built it</h2></div>
-      <div>
-        <ol class="steps">
-          <li><div><strong>Checklist</strong><span>I wrote down what I check before a send, from Braze work at Studydrive and template QA at Spark Networks, and turned it into 42 checks with IDs and default severities.</span></div></li>
-          <li><div><strong>Skill</strong><span>I wrote the skill instructions with Claude: the checks, the rules, the report format and a brief template.</span></div></li>
-          <li><div><strong>Test set</strong><span>I fixed the 7 original emails, planted 21 errors and 3 traps, and kept an answer key in a sheet.</span></div></li>
-          <li><div><strong>Brief sheet</strong><span>One row per email, so one upload covers a whole campaign. I added the approved copy column after round 2.</span></div></li>
-          <li><div><strong>Two test rounds</strong><span>Round 1 with my errors, round 2 with a classmate’s, each run in a new chat.</span></div></li>
-          <li><div><strong>Three fixes</strong><span>After each run, I scored the report against the answer key and changed the rule behind each miss.</span></div></li>
-          <li><div><strong>Publish</strong><span>I put the skill, a brief template, the round 1 test set and the results on <a href="https://github.com/itstrangnguyen/campaign-qa-skill" target="_blank" rel="noopener">GitHub</a> under the MIT license, so anyone can install, test or adapt it.</span></div></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 10. PRODUCTION ================= -->
-  <section id="production">
-    <div class="wrap two-col">
-      <div><h2>What I’d change in production</h2></div>
-      <div>
+        <h3 class="qa-list-h">What I’d change in production</h3>
         <ul class="ff-prod">
-          <li>Run the skill before each scheduled send: an n8n workflow pulls the email HTML from the HubSpot or Braze API and posts the summary to Slack.</li>
-          <li>Read the brief from the team’s content sheet, not a CSV export.</li>
-          <li>Run it where it can reach the links, so the broken-link check runs too.</li>
-          <li>Add the company’s claim rules to group F, e.g. risk notices for a finance brand.</li>
-          <li>Track which checks fire most often. They show where the process before QA breaks.</li>
+          <li>Run before each scheduled send: n8n pulls the HTML from the HubSpot or Braze API and posts the summary to Slack.</li>
+          <li>Read the brief from the team’s content sheet, not a CSV.</li>
+          <li>Run with network access, so links get checked too.</li>
+          <li>Add the company’s claim rules to group F.</li>
+          <li>Track which checks fire most: they show where the process breaks.</li>
         </ul>
       </div>
     </div>
@@ -351,7 +316,7 @@
         <strong>AI use</strong>
         <dl class="ai-use-list">
           <div><dt><span class="ai-tag">AI-generated</span></dt><dd>The QA reports: Claude runs the skill on each upload.</dd></div>
-          <div><dt><span class="ai-tag">AI-assisted</span></dt><dd>Skill instructions: drafted with Claude from my checklist; I set the checks, severities and rules and changed them after each test. Round 1 test emails and answer key: built with Claude from my plan. Scoring: Claude compared each report with the answer key; I checked every row.</dd></div>
+          <div><dt><span class="ai-tag">AI-assisted</span></dt><dd>Skill instructions, drafted with Claude from my checklist; I set the checks and rules and revised them after each test. Round 1 test emails and answer key, built with Claude. Scoring: Claude compared reports with the key; I checked every row.</dd></div>
           <div><dt><span class="ai-tag is-none">No AI</span></dt><dd>Round 2 errors (planted by Duy), my manual QA, and the decisions on what to change after each test.</dd></div>
         </dl>
       </div>
@@ -381,11 +346,9 @@
   <a href="#problem"><span class="rail-dot">1</span><span class="rail-label">The problem</span></a>
   <a href="#how"><span class="rail-dot">2</span><span class="rail-label">How it works</span></a>
   <a href="#checklist"><span class="rail-dot">3</span><span class="rail-label">The checklist</span></a>
-  <a href="#testing"><span class="rail-dot">4</span><span class="rail-label">How I tested it</span></a>
-  <a href="#results"><span class="rail-dot">5</span><span class="rail-label">Results</span></a>
-  <a href="#fixes"><span class="rail-dot">6</span><span class="rail-label">What the tests changed</span></a>
-  <a href="#process"><span class="rail-dot rail-dot-sm"></span><span class="rail-label">How I built it</span></a>
-  <a href="#production"><span class="rail-dot rail-dot-sm"></span><span class="rail-label">What I’d change</span></a>
+  <a href="#testing"><span class="rail-dot">4</span><span class="rail-label">Tests and results</span></a>
+  <a href="#fixes"><span class="rail-dot">5</span><span class="rail-label">What the tests changed</span></a>
+  <a href="#next"><span class="rail-dot">6</span><span class="rail-label">Limits and next steps</span></a>
 </nav>
 
 <script src="../script.js"></script>

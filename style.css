@@ -1652,7 +1652,11 @@ td.qa-miss{color:#F3A3A3;}
 }
 @media (prefers-reduced-motion:reduce){ .card-feature:hover .feature-qa .qa-report{transform:none;} }
 .qa-brief + .table-wrap{margin-top:24px;}
-.qa-hero-actions{margin-top:0;margin-bottom:28px;}
+/* Hero: GitHub button right under the lead, published date below it */
+.qa-hero-actions{margin-top:28px;}
+.qa-hero-actions + .pub-date{margin-top:20px;}
+.qa-list-h{margin:0 0 14px;}
+.ff-prod + .qa-list-h{margin-top:40px;}
 /* Home, section 1: the two feature cards side by side, visual on top, text below */
 .feature-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch;}
 .feature-pair .card-feature + .card-feature{margin-top:0;}
