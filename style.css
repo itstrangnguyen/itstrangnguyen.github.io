@@ -27,6 +27,7 @@
 .p-mai{      --brand:#8E9C6A; --accent:#C8D3A0; }   /* sage, mai.premiumlinen (brand #8A8F7A, a bit greener to read as sage on dark) */
 .p-molly{    --brand:#1C5E47; --accent:#5FBF95; }   /* dark green, Molly Mutt */
 .p-fitfrisch{--brand:#C97A2E; --accent:#EC8F45; }   /* pumpkin, Fit & Frisch */
+.p-qa{       --brand:#0E7490; --accent:#5ED3E8; }   /* cyan, Campaign QA skill */
 
 /* ---------- Base ---------- */
 *{box-sizing:border-box;}
@@ -1598,3 +1599,53 @@ blockquote.ff-quote cite{font-size:14px;}
 .ai-tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:2px 10px;border-radius:100px;background:#4A3B10;color:#F7DE9A;border:1px solid #6B5512;white-space:nowrap;}
 .ai-tag.is-none{background:transparent;color:#C9B270;}
 @media (max-width:760px){ .ai-use-list div{grid-template-columns:1fr;gap:4px;} }
+
+/* ==========================================================
+   Campaign QA skill: report preview (home card + page hero), severity pills, page blocks
+   ========================================================== */
+code{font-family:var(--mono);font-size:.88em;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;}
+.qa-report{background:#0F0F11;border:1px solid color-mix(in srgb, var(--brand) 45%, var(--line));border-radius:16px;overflow:hidden;font-size:13px;line-height:1.35;}
+.qa-report-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-3);}
+.qa-report-head b{font-family:var(--mono);font-weight:500;color:var(--ink);margin-right:auto;}
+.qa-tab{padding:2px 10px;border-radius:100px;border:1px solid var(--line);}
+.qa-tab.is-on{color:var(--accent);border-color:color-mix(in srgb, var(--accent) 50%, var(--line));}
+.qa-row{display:grid;grid-template-columns:56px 26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 14px;}
+.qa-row + .qa-row{border-top:1px solid var(--line);}
+.qa-email,.qa-id{font-family:var(--mono);font-size:11.5px;}
+.qa-email{color:var(--ink-3);}
+.qa-id{color:var(--accent);font-weight:600;}
+.qa-text{color:var(--ink-2);}
+.qa-sev{display:inline-block;font-size:11.5px;font-weight:600;line-height:1.4;padding:2px 9px;border-radius:100px;white-space:nowrap;}
+.sev-blocker{background:#3A1717;color:#F3A3A3;border:1px solid #6B2A2A;}
+.sev-major{background:#3A2A12;color:#F2C27A;border:1px solid #6B4E1F;}
+.sev-minor{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);}
+/* Page hero: the preview sits in the art column, in normal flow */
+.hero-art.art-qa{aspect-ratio:auto;}
+.hero-art.art-qa > *{position:relative;}
+.art-qa .qa-report{box-shadow:0 30px 60px rgba(0,0,0,.45);}
+/* Page blocks */
+.qa-sub{margin:48px 0 6px;}
+.qa-brief{margin-top:48px;}
+.qa-actions{margin-top:20px;}
+.qa-actions .btn{font-size:15px;padding:10px 18px;}
+.qa-terms{font-size:15px;}
+.qa-terms dt{padding-top:3px;}
+.qa-terms dd{color:var(--ink-2);}
+.qa-sev-boxes .label{margin-bottom:10px;}
+.qa-sev-boxes p{margin-bottom:6px;}
+.qa-rounds .ff-big{margin-top:4px;}
+.qa-rounds .box p:last-child{color:var(--ink-2);}
+td.qa-miss{color:#F3A3A3;}
+.qa-takeaway{margin-top:28px;}
+/* Home: second feature card under Fit & Frisch, report preview on the right */
+.card-feature + .card-feature{margin-top:28px;}
+.feature-qa .qa-report{font-size:12.5px;}
+.card-feature:hover .feature-qa .qa-report{transform:translateY(-2px);}
+.feature-qa .qa-report{transition:transform .2s ease;}
+@media (max-width:560px){
+  .qa-row{grid-template-columns:24px minmax(0,1fr) auto;}
+  .qa-email{display:none;}
+}
+@media (prefers-reduced-motion:reduce){ .card-feature:hover .feature-qa .qa-report{transform:none;} }
+.qa-brief + .table-wrap{margin-top:24px;}
+.qa-hero-actions{margin-top:0;margin-bottom:28px;}
