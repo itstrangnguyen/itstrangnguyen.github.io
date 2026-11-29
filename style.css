@@ -1653,3 +1653,19 @@ td.qa-miss{color:#F3A3A3;}
 @media (prefers-reduced-motion:reduce){ .card-feature:hover .feature-qa .qa-report{transform:none;} }
 .qa-brief + .table-wrap{margin-top:24px;}
 .qa-hero-actions{margin-top:0;margin-bottom:28px;}
+/* Home, section 1: the two feature cards side by side, visual on top, text below */
+.feature-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch;}
+.feature-pair .card-feature + .card-feature{margin-top:0;}
+.feature-pair .feature-grid{grid-template-columns:1fr;gap:26px;align-items:start;}
+.feature-pair .feature-grid > :last-child{order:-1;}
+.feature-pair .card-feature h3{font-size:28px;}
+.feature-pair .card-feature::after{margin-top:auto;}
+/* Same visual height in both cards so titles and text line up across */
+@media (min-width:901px){
+  .feature-pair .feature-grid > :last-child{min-height:var(--fp-visual-h,232px);display:flex;align-items:center;}
+  .feature-pair .feature-qa .qa-report{width:100%;}
+}
+/* Narrower card: drop the email-ID column from the report preview, like on phones */
+.feature-pair .qa-row{grid-template-columns:24px minmax(0,1fr) auto;}
+.feature-pair .qa-email{display:none;}
+@media (max-width:900px){ .feature-pair{grid-template-columns:1fr;} }
