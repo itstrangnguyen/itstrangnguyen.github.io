@@ -2,25 +2,188 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- The home page is home.html. GitHub Pages serves index.html at the site root,
-     so this page forwards visitors (and old /index.html links, e.g. on the CV) to /home. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trang Nguyen — CRM & Marketing Automation</title>
 <meta name="description" content="Portfolio of Trang Nguyen: CRM and marketing automation, AI-assisted content, paid social and strategy work from the DCI AI Digital Marketing Manager training.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trang Nguyen">
 <meta property="og:title" content="Trang Nguyen — CRM & Marketing Automation">
 <meta property="og:description" content="Portfolio of Trang Nguyen: CRM and marketing automation, AI-assisted content, paid social and strategy work from the DCI AI Digital Marketing Manager training.">
-<meta property="og:url" content="https://itstrangnguyen.github.io/home">
+<meta property="og:url" content="https://itstrangnguyen.github.io/">
 <meta property="og:image" content="https://itstrangnguyen.github.io/assets/images/share/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://itstrangnguyen.github.io/home">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta http-equiv="refresh" content="0; url=home">
-<script>location.replace('home' + location.hash);</script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<p><a href="home">Go to the home page</a></p>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="./">Trang Nguyen</a>
+    <nav class="site-nav pill-group" aria-label="Main">
+      <a href="#projects" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>Work</a>
+      <a href="about-me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>About</a>
+      <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Berlin · Open to English-speaking roles</p>
+      <h1>CRM / Marketing Automation Manager,<br>now building with n8n, Make.com and AI</h1>
+      <p class="lead">Four years in CRM, building lifecycle campaigns in Braze at Studydrive and Spark Networks. Since April 2026, AI Digital Marketing Manager training at DCI, building automation with n8n, Make.com and Manychat, developing social media strategy, and creating AI-assisted content.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projects">See all projects</a>
+        <a class="btn btn-ghost" href="assets/cv/CV_TrangNguyen.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CRM & MARKETING AUTOMATION (featured) ================= -->
+  <section id="projects">
+    <div class="wrap">
+      <p class="eyebrow">Section 1</p>
+      <h2>CRM & Marketing Automation</h2>
+      <p class="section-intro">How I plan, build and test CRM campaigns.</p>
+
+      <a class="card card-feature p-fitfrisch" href="projects/fit-frisch">
+        <span class="card-date">Nov. 2026</span>
+        <div class="feature-grid">
+          <div class="feature-text">
+            <div class="tags"><span class="tag">HubSpot</span><span class="tag">Email journey</span><span class="tag">Landing page</span></div>
+            <h3>Fit & Frisch</h3>
+            <p>A landing page collects sign-ups for a fictional Berlin lunch brand. A HubSpot email journey turns them into first and repeat orders.</p>
+            <p class="feature-facts"><span><b>9</b> emails</span><span><b>2</b> workflows</span><span><b>4</b> tested paths</span></p>
+            <span class="card-meta">Solo, ~5 days</span>
+          </div>
+          <div class="feature-path" aria-hidden="true">
+            <span class="fp-step"><img src="assets/images/fitfrisch/thumbs/ff01.jpg" alt="" width="360" height="432" loading="lazy"><small><b>1</b>Confirm</small></span>
+            <span class="fp-arrow"></span>
+            <span class="fp-step"><img src="assets/images/fitfrisch/thumbs/ff02.jpg" alt="" width="360" height="432" loading="lazy"><small><b>2</b>Code + reminders</small></span>
+            <span class="fp-arrow"></span>
+            <span class="fp-step"><img src="assets/images/fitfrisch/thumbs/ff06.jpg" alt="" width="360" height="432" loading="lazy"><small><b>3</b>First order</small></span>
+            <span class="fp-arrow"></span>
+            <span class="fp-step"><img src="assets/images/fitfrisch/thumbs/ff08.jpg" alt="" width="360" height="432" loading="lazy"><small><b>✓</b>Order again</small></span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= AUTOMATION ================= -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Section 2</p>
+      <h2>Automation</h2>
+      <p class="section-intro">Workflows I built and tested myself, from trigger to output.</p>
+
+      <div class="cards">
+
+        <a class="card p-feedback" href="projects/feedback-classifier">
+          <span class="card-date">Oct. 2026</span>
+          <div class="tags"><span class="tag">n8n</span><span class="tag">Gemini</span></div>
+          <h3>Automated Feedback Classifier</h3>
+          <p>Classifies customer feedback by sentiment and category, then posts it to Slack.</p>
+          <span class="card-meta">Solo, ~2 days</span>
+        </a>
+
+        <a class="card p-mai" href="projects/mai-premiumlinen#content-cockpit">
+          <span class="card-date">Oct. 2026</span>
+          <div class="tags"><span class="tag">Make.com</span><span class="tag">Gemini</span></div>
+          <h3>Content Cockpit</h3>
+          <p>Turns a raw content idea in a sheet into a classified backlog row: format, platform, pillar, funnel phase.</p>
+          <span class="card-meta">Solo · part of mai.premiumlinen</span>
+        </a>
+
+        <a class="card p-mai" href="projects/mai-premiumlinen#dm-funnel">
+          <span class="card-date">Oct. 2026</span>
+          <div class="tags"><span class="tag">Manychat</span><span class="tag">Instagram</span></div>
+          <h3>Comment-to-DM Funnel</h3>
+          <p>A comment with a keyword triggers a public reply and a two-step DM with the sale link.</p>
+          <span class="card-meta">Solo · part of mai.premiumlinen</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STRATEGY & CAMPAIGNS ================= -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Section 3</p>
+      <h2>Strategy & Campaigns</h2>
+      <p class="section-intro">Campaign strategies, ad plans, assets and landing pages, with the AI prompts behind them and how I revised them.</p>
+
+      <div class="cards">
+
+        <a class="card p-mai" href="projects/mai-premiumlinen">
+          <span class="card-date">Oct. 2026</span>
+          <div class="tags"><span class="tag">Social media</span><span class="tag">AI creative</span></div>
+          <h3>mai.premiumlinen</h3>
+          <p>Social media strategy, 14-day content plan, two automations and AI-assisted content for a one-person linen brand in Saigon.</p>
+          <span class="card-meta">Solo, ~10 days</span>
+        </a>
+
+        <a class="card p-molly" href="projects/molly-mutt">
+          <span class="card-date">Oct. 2026</span>
+          <div class="tags"><span class="tag">Paid Ads</span><span class="tag">AI creative</span></div>
+          <h3>Molly Mutt EU</h3>
+          <div class="card-parts">
+            <p>A €300 Meta Ads strategy for eco-minded dog owners in Germany, built as a team, plus social media assets I made on my own.</p>
+          </div>
+          <span class="card-meta">Team + solo</span>
+        </a>
+
+        <a class="card p-arre" href="projects/arre-landing-page">
+          <span class="card-date">Nov. 2026</span>
+          <div class="tags"><span class="tag">Landing page</span><span class="tag">HubSpot</span></div>
+          <h3>Arre Mexican Essen</h3>
+          <p>A HubSpot landing page where Berlin companies request a quote for a Mexican cooking class as a team event.</p>
+          <span class="card-meta">Solo, ~3 days</span>
+        </a>
+
+        <!-- NEW PROJECT: copy this block, remove the comment markers, fill it in.
+        <a class="card p-NEWACCENT" href="projects/NEW-FILE">
+          <div class="tags"><span class="tag">Tag 1</span><span class="tag">Tag 2</span></div>
+          <h3>Project title</h3>
+          <p>One sentence: what you built and for whom.</p>
+          <span class="card-meta">Solo · duration</span>
+        </a>
+        -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="wrap contact">
+      <h2>Contact</h2>
+      <p class="lead">Thanks for scrolling this far. Whether it’s a role, a project or just a question about CRM, I’m happy to hear from you.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-icon" href="https://www.linkedin.com/in/trang-nguyen-0103/" data-email-user="ntminhtrang13" data-email-domain="gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/trang-nguyen-0103/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year></span> Trang Nguyen</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
