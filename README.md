@@ -54,9 +54,7 @@ The site shows a dashed box with the expected path wherever a file is missing.
 - Owner's OK for the product photos: delete the yellow box once you have it.
 
 **Molly Mutt**
-- `assets/videos/molly-reel-1.mp4`, `molly-reel-2.mp4`, `molly-reel-3.mp4`
-- `assets/images/molly/review-static.jpg`, `review-story.jpg`, `review-carousel.jpg`
-- Results after 18 Oct 2026: replace the yellow box.
+- Results after 18 Oct 2026: add them as percentages only (e.g. CTR, % difference between variants), at the brand's request.
 
 **PDF downloads**
 - `assets/pdf/mai-premiumlinen-brand-book.pdf`: fix the lorem ipsum on the Iconography page and the typos before publishing.
