@@ -325,17 +325,16 @@
       <!-- Round 2, error by error: skill vs. me -->
       <div class="qa-vs">
         <div class="qa-vs-head">
-          <h3>Round 2: skill vs. me</h3>
-          <p>The three I missed sat in code the preview doesn’t show.</p>
+          <h3>Claude skill vs. Manual QA (The Blind Test)</h3>
         </div>
         <div class="qa-vs-grid" role="table" aria-label="Round 2: errors found by the skill and by hand">
           <div class="qa-vs-row qa-vs-cols" role="row"><span role="columnheader">Planted error</span><span role="columnheader">Skill <b>6/6</b></span><span role="columnheader">By hand <b>3/6</b></span></div>
-          <div class="qa-vs-row" role="row"><span role="cell"><code>FF02_A</code> Code reads DESK-2062, button uses DESK-2026</span><span role="cell" class="qa-yes">I1 <i class="qa-sev sev-blocker">Blocker</i></span><span role="cell" class="qa-yes">Found</span></div>
-          <div class="qa-vs-row" role="row"><span role="cell"><code>FF02_B</code> “Order lunch” opens the terms page</span><span role="cell" class="qa-yes">I2 <i class="qa-sev sev-major">Major</i></span><span role="cell" class="qa-yes">Found</span></div>
-          <div class="qa-vs-row" role="row"><span role="cell"><code>FF08_A</code> Copy tells repeat customers they never ordered</span><span role="cell" class="qa-yes">I4 <i class="qa-sev sev-major">Major</i></span><span role="cell" class="qa-yes">Found</span></div>
-          <div class="qa-vs-row" role="row"><span role="cell"><code>FF08_B</code> Alt text names the wrong bowl</span><span role="cell" class="qa-yes">C7 <i class="qa-sev sev-minor">Minor</i></span><span role="cell" class="qa-no">Missed</span></div>
-          <div class="qa-vs-row" role="row"><span role="cell"><code>FF09_A</code> Preheader says 30 October, body says 31</span><span role="cell" class="qa-yes">D5 <i class="qa-sev sev-blocker">Blocker</i></span><span role="cell" class="qa-no">Missed</span></div>
-          <div class="qa-vs-row" role="row"><span role="cell"><code>FF09_B</code> <code>utm_content=ff08</code> on the FF09 button</span><span role="cell" class="qa-yes">A4 <i class="qa-sev sev-minor">Minor</i></span><span role="cell" class="qa-no">Missed</span></div>
+          <div class="qa-vs-row" role="row"><span role="cell"><code>FF02_A</code> Code reads DESK-2062, button uses DESK-2026</span><span role="cell">I1 <div class="qa-sev sev-blocker">Blocker</div></span><span role="cell" class="qa-yes">Found</span></div>
+          <div class="qa-vs-row" role="row"><span role="cell"><code>FF02_B</code> “Order lunch” opens the terms page</span><span role="cell">I2 <div class="qa-sev sev-major">Major</div></span><span role="cell" class="qa-yes">Found</span></div>
+          <div class="qa-vs-row" role="row"><span role="cell"><code>FF08_A</code> Copy tells repeat customers they never ordered</span><span role="cell">I4 <div class="qa-sev sev-major">Major</div></span><span role="cell" class="qa-yes">Found</span></div>
+          <div class="qa-vs-row" role="row"><span role="cell"><code>FF08_B</code> Alt text names the wrong bowl</span><span role="cell">C7 <div class="qa-sev sev-minor">Minor</div></span><span role="cell" class="qa-no">Missed</span></div>
+          <div class="qa-vs-row" role="row"><span role="cell"><code>FF09_A</code> Preheader says 30 October, body says 31</span><span role="cell">D5 <div class="qa-sev sev-blocker">Blocker</div></span><span role="cell" class="qa-no">Missed</span></div>
+          <div class="qa-vs-row" role="row"><span role="cell"><code>FF09_B</code> <code>utm_content=ff08</code> on the FF09 button</span><span role="cell">A4 <div class="qa-sev sev-minor">Minor</div></span><span role="cell" class="qa-no">Missed</span></div>
         </div>
       </div>
       <p class="qa-caption">A small, planted test set on a made-up brand: it shows the method works, not a catch rate for live campaigns.</p>
