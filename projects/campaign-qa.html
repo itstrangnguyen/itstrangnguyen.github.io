@@ -75,7 +75,7 @@
         <a href="#checklist">03 · Behind the skill</a>
         <a href="#testing">04 · Tests and results</a>
         <a href="#fixes">05 · What the tests changed</a>
-        <a href="#next">06 · Limits and next steps</a>
+        <a href="#next">06 · Limits</a>
       </nav>
     </div>
   </div>
@@ -386,10 +386,10 @@
     </div>
   </section>
 
-  <!-- ================= 8. LIMITS AND NEXT STEPS ================= -->
+  <!-- ================= 8. LIMITS ================= -->
   <section id="next">
     <div class="wrap two-col">
-      <div><h2>Limits and next steps</h2></div>
+      <div><h2>Limits</h2></div>
       <div>
         <h3 class="qa-list-h">What it doesn’t check</h3>
         <ul class="ff-prod">
@@ -397,14 +397,6 @@
           <li>Whether links load: blocked in my test chats, so listed as “Not checked”.</li>
           <li>Settings stored in HubSpot, not the code: fallback values, audience lists, consent.</li>
           <li>Whether a claim is legal: the skill can flag it, a person decides.</li>
-        </ul>
-        <h3 class="qa-list-h">What I’d change in production</h3>
-        <ul class="ff-prod">
-          <li>Run before each scheduled send: n8n pulls the HTML from the HubSpot or Braze API and posts the summary to Slack.</li>
-          <li>Read the brief from the team’s content sheet, not a CSV.</li>
-          <li>Run with network access, so links get checked too.</li>
-          <li>Add the company’s claim rules to group F.</li>
-          <li>Track which checks fire most: they show where the process breaks.</li>
         </ul>
       </div>
     </div>
@@ -449,7 +441,7 @@
   <a href="#checklist"><span class="rail-dot">3</span><span class="rail-label">Behind the skill</span></a>
   <a href="#testing"><span class="rail-dot">4</span><span class="rail-label">Tests and results</span></a>
   <a href="#fixes"><span class="rail-dot">5</span><span class="rail-label">What the tests changed</span></a>
-  <a href="#next"><span class="rail-dot">6</span><span class="rail-label">Limits and next steps</span></a>
+  <a href="#next"><span class="rail-dot">6</span><span class="rail-label">Limits</span></a>
 </nav>
 
 <script src="../script.js"></script>
