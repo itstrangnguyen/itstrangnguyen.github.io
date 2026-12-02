@@ -116,36 +116,62 @@
       <h2>How it works</h2>
       <p class="section-intro">Two files in, one report out. Here is what you give the skill and what you get back.</p>
 
-      <!-- The flow at a glance: in, in, run, out -->
-      <ol class="qa-flow">
-        <li class="qa-flow-step">
-          <p class="label">In</p>
-          <h3>Your emails</h3>
-          <p>The HTML of each email, from HubSpot, Braze or any tool. The file name carries the email ID: <code>FF02_A.html</code>.</p>
-        </li>
-        <li class="qa-flow-step">
-          <p class="label">In</p>
-          <h3>The brief sheet</h3>
-          <p>One row per email: what each email should say and link to.</p>
-        </li>
-        <li class="qa-flow-step is-skill">
-          <p class="label">Run</p>
+      <!-- The flow at a glance: two inputs join into the skill, the skill hands back one report.
+           Connectors are decorative; the cards read in order without them. -->
+      <div class="qa-pipe">
+        <div class="qa-pipe-in">
+          <div class="qa-node">
+            <span class="qa-node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M10 12l-2 2.5 2 2.5M14 12l2 2.5-2 2.5"/></svg></span>
+            <p class="label">Input 1</p>
+            <h3>Your emails</h3>
+            <p>The HTML of each email, from HubSpot, Braze or any tool. The file name carries the email ID.</p>
+            <div class="qa-chips" aria-hidden="true"><span>FF02_A.html</span><span>FF08_A.html</span><span>FF09_B.html</span></div>
+          </div>
+          <div class="qa-node">
+            <span class="qa-node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9 4.5v15"/></svg></span>
+            <p class="label">Input 2</p>
+            <h3>The brief sheet</h3>
+            <p>One row per email: what each email should say and link to.</p>
+            <button type="button" class="qa-peek" data-dialog="qa-dlg-brief" aria-haspopup="dialog">
+              <span class="qa-mini-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+              <span class="qa-peek-label">Preview the brief sheet</span>
+            </button>
+          </div>
+        </div>
+        <div class="qa-pipe-join" aria-hidden="true"><svg viewBox="0 0 60 100" preserveAspectRatio="none"><path d="M0 25 C30 25 26 50 50 50"/><path d="M0 75 C30 75 26 50 50 50"/></svg></div>
+        <div class="qa-node is-skill">
+          <span class="qa-node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+          <p class="label">The skill</p>
           <h3><code>/campaign-qa</code></h3>
-          <p>Matches each email to its row, lists every link, image and tag with a script, then runs 42 checks.</p>
-        </li>
-        <li class="qa-flow-step">
-          <p class="label">Out</p>
+          <ol class="qa-substeps">
+            <li><b>Match</b> each email to its brief row</li>
+            <li><b>List</b> every link, image and tag with a script</li>
+            <li><b>Check</b> 42 rules against the brief</li>
+          </ol>
+          <p class="qa-node-foot">About 1.5 minutes for 6 emails</p>
+        </div>
+        <div class="qa-pipe-join" aria-hidden="true"><svg viewBox="0 0 60 100" preserveAspectRatio="none"><path d="M4 50 H50"/></svg></div>
+        <div class="qa-node is-out">
+          <span class="qa-node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14.5l2 2 4-4"/></svg></span>
+          <p class="label">Output</p>
           <h3>One Excel report</h3>
           <p>A verdict per email, and every issue with the exact line, a severity and a fix.</p>
-        </li>
-      </ol>
+          <button type="button" class="qa-peek" data-dialog="qa-dlg-report" aria-haspopup="dialog">
+            <span class="qa-out-mini" aria-hidden="true"><span class="qa-sev sev-blocker">2 Blockers</span><span class="qa-sev sev-major">2 Majors</span><span class="qa-sev sev-minor">2 Minors</span></span>
+            <span class="qa-peek-label">Preview the report</span>
+          </button>
+        </div>
+      </div>
 
-      <!-- Input: a preview of the brief sheet (real rows from the example on GitHub) -->
-      <div class="qa-io">
-        <div class="qa-io-head">
-          <p class="eyebrow">Input</p>
-          <h3>The brief sheet</h3>
-          <p>Each row holds the approved version of one email, so the skill can see where the code differs. The more columns you fill, the more it can check. Empty cells move those checks to “Not checked”.</p>
+      <!-- Pop-up: a preview of the brief sheet (real rows from the example on GitHub) -->
+      <dialog class="qa-dlg" id="qa-dlg-brief" aria-labelledby="qa-dlg-brief-h">
+        <div class="qa-dlg-head">
+          <div>
+            <p class="eyebrow">Input 2</p>
+            <h3 id="qa-dlg-brief-h">The brief sheet</h3>
+            <p>The approved version of each email. The more you fill in, the more it checks.</p>
+          </div>
+          <button type="button" class="qa-dlg-close" data-close aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
         <div class="qa-report qa-window">
           <div class="qa-report-head"><b>brief-sheet.csv</b><span>20 columns · one row per email</span></div>
@@ -160,14 +186,17 @@
             </table>
           </div>
         </div>
-      </div>
+      </dialog>
 
-      <!-- Output: a preview of the report, both tabs (real rows from the round 2 test) -->
-      <div class="qa-io">
-        <div class="qa-io-head">
-          <p class="eyebrow">Output</p>
-          <h3>The report</h3>
-          <p>One Excel file with two tabs. <b>Summary</b> tells you which emails are ready. <b>Issues</b> lists every problem with the line it comes from, so you can check it in seconds.</p>
+      <!-- Pop-up: a preview of the report, both tabs (real rows from the round 2 test) -->
+      <dialog class="qa-dlg" id="qa-dlg-report" aria-labelledby="qa-dlg-report-h">
+        <div class="qa-dlg-head">
+          <div>
+            <p class="eyebrow">Output</p>
+            <h3 id="qa-dlg-report-h">The report</h3>
+            <p><b>Summary:</b> which emails are ready. <b>Issues:</b> every problem, its line and a fix.</p>
+          </div>
+          <button type="button" class="qa-dlg-close" data-close aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
         <div class="qa-report qa-window" data-tabs>
           <div class="qa-report-head">
@@ -201,13 +230,12 @@
             </table>
           </div>
         </div>
-        <p class="qa-sev-intro">Each issue gets one of three severities. One Blocker turns the verdict to “Not ready to send”.</p>
         <div class="qa-sev-legend">
-          <p><span class="qa-sev sev-blocker">Blocker</span><span><b>Don’t send.</b> Legal risk, or the email breaks for many recipients.</span></p>
-          <p><span class="qa-sev sev-major">Major</span><span><b>Fix before sending</b>, unless the owner approves.</span></p>
-          <p><span class="qa-sev sev-minor">Minor</span><span><b>Fix when possible.</b> Style, length, small accessibility gaps.</span></p>
+          <p><span class="qa-sev sev-blocker">Blocker</span><span><b>Don’t send.</b> Legal risk or a broken email.</span></p>
+          <p><span class="qa-sev sev-major">Major</span><span><b>Fix before sending.</b></span></p>
+          <p><span class="qa-sev sev-minor">Minor</span><span><b>Fix when possible.</b></span></p>
         </div>
-      </div>
+      </dialog>
 
       <!-- Try it: install and run, with the files a reader needs -->
       <div class="qa-try" id="try">
@@ -234,39 +262,35 @@
   <section id="checklist">
     <div class="wrap">
       <h2>Behind the skill</h2>
-      <p class="section-intro">The report is only as good as the rules behind it. Inside the skill is my own pre-send checklist plus German email rules: 42 checks in seven groups. Each check has an ID, so every issue in the report traces back to one rule.</p>
-      <div class="table-wrap">
-        <table class="qa-groups">
-          <thead><tr><th>Group</th><th>Checks</th><th>What it catches</th></tr></thead>
-          <tbody>
-            <tr><td><strong>A</strong> Links</td><td>10</td><td>Empty links, http instead of https, missing or wrong UTM tags, a button to the wrong page</td></tr>
-            <tr><td><strong>B</strong> Personalization</td><td>5</td><td>Tags without a fallback, unclosed tags, test names like “Hi Max”</td></tr>
-            <tr><td><strong>C</strong> Images</td><td>7</td><td>Missing alt text, alt text that is a file name or names the wrong product, missing width</td></tr>
-            <tr><td><strong>D</strong> Subject and preheader</td><td>6</td><td>Wrong offer or date, a preheader that repeats the subject, length limits</td></tr>
-            <tr><td><strong>E</strong> Consent and legal</td><td>6</td><td>Unsubscribe link, imprint, privacy link, terms link for a voucher</td></tr>
-            <tr class="qa-off"><td><strong>F</strong> Company claims</td><td>0</td><td><span class="qa-off-tag">Empty</span>Rules for price, health or finance claims differ by company. Add yours when you tailor the skill.</td></tr>
-            <tr class="qa-off"><td><strong>G</strong> AI labels</td><td>–</td><td><span class="qa-off-tag">Dropped</span>Whether a marketing email needs an AI label is a company policy call.</td></tr>
-            <tr><td><strong>H</strong> Technical</td><td>3</td><td>“Lorem ipsum” left in, file over 100 KB (Gmail clips it), missing language tag</td></tr>
-            <tr><td><strong>I</strong> Brief match</td><td>5</td><td>Code, button link, deadline or body copy that differs from the brief</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="section-intro">The report is only as good as the rules behind it: my own pre-send checklist plus German email rules. Every issue traces back to one check ID.</p>
 
-      <div class="two-col qa-brief">
-        <div><h3>Rules the skill follows</h3></div>
-        <div>
-          <ul class="ff-prod">
-            <li>Never send, schedule or edit. Fixes are suggestions.</li>
-            <li>No quoted line, no issue.</li>
-            <li>Can’t verify it? List it under “Not checked”, don’t guess.</li>
-            <li>One problem, one issue, under the most specific check.</li>
-            <li>Measure lengths and file size with code.</li>
-            <li>Don’t flag what the brief approves.</li>
-          </ul>
-          <div class="actions qa-actions">
-            <a class="btn btn-ghost" href="https://github.com/itstrangnguyen/campaign-qa-skill/blob/main/campaign-qa/SKILL.md" target="_blank" rel="noopener">Read the full skill on GitHub</a>
-          </div>
-        </div>
+      <p class="qa-check-total"><b>42 checks</b> in 7 groups <span>· each dot is one check</span></p>
+
+      <!-- The groups: one tile each. F and G stay in place as dashed placeholders. -->
+      <ul class="qa-groups-grid">
+        <li class="qa-group"><span class="qa-group-id">A</span><h3>Links</h3><p>Broken or wrong links, missing UTM tags</p><p class="qa-meter"><span class="qa-dots" aria-hidden="true" style="--n:10"></span>10 checks</p></li>
+        <li class="qa-group"><span class="qa-group-id">B</span><h3>Personalization</h3><p>No fallback, test names like “Hi Max”</p><p class="qa-meter"><span class="qa-dots" aria-hidden="true" style="--n:5"></span>5 checks</p></li>
+        <li class="qa-group"><span class="qa-group-id">C</span><h3>Images</h3><p>Missing or wrong alt text</p><p class="qa-meter"><span class="qa-dots" aria-hidden="true" style="--n:7"></span>7 checks</p></li>
+        <li class="qa-group"><span class="qa-group-id">D</span><h3>Subject and preheader</h3><p>Wrong offer or date, length limits</p><p class="qa-meter"><span class="qa-dots" aria-hidden="true" style="--n:6"></span>6 checks</p></li>
+        <li class="qa-group"><span class="qa-group-id">E</span><h3>Consent and legal</h3><p>Unsubscribe, imprint, privacy link</p><p class="qa-meter"><span class="qa-dots" aria-hidden="true" style="--n:6"></span>6 checks</p></li>
+        <li class="qa-group is-off"><span class="qa-group-id">F</span><span class="qa-off-tag">Empty</span><h3>Company claims</h3><p>Your company’s claim rules go here</p></li>
+        <li class="qa-group is-off"><span class="qa-group-id">G</span><span class="qa-off-tag">Dropped</span><h3>AI labels</h3><p>A company policy call, not a QA check</p></li>
+        <li class="qa-group"><span class="qa-group-id">H</span><h3>Technical</h3><p>“Lorem ipsum”, file over 100 KB, no language tag</p><p class="qa-meter"><span class="qa-dots" aria-hidden="true" style="--n:3"></span>3 checks</p></li>
+        <li class="qa-group"><span class="qa-group-id">I</span><h3>Brief match</h3><p>Code, link or copy that differs from the brief</p><p class="qa-meter"><span class="qa-dots" aria-hidden="true" style="--n:5"></span>5 checks</p></li>
+      </ul>
+
+      <!-- Rules: six short cards with icons -->
+      <h3 class="qa-sub">Six rules it never breaks</h3>
+      <ul class="qa-rules">
+        <li><span class="qa-rule-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><p><b>Never sends or edits</b>Fixes are suggestions</p></li>
+        <li><span class="qa-rule-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg></span><p><b>Quotes every line</b>No quote, no issue</p></li>
+        <li><span class="qa-rule-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></span><p><b>Never guesses</b>Unsure? It says “Not checked”</p></li>
+        <li><span class="qa-rule-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><p><b>One problem, one issue</b>Under the most specific check</p></li>
+        <li><span class="qa-rule-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 15 15 3l6 6L9 21z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/></svg></span><p><b>Counts with code</b>Lengths and file size</p></li>
+        <li><span class="qa-rule-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 13l2 2 4-4"/></svg></span><p><b>Respects the brief</b>Approved exceptions aren’t flagged</p></li>
+      </ul>
+      <div class="actions qa-actions">
+        <a class="btn btn-ghost" href="https://github.com/itstrangnguyen/campaign-qa-skill/blob/main/campaign-qa/SKILL.md" target="_blank" rel="noopener">Read the full skill on GitHub</a>
       </div>
     </div>
   </section>
@@ -275,47 +299,46 @@
   <section id="testing">
     <div class="wrap">
       <h2>Tests and results</h2>
-      <p class="section-intro">Seven Fit &amp; Frisch marketing emails, cleaned first so each holds only the planted errors. Every run used a new chat, with no answer key.</p>
-      <div class="boxes qa-rounds">
-        <div class="box">
-          <p class="label">Round 1 · My errors</p>
-          <p class="ff-big"><b>7</b><span>emails</span><b>21</b><span>errors</span><b>3</b><span>traps</span></p>
-          <p>3 errors per email, logged in an answer key. Traps look wrong but are correct; flagging one counts as a false flag.</p>
-          <p class="qa-round-note">The easy test: I wrote both the errors and the rules.</p>
+      <p class="section-intro">Two rounds on my Fit &amp; Frisch emails. Every run in a new chat, with no answer key.</p>
+
+      <!-- The two rounds: setup in one line each -->
+      <div class="qa-rounds">
+        <div class="qa-round">
+          <p class="label">Round 1 · The easy test</p>
+          <p class="qa-round-nums"><b>7</b> emails <b>21</b> errors <b>3</b> traps</p>
+          <p>I planted the errors and wrote the rules. Traps look wrong but are correct.</p>
         </div>
-        <div class="box">
-          <p class="label">Round 2 · Blind test</p>
-          <p class="ff-big"><b>6</b><span>emails</span><b>6</b><span>errors</span></p>
-          <p>A classmate, Duy, planted one error per email without seeing the checklist. I checked them by hand first, timed, then ran the skill.</p>
-          <p class="qa-round-note">The real test: errors the skill wasn’t written for.</p>
+        <div class="qa-round is-blind">
+          <p class="label">Round 2 · The blind test</p>
+          <p class="qa-round-nums"><b>6</b> emails <b>6</b> errors</p>
+          <p>A classmate planted errors without seeing the checklist. I checked by hand first.</p>
         </div>
       </div>
 
-      <h3 class="qa-sub" id="results">Results</h3>
-      <div class="stats">
+      <!-- Headline results -->
+      <div class="stats qa-stats-3" id="results">
         <div class="stat"><div class="num">27 / 27</div><div class="label">Planted errors caught</div><div class="calc">Final version, both rounds</div></div>
-        <div class="stat"><div class="num">0</div><div class="label">False flags</div><div class="calc">Final version. First runs: 1 in round 1, 8 in round 2</div></div>
-        <div class="stat"><div class="num">1.5 min</div><div class="label">Skill run for 6 emails</div><div class="calc">My manual QA of the same emails: 20 min (round 2)</div></div>
-        <div class="stat"><div class="num">3 of 6</div><div class="label">Errors I found by hand</div><div class="calc">Round 2, same 6 emails</div></div>
+        <div class="stat"><div class="num">0</div><div class="label">False flags</div><div class="calc">Down from 1 in round 1 and 8 in round 2</div></div>
+        <div class="stat"><div class="num">1.5 <small>vs</small> 20 min</div><div class="label">Skill vs. me, 6 emails</div><div class="calc">Round 2</div></div>
       </div>
 
-      <h3 class="qa-sub">What I missed by hand</h3>
-      <p class="sub-intro">All three sat in code the preview doesn’t show. I read the email like a recipient; the skill reads every line.</p>
-
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Email</th><th>Planted error (round 2)</th><th>Skill, final version</th><th>By hand</th></tr></thead>
-          <tbody>
-            <tr><td>FF02_A</td><td>Code in the body reads DESK-2062, the button uses DESK-2026</td><td><strong>I1</strong> <span class="qa-sev sev-blocker">Blocker</span></td><td>Found</td></tr>
-            <tr><td>FF02_B</td><td>“Order lunch” opens the terms page instead of the menu</td><td><strong>I2</strong> <span class="qa-sev sev-major">Major</span></td><td>Found</td></tr>
-            <tr><td>FF08_A</td><td>Copy tells repeat customers they never ordered</td><td><strong>I4</strong> <span class="qa-sev sev-major">Major</span></td><td>Found</td></tr>
-            <tr><td>FF08_B</td><td>Alt text names the Chestnut bowl under the Beetroot bowl heading</td><td><strong>C7</strong> <span class="qa-sev sev-minor">Minor</span></td><td class="qa-miss">Missed</td></tr>
-            <tr><td>FF09_A</td><td>Preheader says 30 October, the body says 31 October</td><td><strong>D5</strong> <span class="qa-sev sev-blocker">Blocker</span></td><td class="qa-miss">Missed</td></tr>
-            <tr><td>FF09_B</td><td><code>utm_content=ff08</code> on the FF09 button</td><td><strong>A4</strong> <span class="qa-sev sev-minor">Minor</span></td><td class="qa-miss">Missed</td></tr>
-          </tbody>
-        </table>
+      <!-- Round 2, error by error: skill vs. me -->
+      <div class="qa-vs">
+        <div class="qa-vs-head">
+          <h3>Round 2: skill vs. me</h3>
+          <p>The three I missed sat in code the preview doesn’t show.</p>
+        </div>
+        <div class="qa-vs-grid" role="table" aria-label="Round 2: errors found by the skill and by hand">
+          <div class="qa-vs-row qa-vs-cols" role="row"><span role="columnheader">Planted error</span><span role="columnheader">Skill <b>6/6</b></span><span role="columnheader">By hand <b>3/6</b></span></div>
+          <div class="qa-vs-row" role="row"><span role="cell"><code>FF02_A</code> Code reads DESK-2062, button uses DESK-2026</span><span role="cell" class="qa-yes">I1 <i class="qa-sev sev-blocker">Blocker</i></span><span role="cell" class="qa-yes">Found</span></div>
+          <div class="qa-vs-row" role="row"><span role="cell"><code>FF02_B</code> “Order lunch” opens the terms page</span><span role="cell" class="qa-yes">I2 <i class="qa-sev sev-major">Major</i></span><span role="cell" class="qa-yes">Found</span></div>
+          <div class="qa-vs-row" role="row"><span role="cell"><code>FF08_A</code> Copy tells repeat customers they never ordered</span><span role="cell" class="qa-yes">I4 <i class="qa-sev sev-major">Major</i></span><span role="cell" class="qa-yes">Found</span></div>
+          <div class="qa-vs-row" role="row"><span role="cell"><code>FF08_B</code> Alt text names the wrong bowl</span><span role="cell" class="qa-yes">C7 <i class="qa-sev sev-minor">Minor</i></span><span role="cell" class="qa-no">Missed</span></div>
+          <div class="qa-vs-row" role="row"><span role="cell"><code>FF09_A</code> Preheader says 30 October, body says 31</span><span role="cell" class="qa-yes">D5 <i class="qa-sev sev-blocker">Blocker</i></span><span role="cell" class="qa-no">Missed</span></div>
+          <div class="qa-vs-row" role="row"><span role="cell"><code>FF09_B</code> <code>utm_content=ff08</code> on the FF09 button</span><span role="cell" class="qa-yes">A4 <i class="qa-sev sev-minor">Minor</i></span><span role="cell" class="qa-no">Missed</span></div>
+        </div>
       </div>
-      <p class="note">A small, planted test set on a made-up brand: the numbers show the method works, not a catch rate for live campaigns.</p>
+      <p class="qa-caption">A small, planted test set on a made-up brand: it shows the method works, not a catch rate for live campaigns.</p>
     </div>
   </section>
 
@@ -323,33 +346,44 @@
   <section id="fixes">
     <div class="wrap">
       <h2>What the tests changed</h2>
-      <p class="section-intro">The first version made mistakes. After each run, I compared the report with the answer key, worked out why each mistake happened and changed the skill. Three fixes got it to 27 of 27.</p>
-      <div class="table-wrap">
-        <table class="qa-fixes">
-          <thead><tr><th>Fix</th><th>What went wrong</th><th>What I changed</th><th>After the fix</th></tr></thead>
-          <tbody>
-            <tr>
-              <td><strong>1</strong><span class="qa-ver">v1 → v2</span></td>
-              <td>It invented a check that isn’t on the list, filed one error under the wrong check and rated another too high.</td>
-              <td>It may only use checks from the list. If several fit, it picks the most specific one, with that check’s severity.</td>
-              <td>All 3 fixed.</td>
-            </tr>
-            <tr>
-              <td><strong>2</strong><span class="qa-ver">v2 → v3</span></td>
-              <td>It missed two errors it had no rule for: copy that’s wrong for its audience, and alt text naming the wrong dish. It also raised 8 false alarms.</td>
-              <td>The brief now holds the approved copy, so the skill has something to compare against. A new alt-text check (C7), a fixed subject length limit, and the brand’s placeholder imprint marked as approved.</td>
-              <td>Round 2: 6 of 6 found, 0 false alarms. Round 1 rerun: 21 of 21.</td>
-            </tr>
-            <tr>
-              <td><strong>3</strong><span class="qa-ver">v3 → v4</span></td>
-              <td>A preheader that’s too short (27 characters, minimum 30) was flagged by v1 and v2, then missed by v3. The model was judging length by eye.</td>
-              <td>A script now counts the characters and the file size.</td>
-              <td>Flagged every time, with the exact count.</td>
-            </tr>
-          </tbody>
-        </table>
+      <p class="section-intro">The first version made mistakes. After each run I found why, and changed the skill. Three fixes got it to 27 of 27.</p>
+
+      <!-- Three fixes as a timeline: problem → fix → result -->
+      <ol class="qa-timeline">
+        <li class="qa-step">
+          <span class="qa-step-ver">v1 → v2</span>
+          <div class="qa-step-body">
+            <div><p class="qa-step-k">Problem</p><p>Invented a check and misfiled two errors</p></div>
+            <div><p class="qa-step-k">Fix</p><p>Only checks from the list, always the most specific</p></div>
+            <div class="qa-step-res"><p class="qa-step-k">Result</p><p>3 of 3 fixed</p></div>
+          </div>
+        </li>
+        <li class="qa-step">
+          <span class="qa-step-ver">v2 → v3</span>
+          <div class="qa-step-body">
+            <div><p class="qa-step-k">Problem</p><p>Missed 2 errors it had no rule for, 8 false alarms</p></div>
+            <div><p class="qa-step-k">Fix</p><p>Approved copy in the brief, a new alt-text check, clear limits</p></div>
+            <div class="qa-step-res"><p class="qa-step-k">Result</p><p>6 of 6 found, 0 false alarms</p></div>
+          </div>
+        </li>
+        <li class="qa-step">
+          <span class="qa-step-ver">v3 → v4</span>
+          <div class="qa-step-body">
+            <div><p class="qa-step-k">Problem</p><p>Missed a too-short preheader: it judged length by eye</p></div>
+            <div><p class="qa-step-k">Fix</p><p>A script counts characters and file size</p></div>
+            <div class="qa-step-res"><p class="qa-step-k">Result</p><p>Flagged every time, with the count</p></div>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Takeaway: who does what -->
+      <div class="qa-learned">
+        <p class="label">What I learned</p>
+        <div class="qa-learned-grid">
+          <div><p class="qa-learned-if">If you can count it</p><p class="qa-learned-then">→ code</p><p>Lengths, file size. Same answer every run.</p></div>
+          <div><p class="qa-learned-if">If it needs reading</p><p class="qa-learned-then">→ the model + the brief</p><p>“Does this copy fit the audience?” needs approved copy to compare.</p></div>
+        </div>
       </div>
-      <blockquote class="qa-takeaway"><strong>What I learned:</strong> anything you can count, like a length or a file size, belongs in code, so the answer is the same on every run. Anything that needs reading, like “does this sentence fit the audience?”, stays with the model, and the model needs the approved copy to compare against.</blockquote>
     </div>
   </section>
 

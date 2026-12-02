@@ -369,6 +369,19 @@ document.querySelectorAll('[data-wf-tips]').forEach(function (fig) {
   setLens(location.hash.slice(1) || fig.getAttribute('data-lens'));
   if (!fig.getAttribute('data-lens')) setLens(tabs[0].getAttribute('data-lens-tab'));
 });
+// Preview pop-ups: a button [data-dialog="id"] opens <dialog id="id">.
+// The close button [data-close], Esc or a click on the backdrop closes it.
+document.querySelectorAll('[data-dialog]').forEach(function (btn) {
+  var dlg = document.getElementById(btn.getAttribute('data-dialog'));
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  btn.addEventListener('click', function () { dlg.showModal(); });
+});
+document.querySelectorAll('dialog.qa-dlg').forEach(function (dlg) {
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.querySelectorAll('[data-close]').forEach(function (b) {
+    b.addEventListener('click', function () { dlg.close(); });
+  });
+});
 // Simple tabs: [data-tabs] holds buttons [data-tab="x"] and panes [data-tab-pane="x"]
 // (Campaign QA: the Summary / Issues tabs of the report preview). Arrow keys move between tabs.
 document.querySelectorAll('[data-tabs]').forEach(function (box) {
