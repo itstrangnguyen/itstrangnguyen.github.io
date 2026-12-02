@@ -369,6 +369,29 @@ document.querySelectorAll('[data-wf-tips]').forEach(function (fig) {
   setLens(location.hash.slice(1) || fig.getAttribute('data-lens'));
   if (!fig.getAttribute('data-lens')) setLens(tabs[0].getAttribute('data-lens-tab'));
 });
+// Simple tabs: [data-tabs] holds buttons [data-tab="x"] and panes [data-tab-pane="x"]
+// (Campaign QA: the Summary / Issues tabs of the report preview). Arrow keys move between tabs.
+document.querySelectorAll('[data-tabs]').forEach(function (box) {
+  var tabs = [].slice.call(box.querySelectorAll('[data-tab]'));
+  function set(name, focus) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    box.querySelectorAll('[data-tab-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-tab-pane') !== name; });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { set(t.getAttribute('data-tab')); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      set(tabs[(i + d + tabs.length) % tabs.length].getAttribute('data-tab'), true);
+    });
+  });
+});
 // Scroll rail: lights up the section being read and fills the line up to the reader's position.
 // The rail appears once the first section reaches the screen; data-show="0.55" on the rail
 // waits until that section is 55% of the way up the screen (default 0.9).

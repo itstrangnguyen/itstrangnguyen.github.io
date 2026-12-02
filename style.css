@@ -1635,12 +1635,96 @@ code{font-family:var(--mono);font-size:.88em;color:var(--ink);background:var(--s
 .qa-terms{font-size:15px;}
 .qa-terms dt{padding-top:3px;}
 .qa-terms dd{color:var(--ink-2);}
-.qa-sev-boxes .label{margin-bottom:10px;}
-.qa-sev-boxes p{margin-bottom:6px;}
 .qa-rounds .ff-big{margin-top:4px;}
-.qa-rounds .box p:last-child{color:var(--ink-2);}
+.qa-rounds .box p{color:var(--ink-2);}
+.qa-rounds .box p.qa-round-note{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--accent);}
 td.qa-miss{color:#F3A3A3;}
 .qa-takeaway{margin-top:28px;}
+.qa-takeaway strong{color:var(--accent);font-weight:600;}
+
+/* Problem: the answer, named */
+.qa-answer{margin:24px 0 0;padding:20px 22px;border-radius:16px;background:color-mix(in srgb, var(--brand) 14%, var(--surface));border:1px solid color-mix(in srgb, var(--brand) 45%, var(--line));}
+.qa-answer p{margin:0;color:var(--ink);}
+.qa-answer .label,.qa-flow-step .label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;}
+
+/* How it works: in, in, run, out, with arrows between */
+.qa-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;}
+.qa-flow-step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;}
+.qa-flow-step + .qa-flow-step::before{content:"→";position:absolute;left:-29px;top:50%;transform:translateY(-50%);font-size:20px;line-height:1;color:var(--accent);}
+.qa-flow-step.is-skill{background:color-mix(in srgb, var(--brand) 16%, var(--surface));border-color:color-mix(in srgb, var(--brand) 55%, var(--line));}
+.qa-flow-step h3{font-size:18px;margin-bottom:8px;}
+.qa-flow-step h3 code{font-size:.9em;}
+.qa-flow-step p{font-size:15px;color:var(--ink-2);margin:0;}
+
+/* Input / output previews: short text, then the file as it looks */
+.qa-io{margin-top:64px;}
+.qa-io-head{max-width:680px;margin-bottom:20px;}
+.qa-io-head .eyebrow{margin-bottom:6px;}
+.qa-io-head p:last-child{color:var(--ink-2);margin:0;}
+.qa-io-head b{color:var(--ink);font-weight:600;}
+.qa-window .qa-report-head span:not(.qa-tabs){font-size:12px;}
+.qa-sheet-scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;}
+.qa-sheet{font-size:13px;}
+.qa-sheet th,.qa-sheet td{padding:9px 14px;}
+.qa-sheet th{font-size:11px;background:var(--surface);white-space:nowrap;}
+.qa-sheet td{color:var(--ink-2);}
+.qa-sheet tbody tr:last-child td{border-bottom:0;}
+.qa-sheet .mono{font-family:var(--mono);font-size:12px;color:var(--ink);white-space:nowrap;}
+/* Brief sheet: one line per cell, like a spreadsheet */
+.qa-sheet:not(.qa-sheet-issues):not(.qa-sheet-summary){min-width:1100px;}
+.qa-sheet:not(.qa-sheet-issues):not(.qa-sheet-summary) td{white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;}
+.qa-sheet .qa-more{color:var(--ink-3);font-style:italic;font-weight:500;letter-spacing:0;text-transform:none;}
+.qa-sheet-issues{min-width:1040px;}
+.qa-sheet-issues td.mono{white-space:normal;min-width:180px;color:var(--ink-3);}
+.qa-sheet-issues td:nth-child(4){min-width:240px;}
+.qa-sheet-issues td:first-child{color:var(--ink);}
+.qa-verdict{font-weight:500;color:var(--ink-2);}
+.qa-verdict.is-no{color:#F3A3A3;}
+/* Report tabs: buttons styled like the hero preview's tabs */
+.qa-tabs{display:inline-flex;gap:6px;}
+button.qa-tab{background:none;font:inherit;font-size:12px;color:var(--ink-3);cursor:pointer;}
+button.qa-tab:hover{color:var(--ink);}
+button.qa-tab[aria-selected="true"]{color:var(--accent);border-color:color-mix(in srgb, var(--accent) 50%, var(--line));}
+/* Severities, under the report */
+.qa-sev-intro{margin:24px 0 12px;color:var(--ink-2);}
+.qa-sev-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.qa-sev-legend p{display:flex;gap:10px;align-items:flex-start;margin:0;padding:14px 16px;font-size:15px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:14px;}
+.qa-sev-legend b{color:var(--ink);font-weight:600;}
+.qa-sev-legend .qa-sev{flex:none;margin-top:1px;}
+
+/* Try it: install steps and the files a reader needs */
+.qa-try{margin-top:64px;padding:32px;border-radius:var(--radius);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 48px;align-items:center;
+  background:radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 60%), var(--surface);
+  border:1px solid color-mix(in srgb, var(--brand) 50%, var(--line));}
+.qa-try h3{font-size:24px;margin:4px 0 0;}
+.qa-try-steps{list-style:none;counter-reset:t;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;}
+.qa-try-steps li{counter-increment:t;position:relative;padding-left:36px;font-size:15px;color:var(--ink-2);}
+.qa-try-steps li::before{content:counter(t);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--accent);background:color-mix(in srgb, var(--brand) 35%, var(--surface-2));}
+.qa-try-steps b{color:var(--ink);font-weight:600;}
+.qa-try-actions{display:flex;flex-direction:column;gap:10px;}
+.qa-try-actions .btn{text-align:center;font-size:15px;padding:10px 18px;}
+
+/* Behind the skill: groups F and G, kept in the table but dimmed */
+.qa-groups tr.qa-off td,.qa-groups tr.qa-off td strong{color:var(--ink-3);}
+.qa-off-tag{display:inline-block;margin-right:8px;padding:0 8px;font-size:11.5px;font-weight:600;line-height:1.6;border-radius:100px;border:1px dashed var(--ink-3);color:var(--ink-2);}
+/* Fix cycles: fix number with its version below */
+.qa-fixes td:first-child{white-space:nowrap;}
+.qa-ver{display:block;margin-top:2px;font-family:var(--mono);font-size:12px;color:var(--ink-3);}
+
+@media (max-width:1040px){
+  .qa-flow{grid-template-columns:1fr 1fr;}
+  .qa-flow-step:nth-child(3)::before{display:none;}
+  .qa-sev-legend{grid-template-columns:1fr;}
+  .qa-try{grid-template-columns:1fr;}
+  .qa-try-actions{flex-direction:row;flex-wrap:wrap;}
+}
+@media (max-width:640px){
+  .qa-flow{grid-template-columns:1fr;gap:30px;}
+  .qa-flow-step + .qa-flow-step::before,.qa-flow-step:nth-child(3)::before{display:block;content:"↓";left:50%;top:-25px;transform:translateX(-50%);}
+  .qa-try{padding:24px;}
+  .qa-try-steps{grid-template-columns:1fr;}
+  .qa-io{margin-top:48px;}
+}
 /* Home: second feature card under Fit & Frisch, report preview on the right */
 .card-feature + .card-feature{margin-top:28px;}
 .feature-qa .qa-report{font-size:12.5px;}
