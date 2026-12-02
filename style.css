@@ -1642,6 +1642,9 @@ td.qa-miss{color:#F3A3A3;}
 .qa-takeaway{margin-top:28px;}
 .qa-takeaway strong{color:var(--accent);font-weight:600;}
 
+/* Section intros run the full width of the content on this page */
+body.p-qa .section-intro{max-width:none;}
+
 /* Problem: the answer, named */
 .qa-answer{margin:24px 0 0;padding:20px 22px;border-radius:16px;background:color-mix(in srgb, var(--brand) 14%, var(--surface));border:1px solid color-mix(in srgb, var(--brand) 45%, var(--line));}
 .qa-answer p{margin:0;color:var(--ink);}
