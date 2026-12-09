@@ -394,7 +394,18 @@ document.querySelectorAll('[data-tabs]').forEach(function (box) {
       if (on && focus) t.focus();
     });
     box.querySelectorAll('[data-tab-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-tab-pane') !== name; });
+    box.querySelectorAll('[data-tab-go]').forEach(function (g) { g.classList.toggle('is-on', g.getAttribute('data-tab-go') === name); });
   }
+  // Shortcuts (Mistland: the stages on the journey map): [data-tab-go="x"] selects tab x
+  box.querySelectorAll('[data-tab-go]').forEach(function (g) {
+    function go() { set(g.getAttribute('data-tab-go')); }
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+    });
+  });
+  var first = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0];
+  if (first && box.querySelector('[data-tab-go]')) set(first.getAttribute('data-tab'));
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { set(t.getAttribute('data-tab')); });
     t.addEventListener('keydown', function (e) {
@@ -404,6 +415,25 @@ document.querySelectorAll('[data-tabs]').forEach(function (box) {
       set(tabs[(i + d + tabs.length) % tabs.length].getAttribute('data-tab'), true);
     });
   });
+});
+// Reorder rule (Mistland): <div data-runout> with radio groups "rg" (grams) and "rc" (cups per day).
+// Run-out day = grams ÷ (15 g × cups), rounded down; the reminder goes out 3 days earlier.
+document.querySelectorAll('[data-runout]').forEach(function (box) {
+  var track = box.querySelector('.mist-track');
+  function val(name) { var c = box.querySelector('input[name="' + name + '"]:checked'); return c ? +c.value : 0; }
+  function out(key, v) { box.querySelectorAll('[data-out="' + key + '"]').forEach(function (el) { el.textContent = v; }); }
+  function update() {
+    var days = Math.floor(val('rg') / (15 * val('rc')));
+    var remind = Math.max(0, days - 3);
+    out('runout', days); out('runout2', days); out('remind', remind); out('remind2', remind);
+    var pct = days ? remind / days * 100 : 0;
+    if (track) {
+      track.style.setProperty('--remind', pct + '%');
+      track.classList.toggle('is-tight', pct > 72);
+    }
+  }
+  box.addEventListener('change', update);
+  update();
 });
 // Scroll rail: lights up the section being read and fills the line up to the reader's position.
 // The rail appears once the first section reaches the screen; data-show="0.55" on the rail

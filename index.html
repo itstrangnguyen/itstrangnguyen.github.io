@@ -49,13 +49,12 @@
   </div>
 
   <!-- ================= CRM & MARKETING AUTOMATION (featured) ================= -->
-  <section id="projects">
+  <section id="projects" class="divided">
     <div class="wrap">
-      <p class="eyebrow">Section 1</p>
       <h2>CRM & Marketing Automation</h2>
       <p class="section-intro">How I plan, build and test CRM campaigns.</p>
 
-      <div class="feature-pair">
+      <div class="feature-trio">
 
       <a class="card card-feature p-fitfrisch" href="projects/fit-frisch">
         <span class="card-date">Nov. 2026</span>
@@ -67,14 +66,16 @@
             <p class="feature-facts"><span><b>9</b> emails</span><span><b>2</b> workflows</span><span><b>4</b> tested paths</span></p>
             <span class="card-meta">Solo, ~5 days</span>
           </div>
-          <div class="feature-path" aria-hidden="true">
-            <span class="fp-step"><img src="assets/images/fitfrisch/thumbs/ff01.jpg" alt="" width="360" height="432" loading="lazy"><small><b>1</b>Confirm</small></span>
-            <span class="fp-arrow"></span>
-            <span class="fp-step"><img src="assets/images/fitfrisch/thumbs/ff02.jpg" alt="" width="360" height="432" loading="lazy"><small><b>2</b>Code + reminders</small></span>
-            <span class="fp-arrow"></span>
-            <span class="fp-step"><img src="assets/images/fitfrisch/thumbs/ff06.jpg" alt="" width="360" height="432" loading="lazy"><small><b>3</b>First order</small></span>
-            <span class="fp-arrow"></span>
-            <span class="fp-step"><img src="assets/images/fitfrisch/thumbs/ff08.jpg" alt="" width="360" height="432" loading="lazy"><small><b>✓</b>Order again</small></span>
+          <!-- The landing page in a browser, the welcome email in front with two later emails stacked behind it -->
+          <div class="feature-ff" aria-hidden="true">
+            <div class="ffp">
+              <span class="ffp-page art-browser"><img src="assets/images/fitfrisch/pages/landing.jpg" alt="" width="800" height="500" loading="lazy"></span>
+              <img class="ffp-mail ffp-back2" src="assets/images/fitfrisch/thumbs/ff08.jpg" alt="" width="360" height="432" loading="lazy">
+              <img class="ffp-mail ffp-back1" src="assets/images/fitfrisch/thumbs/ff05.jpg" alt="" width="360" height="432" loading="lazy">
+              <img class="ffp-mail ffp-front" src="assets/images/fitfrisch/thumbs/ff02.jpg" alt="" width="360" height="432" loading="lazy">
+              <span class="ffp-tag ffp-tag-page"><b>1</b>Landing page</span>
+              <span class="ffp-tag ffp-tag-mail"><b>2</b>9 emails</span>
+            </div>
           </div>
         </div>
       </a>
@@ -87,16 +88,47 @@
             <h3>Campaign QA skill</h3>
             <p>A Claude skill that checks each email's code against its brief before it goes out, then lists every issue with its severity and fix. A person approves each fix.</p>
             <p class="feature-facts"><span><b>27/27</b> errors caught</span><span><b>1.5 min</b> vs. 20 by hand</span><span><b>3</b> fix cycles</span></p>
-            <span class="card-meta">Solo, ~3 days · tested on the Fit & Frisch emails</span>
+            <span class="card-meta">Solo, ~3 days</span>
           </div>
           <div class="feature-qa" aria-hidden="true">
             <div class="qa-report">
-              <div class="qa-report-head"><b>campaign-qa-report.xlsx</b><span class="qa-tab is-on">Issues</span></div>
-              <div class="qa-row"><span class="qa-email">FF02_A</span><span class="qa-id">I1</span><span class="qa-text">Code reads DESK-2062, brief says DESK-2026</span><span class="qa-sev sev-blocker">Blocker</span></div>
-              <div class="qa-row"><span class="qa-email">FF09_A</span><span class="qa-id">D5</span><span class="qa-text">Preheader says 30 October, brief 31 October</span><span class="qa-sev sev-blocker">Blocker</span></div>
-              <div class="qa-row"><span class="qa-email">FF08_A</span><span class="qa-id">I4</span><span class="qa-text">Copy tells repeat customers they never ordered</span><span class="qa-sev sev-major">Major</span></div>
+              <div class="qa-report-head"><b>qa-report.xlsx</b><span class="qa-tab is-on">Issues</span></div>
+              <div class="qa-row"><span class="qa-email">FF02_A</span><span class="qa-id">I1</span><span class="qa-text">Code DESK-2062, brief DESK-2026</span><span class="qa-sev sev-blocker">Blocker</span></div>
+              <div class="qa-row"><span class="qa-email">FF09_A</span><span class="qa-id">D5</span><span class="qa-text">Preheader says 30 Oct, brief 31 Oct</span><span class="qa-sev sev-blocker">Blocker</span></div>
+              <div class="qa-row"><span class="qa-email">FF08_A</span><span class="qa-id">I4</span><span class="qa-text">Tells repeat buyers they never ordered</span><span class="qa-sev sev-major">Major</span></div>
               <div class="qa-row"><span class="qa-email">FF08_B</span><span class="qa-id">C7</span><span class="qa-text">Alt text names the wrong bowl</span><span class="qa-sev sev-minor">Minor</span></div>
             </div>
+          </div>
+        </div>
+      </a>
+
+      <a class="card card-feature p-mist" href="projects/mistland">
+        <span class="card-date">Dec. 2026</span>
+        <div class="feature-grid">
+          <div class="feature-text">
+            <div class="tags"><span class="tag">Braze</span><span class="tag">Journey design</span><span class="tag">A/B test</span></div>
+            <h3>Mistland CRM journey</h3>
+            <p>A Braze lifecycle concept for a fictional Berlin coffee roastery: four stages from first sign-up to win-back, with every trigger, message, channel rule and test written out.</p>
+            <p class="feature-facts"><span><b>4</b> stages</span><span><b>21</b> messages</span><span><b>15</b> events</span></p>
+            <span class="card-meta">Solo · concept</span>
+          </div>
+          <div class="feature-mist" aria-hidden="true">
+            <svg class="fm" viewBox="0 0 320 172">
+              <defs><marker id="fm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="fm-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+              <path class="fm-line" d="M272,38 V20 H160 V36"/>
+              <text class="fm-lbl" x="216" y="13">reorder or subscribe</text>
+              <line class="fm-line" x1="96" y1="58" x2="110" y2="58"/>
+              <line class="fm-line" x1="208" y1="58" x2="222" y2="58"/>
+              <path class="fm-line" d="M48,78 V122"/>
+              <path class="fm-line" d="M96,144 H144 V80"/>
+              <path class="fm-line" d="M272,78 V122"/>
+              <path class="fm-line" d="M224,144 H176 V80"/>
+              <g><rect x="0" y="38" width="96" height="40" rx="10"/><text class="fm-n" x="48" y="58">1 Welcome</text></g>
+              <g class="fm-goal"><rect x="112" y="38" width="96" height="40" rx="10"/><text class="fm-n" x="160" y="58">Order placed</text></g>
+              <g><rect x="224" y="38" width="96" height="40" rx="10"/><text class="fm-n" x="272" y="58">3 Second order</text></g>
+              <g><rect x="0" y="124" width="96" height="40" rx="10"/><text class="fm-n" x="48" y="144">2 Browse, cart</text></g>
+              <g><rect x="224" y="124" width="96" height="40" rx="10"/><text class="fm-n" x="272" y="144">4 Win-back</text></g>
+            </svg>
           </div>
         </div>
       </a>
@@ -108,7 +140,6 @@
   <!-- ================= AUTOMATION ================= -->
   <section>
     <div class="wrap">
-      <p class="eyebrow">Section 2</p>
       <h2>Automation</h2>
       <p class="section-intro">Workflows I built and tested myself, from trigger to output.</p>
 
@@ -145,7 +176,6 @@
   <!-- ================= STRATEGY & CAMPAIGNS ================= -->
   <section>
     <div class="wrap">
-      <p class="eyebrow">Section 3</p>
       <h2>Strategy & Campaigns</h2>
       <p class="section-intro">Campaign strategies, ad plans, assets and landing pages, with the AI prompts behind them and how I revised them.</p>
 

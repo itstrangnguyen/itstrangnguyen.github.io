@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mistland: a CRM journey from sign-up to win-back — Trang Nguyen</title>
+<meta name="description" content="A Braze CRM journey concept for a fictional Berlin coffee roastery: four stages from first sign-up to win-back, with every trigger, message, channel rule and test written out before the build.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trang Nguyen">
+<meta property="og:title" content="Mistland: a CRM journey from sign-up to win-back — Trang Nguyen">
+<meta property="og:description" content="A Braze CRM journey concept for a fictional Berlin coffee roastery: four stages from first sign-up to win-back, with every trigger, message, channel rule and test written out before the build.">
+<meta property="og:url" content="https://itstrangnguyen.github.io/projects/mistland">
+<meta property="og:image" content="https://itstrangnguyen.github.io/assets/images/share/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="p-mist">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="../">Trang Nguyen</a>
+    <nav class="site-nav pill-group" aria-label="Main">
+      <a href="../#projects" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>Work</a>
+      <a href="../about-me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>About</a>
+      <a href="../#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= 1. HEADER ================= -->
+  <div class="hero hero-with-art">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">CRM journey · Braze · E-commerce</p>
+          <h1>Mistland: a CRM journey from sign-up to win-back</h1>
+          <p class="lead">A lifecycle concept for a fictional Berlin coffee roastery. Four stages turn a sign-up into a first order, a second order, then a habit, with every trigger, message and test written out before anything is built.</p>
+          <p class="pub-date">Published December 2026</p>
+        </div>
+        <!-- Decorative: the welcome email (W1) and the reorder push (P3) on a lock screen at 08:00, when quiet hours end -->
+        <div class="hero-art art-mist" aria-hidden="true">
+          <div class="a-mail art-card">
+            <div class="mm-head">MISTLAND</div>
+            <svg class="mm-hills" viewBox="0 0 300 110" preserveAspectRatio="none"><rect width="300" height="110" fill="#F1E6E2"/><path d="M0 70 Q60 30 120 58 T240 46 T300 52 V110 H0z" fill="#D9B3AE"/><path d="M0 88 Q70 56 150 80 T300 72 V110 H0z" fill="#9E5A5E"/><path d="M0 100 Q80 84 170 98 T300 94 V110 H0z" fill="#4A2228"/><rect y="40" width="300" height="14" fill="#fff" opacity=".35"/></svg>
+            <div class="mm-body">
+              <p class="mm-h">Hi Lena, here’s your 10%</p>
+              <p class="mm-p">Valid 14 days on your first order.</p>
+              <p class="mm-code">MIST-7K2Q</p>
+              <span class="mm-btn">Shop coffee</span>
+            </div>
+          </div>
+          <div class="a-phone">
+            <p class="ph-date">Sunday 20 December</p>
+            <p class="ph-time">08:00</p>
+            <div class="ph-push">
+              <p class="ph-app"><i></i>MISTLAND<span>now</span></p>
+              <p class="ph-title">Running low on Đắk Lắk Robusta?</p>
+              <p class="ph-text">Order today, it arrives before you run out.</p>
+            </div>
+            <div class="ph-push ph-old"><p class="ph-app"><i></i>MISTLAND<span>5 Dec</span></p><p class="ph-title">How was Đắk Lắk Robusta?</p></div>
+          </div>
+        </div>
+      </div>
+      <dl class="meta meta-fit">
+        <div><dt>Role</dt><dd>Solo</dd></div>
+        <div><dt>Type</dt><dd>Concept, design only</dd></div>
+        <div><dt>Platform</dt><dd>Braze (reference)</dd></div>
+        <div><dt>Channels</dt><dd>Email, push, in-app, sign-up form</dd></div>
+      </dl>
+      <p class="ff-about"><strong>About this project:</strong> Mistland is a fictional brand. This is a design document, not a build: there is no platform account, and every message, trigger and rule is written out as it would be built. All numbers are design choices (wait times, caps, discount sizes) or targets to measure. None are results. A web search found no coffee brand named Mistland; a trademark check is still open.</p>
+      <nav class="subnav ff-subnav" aria-label="On this page">
+        <a href="#scope">01 · Scope</a>
+        <a href="#shop">02 · The shop</a>
+        <a href="#journey">03 · Journey map</a>
+        <a href="#data">04 · Customer data</a>
+        <a href="#channels">05 · Channel rules</a>
+        <a href="#messages">06 · Messages</a>
+        <a href="#measure">07 · Measurement</a>
+        <a href="#ab-test">08 · A/B test</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ================= SCOPE ================= -->
+  <section class="divided" id="scope">
+    <div class="wrap two-col">
+      <div><h2>Scope</h2></div>
+      <div>
+        <p>Mistland roasts robusta and arabica from Vietnam’s Central Highlands in Berlin and sells it online in Germany, through a web shop and a shop app. Most revenue should come from repeat orders, so the journey has one job: <strong>get a first order, then a second, then a habit.</strong></p>
+        <ol class="mist-arc" aria-label="The four stages">
+          <li><b>1</b>Welcome and first purchase</li>
+          <li><b>2</b>Browse and cart abandonment</li>
+          <li><b>3</b>Post-purchase and second order</li>
+          <li><b>4</b>Win-back</li>
+        </ol>
+        <ul class="ff-prod">
+          <li><strong>Design only.</strong> No platform account. Every message, trigger and rule is written out as it would be built.</li>
+          <li><strong>Reference platform: Braze.</strong> Terms such as Canvas, custom events and Content Cards follow Braze.</li>
+          <li><strong>Channels:</strong> email, push, in-app messages and an on-site sign-up form.</li>
+          <li><strong>No invented results.</strong> Numbers on this page are design choices or targets to measure.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE SHOP ================= -->
+  <section id="shop">
+    <div class="wrap">
+      <h2>The shop</h2>
+      <p class="section-intro">What the shop sells decides when each message makes sense: a 250 g bag runs out in about a week, a 1 kg bag in about a month.</p>
+
+      <div class="table-wrap">
+        <table class="mist-table">
+          <thead><tr><th scope="col">Product</th><th scope="col">Size / format</th><th scope="col">Price</th><th scope="col">Why it matters for CRM</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Coffee, beans or ground</th><td>250 g</td><td>€14</td><td>Entry product; runs out in about 1 week</td></tr>
+            <tr><th scope="row">Coffee, beans or ground</th><td>1 kg</td><td>€45</td><td>Repeat buyers; runs out in about 1 month</td></tr>
+            <tr><th scope="row">Drip bags</th><td>Box of 10</td><td>€9</td><td>Low-risk first order; a good sample for gifts</td></tr>
+            <tr><th scope="row">Brewing gear</th><td>Grinder, filters, pour-over</td><td>€8–79</td><td>Cross-sell after the first coffee order</td></tr>
+            <tr><th scope="row">Subscription</th><td>Every 2, 4 or 6 weeks</td><td>10% off each delivery</td><td>Goal of the second-order stage; pause or skip in the app</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mist-cap">Prices are design choices for the scenario.</p>
+
+      <div class="boxes mist-shop-boxes">
+        <div class="box">
+          <p class="label">Shop rules</p>
+          <ul>
+            <li>Free shipping from €35; delivery in Germany takes 1–3 working days.</li>
+            <li>German and English. Market: Germany.</li>
+            <li>The app offers one-tap reorder, order tracking and subscription management. Push and in-app only reach app users.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <p class="label">Customer types</p>
+          <dl class="mist-types">
+            <div><dt>Subscriber</dt><dd>Has an active subscription</dd></div>
+            <div><dt>First-time buyer</dt><dd>Exactly 1 order, no subscription</dd></div>
+            <div><dt>Repeat buyer</dt><dd>2 or more one-off orders, no subscription</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Reorder rule: a small calculator (script.js, [data-runout]) -->
+      <div class="mist-runout" data-runout>
+        <div class="mist-runout-text">
+          <p class="label">The reorder rule</p>
+          <h3>Remind customers 3 days before their coffee runs out</h3>
+          <p>The shop estimates the run-out date: <span class="mist-formula">grams bought ÷ (15 g per cup × cups per day)</span>. Cups per day comes from the brewing quiz; the default is 2. The reminder goes out 3 days early to cover delivery time.</p>
+        </div>
+        <div class="mist-runout-calc">
+          <fieldset class="mist-seg">
+            <legend>Bag size</legend>
+            <label><input type="radio" name="rg" value="250">250 g</label>
+            <label><input type="radio" name="rg" value="1000" checked>1 kg</label>
+          </fieldset>
+          <fieldset class="mist-seg">
+            <legend>Cups per day</legend>
+            <label><input type="radio" name="rc" value="1">1</label>
+            <label><input type="radio" name="rc" value="2" checked>2</label>
+            <label><input type="radio" name="rc" value="3">3</label>
+            <label><input type="radio" name="rc" value="4">4</label>
+          </fieldset>
+          <div class="mist-track" aria-hidden="true">
+            <span class="mt-bar"><i class="mt-ship"></i></span>
+            <span class="mt-pin mt-order"><b>Order</b><span>day 0</span></span>
+            <span class="mt-pin mt-remind"><b>P3 reminder</b><span>day <span data-out="remind2">30</span></span></span>
+            <span class="mt-pin mt-end"><b>Runs out</b><span>day <span data-out="runout2">33</span></span></span>
+          </div>
+          <p class="mist-result" aria-live="polite">Runs out on <b>day <span data-out="runout">33</span></b> · reminder on <b>day <span data-out="remind">30</span></b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= JOURNEY MAP + STAGES ================= -->
+  <section id="journey">
+    <div class="wrap">
+      <h2>Journey map</h2>
+      <p class="section-intro">Four stages move a customer from sign-up to a regular reorder. Stages 1 and 3 run in order; stages 2 and 4 catch customers who stop, and send them back to an order. Each stage has one entry event, clear exits and a 10% control path.</p>
+
+      <figure class="stage mist-stage" data-tabs>
+        <p class="lens-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.7-2.3L4.4 15a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg><span>Click a stage to see its steps.</span></p>
+        <p class="fc-swipe">Swipe sideways to see the whole map.</p>
+        <div class="fc-wrap">
+          <svg class="mj" viewBox="0 0 990 380" role="group" aria-label="Journey map: every stage leads back to the next order">
+            <defs>
+              <marker id="mj-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mj-head" d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs>
+            <!-- Connectors -->
+            <line class="mj-line" x1="220" y1="125" x2="266" y2="125"/>
+            <line class="mj-line" x1="470" y1="125" x2="516" y2="125"/>
+            <line class="mj-line" x1="720" y1="125" x2="766" y2="125"/>
+            <path class="mj-line" d="M870,90 V40 H620 V86"/>
+            <text class="mj-lbl" x="745" y="30">reorder or subscribe</text>
+            <path class="mj-line" d="M370,160 V266"/>
+            <text class="mj-lbl mj-lbl-start" x="382" y="218">views, no order</text>
+            <path class="mj-line" d="M470,305 H590 V164"/>
+            <text class="mj-lbl" x="530" y="295">buys</text>
+            <path class="mj-line" d="M870,160 V266"/>
+            <text class="mj-lbl mj-lbl-start" x="882" y="218">no order</text>
+            <path class="mj-line" d="M770,305 H650 V164"/>
+            <text class="mj-lbl" x="710" y="295">orders again</text>
+
+            <!-- Nodes: the four stages switch the tabs below -->
+            <g class="mj-static"><rect x="20" y="90" width="200" height="70" rx="14"/><text class="mj-t" x="120" y="116">Sign-up</text><text class="mj-s" x="120" y="140">form, checkout or app</text></g>
+            <g class="mj-node" data-tab-go="s1" role="button" tabindex="0" aria-label="Stage 1: Welcome. Show its steps"><rect x="270" y="90" width="200" height="70" rx="14"/><text class="mj-t" x="370" y="116">1 Welcome</text><text class="mj-s" x="370" y="140">W0–W6, 14 days</text></g>
+            <g class="mj-goal"><rect x="520" y="90" width="200" height="70" rx="14"/><text class="mj-t" x="620" y="116">Order placed</text><text class="mj-s" x="620" y="140">first or repeat</text></g>
+            <g class="mj-node" data-tab-go="s3" role="button" tabindex="0" aria-label="Stage 3: Post-purchase. Show its steps"><rect x="770" y="90" width="200" height="70" rx="14"/><text class="mj-t" x="870" y="116">3 Post-purchase</text><text class="mj-s" x="870" y="140">P1–P5, from delivery</text></g>
+            <g class="mj-node" data-tab-go="s2" role="button" tabindex="0" aria-label="Stage 2: Browse and cart. Show its steps"><rect x="270" y="270" width="200" height="70" rx="14"/><text class="mj-t" x="370" y="296">2 Browse and cart</text><text class="mj-s" x="370" y="320">B1, C1–C3, any stage</text></g>
+            <g class="mj-node" data-tab-go="s4" role="button" tabindex="0" aria-label="Stage 4: Win-back. Show its steps"><rect x="770" y="270" width="200" height="70" rx="14"/><text class="mj-t" x="870" y="296">4 Win-back</text><text class="mj-s" x="870" y="320">R1–R4, then sunset</text></g>
+          </svg>
+        </div>
+
+        <div class="lens-tabs" role="tablist" aria-label="Journey stage">
+          <button type="button" role="tab" data-tab="s1" aria-selected="true"><span class="part-num">1</span>Welcome</button>
+          <button type="button" role="tab" data-tab="s2" aria-selected="false" tabindex="-1"><span class="part-num">2</span>Browse and cart</button>
+          <button type="button" role="tab" data-tab="s3" aria-selected="false" tabindex="-1"><span class="part-num">3</span>Post-purchase</button>
+          <button type="button" role="tab" data-tab="s4" aria-selected="false" tabindex="-1"><span class="part-num">4</span>Win-back</button>
+        </div>
+
+        <!-- Stage 1 -->
+        <div class="mist-pane" role="tabpanel" aria-label="Stage 1: Welcome and first purchase" data-tab-pane="s1">
+          <dl class="mist-eeg">
+            <div><dt>Entry</dt><dd><code>signed_up</code></dd></div>
+            <div><dt>Exit</dt><dd><code>order_placed</code>, which moves the customer to Stage 3</dd></div>
+            <div><dt>Goal</dt><dd>First order within 14 days</dd></div>
+          </dl>
+          <div class="table-wrap">
+            <table class="mist-table mist-steps">
+              <thead><tr><th scope="col">Step</th><th scope="col">Timing</th><th scope="col">Channel</th><th scope="col">Who gets it</th><th scope="col">Goal</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="mist-code">W0</span>Confirm sign-up</th><td>Right after sign-up</td><td>Email (service)</td><td>Everyone</td><td>Double opt-in</td></tr>
+                <tr><th scope="row"><span class="mist-code">W1</span>Welcome and code</th><td>On <code>email_confirmed</code></td><td>Email + in-app</td><td>Everyone</td><td>Deliver the 10% code; the in-app message shows at the next app visit and ends when the code expires</td></tr>
+                <tr><th scope="row"><span class="mist-code">W2</span>Brewing quiz</th><td>Day 2</td><td>Email; in-app at the next app visit</td><td>Quiz not done</td><td>Collect brew method and cups per day</td></tr>
+                <tr><th scope="row"><span class="mist-code">W3</span>Picks for your brew</th><td>Day 4</td><td>Email</td><td>Everyone</td><td>3 coffees for their brew method (bestsellers if no quiz); app download block for non-app users</td></tr>
+                <tr><th scope="row"><span class="mist-code">W4</span>Push explainer</th><td>Next app visit after <code>app_installed</code></td><td>In-app, then the phone prompt</td><td>App users without push</td><td>Unlock push</td></tr>
+                <tr><th scope="row"><span class="mist-code">W5</span>Low-risk start</th><td>Day 7</td><td>Email</td><td>No order yet</td><td>Drip bags (€9) as a first try</td></tr>
+                <tr><th scope="row"><span class="mist-code">W6</span>Code expires</th><td>Day 12</td><td>Push if enabled, else email</td><td>No order yet</td><td>Last reminder; the code ends on day 14</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="mist-notes">
+            <li>The control path gets W0 and W1 only, because the sign-up form promised the code. It tests whether W2–W6 add first orders.</li>
+            <li>After day 14 without an order, the customer stays subscribed and gets the regular newsletter. Stage 2 still applies.</li>
+          </ul>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="mist-pane" role="tabpanel" aria-label="Stage 2: Browse and cart abandonment" data-tab-pane="s2" hidden>
+          <dl class="mist-eeg">
+            <div><dt>Entry</dt><dd><code>product_viewed</code>, <code>added_to_cart</code> or <code>checkout_started</code> without an order</dd></div>
+            <div><dt>Exit</dt><dd><code>order_placed</code></dd></div>
+            <div><dt>Goal</dt><dd>Recover the order within 3 days</dd></div>
+          </dl>
+          <div class="table-wrap">
+            <table class="mist-table mist-steps">
+              <thead><tr><th scope="col">Step</th><th scope="col">Timing</th><th scope="col">Channel</th><th scope="col">Who gets it</th><th scope="col">Goal</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="mist-code">B1</span>Browse reminder</th><td>4 h after <code>product_viewed</code>, no add to cart</td><td>Push if enabled, else email</td><td>Not in a cart flow; max once per 7 days</td><td>The viewed coffee plus 2 others for their brew method</td></tr>
+                <tr><th scope="row"><span class="mist-code">C1</span>Cart reminder</th><td>1 h after <code>added_to_cart</code>; 30 min after <code>checkout_started</code></td><td>Push if enabled, else email</td><td>No order</td><td>Show the cart; no discount</td></tr>
+                <tr><th scope="row"><span class="mist-code">C2</span>Second reminder</th><td>24 h</td><td>Email</td><td>No order</td><td>Taste notes and reviews; amount left to free shipping</td></tr>
+                <tr><th scope="row"><span class="mist-code">C3</span>Last reminder</th><td>72 h</td><td>Email + in-app</td><td>No order</td><td>Cart under €35 and no discount in 30 days: free-shipping code. Otherwise a plain reminder</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="mist-notes">
+            <li>Only known profiles enter: signed-in customers, or people who clicked a Mistland email on this device. Anonymous visitors can’t be reached.</li>
+            <li>Entering the cart flow ends the browse flow. Items out of stock are left out of the reminder.</li>
+          </ul>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="mist-pane" role="tabpanel" aria-label="Stage 3: Post-purchase and second order" data-tab-pane="s3" hidden>
+          <dl class="mist-eeg">
+            <div><dt>Entry</dt><dd><code>order_placed</code> (one-off orders)</dd></div>
+            <div><dt>Exit</dt><dd>The next <code>order_placed</code> restarts the stage; <code>subscription_started</code> ends subscription offers</dd></div>
+            <div><dt>Goal</dt><dd>A second order before the coffee runs out</dd></div>
+          </dl>
+          <div class="table-wrap">
+            <table class="mist-table mist-steps">
+              <thead><tr><th scope="col">Step</th><th scope="col">Timing</th><th scope="col">Channel</th><th scope="col">Who gets it</th><th scope="col">Goal</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="mist-code">P1</span>Brewing guide</th><td>1 day after <code>order_delivered</code></td><td>Email; in-app tip for app users</td><td>First-time buyers</td><td>Brew the coffee they bought with their method</td></tr>
+                <tr><th scope="row"><span class="mist-code">P2</span>Review ask</th><td>5 days after <code>order_delivered</code></td><td>Email; push for app users</td><td>All buyers</td><td>Rating and review; ends on <code>review_submitted</code></td></tr>
+                <tr><th scope="row"><span class="mist-code">P3</span>Reorder reminder</th><td>3 days before <a href="#shop">the run-out date</a></td><td>Push if enabled, else email</td><td>No new order since</td><td>One-tap reorder of the same coffee</td></tr>
+                <tr><th scope="row"><span class="mist-code">P4a</span>Try another roast</th><td>2 days after P3, no order</td><td>Email</td><td>First-time buyers</td><td>A second coffee picked for their brew method</td></tr>
+                <tr><th scope="row"><span class="mist-code">P4b</span>Subscription offer</th><td>2 days after P3, no order</td><td>Email + in-app</td><td>Repeat buyers (2+ orders)</td><td>Subscription at 10% off</td></tr>
+                <tr><th scope="row"><span class="mist-code">P5</span>Gear cross-sell</th><td>14 days after the second order</td><td>Email</td><td>Repeat buyers with no gear order</td><td>Grinder or filters for their brew method</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="mist-notes">
+            <li>Order confirmation, shipping and delivery messages are transactional and sit outside this stage.</li>
+            <li>Subscribers skip P3–P5. Before each delivery they get a service message to skip or change it.</li>
+          </ul>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="mist-pane" role="tabpanel" aria-label="Stage 4: Win-back" data-tab-pane="s4" hidden>
+          <dl class="mist-eeg">
+            <div><dt>Entry</dt><dd>No order 30 days after the run-out date, no active subscription. Without a run-out date: 60 days after the last order</dd></div>
+            <div><dt>Exit</dt><dd><code>order_placed</code>, which moves the customer back to Stage 3</dd></div>
+            <div><dt>Goal</dt><dd>One more order, or a clean exit from the list</dd></div>
+          </dl>
+          <div class="table-wrap">
+            <table class="mist-table mist-steps">
+              <thead><tr><th scope="col">Step</th><th scope="col">Timing</th><th scope="col">Channel</th><th scope="col">Who gets it</th><th scope="col">Goal</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="mist-code">R1</span>What’s new</th><td>Day 0</td><td>Email</td><td>Everyone in the stage</td><td>New roasts since their last order; no discount</td></tr>
+                <tr><th scope="row"><span class="mist-code">R2</span>Free shipping</th><td>Day 7</td><td>Push if enabled, plus email</td><td>No order; no discount in 30 days</td><td>Free shipping on the next order, valid 14 days</td></tr>
+                <tr><th scope="row"><span class="mist-code">R3</span>Preference check</th><td>Day 21</td><td>Email</td><td>No order</td><td>Choose: fewer emails, a different coffee, or unsubscribe</td></tr>
+                <tr><th scope="row"><span class="mist-code">R4</span>Sunset</th><td>Day 51</td><td>None</td><td>No click or site visit since R3</td><td>Stop marketing email to protect deliverability</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="mist-notes">
+            <li>R4 uses clicks and site visits, not opens. Apple Mail Privacy Protection marks many emails as opened that nobody read.</li>
+            <li>A cancelled subscription (<code>subscription_cancelled</code>) gets one save message right away: ask for the reason and offer a pause instead.</li>
+          </ul>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= CUSTOMER DATA ================= -->
+  <section id="data">
+    <div class="wrap">
+      <h2>Customer data</h2>
+      <p class="section-intro">The journeys run on 12 profile attributes and 15 events. Attributes describe who the customer is now; events record what they did, and start or end the journeys.</p>
+
+      <div class="stage mist-data" data-tabs>
+        <div class="lens-tabs" role="tablist" aria-label="Customer data">
+          <button type="button" role="tab" data-tab="attrs" aria-selected="true"><span class="part-num">12</span>Profile attributes</button>
+          <button type="button" role="tab" data-tab="events" aria-selected="false" tabindex="-1"><span class="part-num">15</span>Events</button>
+        </div>
+        <div role="tabpanel" aria-label="Profile attributes" data-tab-pane="attrs">
+          <div class="table-wrap">
+            <table class="mist-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Example</th><th scope="col">Used for</th><th scope="col">Braze note</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>first_name</code></th><td>Lena</td><td>Greeting, with fallback “Hallo”</td><td>Standard attribute</td></tr>
+                <tr><th scope="row"><code>language</code></th><td>de / en</td><td>Message language</td><td>Standard attribute</td></tr>
+                <tr><th scope="row"><code>email_subscribe</code></th><td>opted_in</td><td>Email consent after double opt-in</td><td>Standard state: opted_in / subscribed / unsubscribed</td></tr>
+                <tr><th scope="row"><code>push_subscribe</code> + push enabled</th><td>opted_in, true</td><td>Push only goes to users with both</td><td>Standard state + valid push token</td></tr>
+                <tr><th scope="row"><code>app_installed</code></th><td>true</td><td>Branch: app user or not</td><td>Custom attribute</td></tr>
+                <tr><th scope="row"><code>brew_method</code></th><td>filter</td><td>Product picks in messages</td><td>Custom attribute, from the quiz</td></tr>
+                <tr><th scope="row"><code>cups_per_day</code></th><td>2</td><td>Reorder rule</td><td>Custom attribute, from the quiz; default 2</td></tr>
+                <tr><th scope="row"><code>orders_count</code></th><td>1</td><td>Customer type, stage entry</td><td>Custom attribute, updated by the shop</td></tr>
+                <tr><th scope="row"><code>last_order_date</code></th><td>2026-11-20</td><td>Win-back timing</td><td>Custom attribute (date)</td></tr>
+                <tr><th scope="row"><code>last_order_grams</code></th><td>1000</td><td>Reorder rule</td><td>Custom attribute</td></tr>
+                <tr><th scope="row"><code>expected_runout_date</code></th><td>2026-12-23</td><td>Reorder reminder</td><td>Custom attribute, set by the shop at each order</td></tr>
+                <tr><th scope="row"><code>subscription_status</code></th><td>none / active / paused / cancelled</td><td>Who gets subscription offers</td><td>Custom attribute</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div role="tabpanel" aria-label="Events" data-tab-pane="events" hidden>
+          <div class="table-wrap">
+            <table class="mist-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Key properties</th><th scope="col">Role in the journey</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>signed_up</code></th><td>source (pop-up, checkout, app)</td><td>Starts the welcome stage</td></tr>
+                <tr><th scope="row"><code>email_confirmed</code></th><td>–</td><td>Double opt-in done; unlocks marketing email</td></tr>
+                <tr><th scope="row"><code>quiz_completed</code></th><td>brew_method, cups_per_day</td><td>Personalizes product picks</td></tr>
+                <tr><th scope="row"><code>app_installed</code></th><td>platform</td><td>Moves the customer to app-first messages</td></tr>
+                <tr><th scope="row"><code>push_permission_granted</code></th><td>–</td><td>Unlocks push</td></tr>
+                <tr><th scope="row"><code>product_viewed</code></th><td>product_id, category</td><td>Starts browse abandonment</td></tr>
+                <tr><th scope="row"><code>added_to_cart</code></th><td>product_id, cart_value</td><td>Starts cart abandonment</td></tr>
+                <tr><th scope="row"><code>checkout_started</code></th><td>cart_value</td><td>Upgrades browse or cart to checkout abandonment</td></tr>
+                <tr><th scope="row"><code>order_placed</code></th><td>order_id, value, grams, items</td><td>Ends abandonment flows; starts post-purchase</td></tr>
+                <tr><th scope="row"><code>order_delivered</code></th><td>order_id</td><td>Times the review and tips messages</td></tr>
+                <tr><th scope="row"><code>review_submitted</code></th><td>rating</td><td>Ends the review ask</td></tr>
+                <tr><th scope="row"><code>subscription_started</code> / <code>paused</code> / <code>cancelled</code></th><td>interval</td><td>Ends subscription offers; starts the save flow on cancel</td></tr>
+                <tr><th scope="row"><code>unsubscribed</code> (email)</th><td>–</td><td>Stops email steps; push may continue</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="mist-braze">
+          <p class="label">Braze notes</p>
+          <ul class="mist-notes">
+            <li><code>order_placed</code> is sent as a Braze purchase event, one per product, so revenue shows in Canvas reports.</li>
+            <li>The other events are custom events with properties. Canvas uses them as entry triggers (action-based delivery) and as exit criteria.</li>
+            <li>The shop, not Braze, calculates <code>expected_runout_date</code> and sends it as an attribute. Braze only reads it.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHANNEL RULES ================= -->
+  <section id="channels">
+    <div class="wrap">
+      <h2>Channel rules</h2>
+      <p class="section-intro">Email is the main channel in every stage. Push handles short, time-sensitive steps for app users, and in-app messages work inside the app. Legal points are design assumptions for Germany; Compliance confirms them before launch.</p>
+
+      <div class="mist-channels">
+        <div class="box mist-ch">
+          <span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <h3>Email</h3>
+          <dl>
+            <div><dt>Reaches</dt><dd>Profiles with <code>email_subscribe</code> = opted_in</dd></div>
+            <div><dt>Consent</dt><dd>Double opt-in; for buyers, possibly the existing-customer exception (§7(3) UWG)</dd></div>
+            <div><dt>Use for</dt><dd>Offers, product picks, tips; one email in every stage</dd></div>
+            <div class="is-not"><dt>Not for</dt><dd>Nudges that must land within the hour</dd></div>
+          </dl>
+        </div>
+        <div class="box mist-ch">
+          <span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3M9.5 7.5h5v3h-5z"/></svg></span>
+          <h3>Push</h3>
+          <dl>
+            <div><dt>Reaches</dt><dd>App users with <code>push_subscribe</code> = opted_in and push enabled</dd></div>
+            <div><dt>Consent</dt><dd>Phone permission, asked after an in-app explainer</dd></div>
+            <div><dt>Use for</dt><dd>Cart reminder, delivery, reorder reminder</dd></div>
+            <div class="is-not"><dt>Not for</dt><dd>Long content; more than 1 a day</dd></div>
+          </dl>
+        </div>
+        <div class="box mist-ch">
+          <span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><rect x="8.5" y="8" width="7" height="6" rx="1"/></svg></span>
+          <h3>In-app message</h3>
+          <dl>
+            <div><dt>Reaches</dt><dd>App users while the app is open</dd></div>
+            <div><dt>Consent</dt><dd>No extra consent assumed; Compliance to confirm for promotional content</dd></div>
+            <div><dt>Use for</dt><dd>Push explainer, brewing quiz, offers with an end date at the next app visit</dd></div>
+            <div class="is-not"><dt>Not for</dt><dd>Anything that must reach the customer today</dd></div>
+          </dl>
+        </div>
+        <div class="box mist-ch">
+          <span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6"/><path d="M15 14h2"/></svg></span>
+          <h3>On-site sign-up form</h3>
+          <dl>
+            <div><dt>Reaches</dt><dd>Web visitors not signed in</dd></div>
+            <div><dt>Consent</dt><dd>Collects email consent and starts double opt-in</dd></div>
+            <div><dt>Use for</dt><dd>Sign-up with the welcome offer</dd></div>
+            <div class="is-not"><dt>Not for</dt><dd>Customers who are already subscribed</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <h3 class="qa-sub mist-sub">Rules every stage follows</h3>
+      <div class="mist-rules">
+        <div class="box">
+          <p class="label">Frequency and timing</p>
+          <p class="mist-caps"><span><b>1</b>/day</span><span><b>3</b>/week</span><small>email and push, each</small></p>
+          <ul>
+            <li>In-app: max 1 per app session. In Braze: global frequency capping.</li>
+            <li>Order confirmation and shipping are transactional: outside the caps, no promotional content.</li>
+            <li>Quiet hours: no push from 21:00 to 08:00 Berlin time. A push due then waits until 08:00.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <p class="label">Channel order inside a step</p>
+          <ol class="mist-order">
+            <li><b>App user with push enabled</b><span>Push first; email follows only if the customer hasn’t acted after the wait</span></li>
+            <li><b>Everyone else</b><span>Email only</span></li>
+          </ol>
+        </div>
+        <div class="box">
+          <p class="label">Priority and exits</p>
+          <p class="mist-prio"><span>Checkout</span><i aria-hidden="true">›</i><span>Cart</span><i aria-hidden="true">›</i><span>Browse</span></p>
+          <ul>
+            <li>One conversion flow at a time. Entering a higher flow exits the lower ones.</li>
+            <li><code>order_placed</code> exits every abandonment flow and stops welcome offer reminders.</li>
+            <li>An email unsubscribe stops email steps only; push and in-app continue if allowed.</li>
+            <li><code>subscription_started</code> exits all subscription offers.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <p class="label">Discount rules</p>
+          <ul>
+            <li>Welcome: 10% off the first order, valid 14 days.</li>
+            <li>Abandonment: no discount in the first reminder.</li>
+            <li>Max one discount per customer in 30 days. Win-back offers free shipping before any % off.</li>
+          </ul>
+        </div>
+        <div class="box mist-holdout">
+          <p class="label">Holdout groups</p>
+          <div class="mist-hold-bars" aria-hidden="true">
+            <span class="hb-row"><i style="width:5%"></i><em>5% global control</em></span>
+            <span class="hb-row"><i style="width:10%"></i><em>10% control path per journey</em></span>
+          </div>
+          <ul>
+            <li>5% of customers sit in a Braze Global Control Group and get no journey messages.</li>
+            <li>Each journey sends 10% of entrants down a no-message control path.</li>
+            <li>Results are read as an A/B test: spend per customer, messaged vs. control.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MESSAGE SPECS ================= -->
+  <section id="messages">
+    <div class="wrap">
+      <h2>Message specs</h2>
+      <p class="section-intro">Each step has one job and one call to action. The copy below is an English outline; German versions are written at build time and picked by the <code>language</code> attribute.</p>
+
+      <div class="table-wrap" data-collapse="7" data-collapse-label="messages">
+        <table class="mist-table mist-specs">
+          <thead><tr><th scope="col">Step</th><th scope="col">Channel</th><th scope="col">Subject / title</th><th scope="col">Preheader / body</th><th scope="col">CTA → destination</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="mist-code">W0</span></th><td>Email</td><td>Confirm your sign-up</td><td>One click and your 10% code is on its way</td><td><b>Confirm my email</b> → confirmation link</td></tr>
+            <tr><th scope="row"><span class="mist-code">W1</span></th><td>Email + in-app</td><td>Hi {first name}, here’s your 10%</td><td>Valid 14 days on your first order</td><td><b>Shop coffee</b> → coffee page</td></tr>
+            <tr><th scope="row"><span class="mist-code">W2</span></th><td>Email; in-app</td><td>Phin, filter or espresso?</td><td>3 questions, then we pick your coffee</td><td><b>Take the quiz</b> → quiz</td></tr>
+            <tr><th scope="row"><span class="mist-code">W3</span></th><td>Email</td><td>3 coffees for your {brew method}</td><td>Picked by our roasters for how you brew</td><td><b>See the picks</b> → filtered coffee page</td></tr>
+            <tr><th scope="row"><span class="mist-code">W4</span></th><td>In-app</td><td>Want a heads-up when your coffee ships?</td><td>Delivery and reorder reminders, max 3 a week</td><td><b>Allow notifications</b> → phone prompt; Not now</td></tr>
+            <tr><th scope="row"><span class="mist-code">W5</span></th><td>Email</td><td>Not sure yet? Start with drip bags</td><td>10 cups, no grinder needed, €9</td><td><b>Try drip bags</b> → product page</td></tr>
+            <tr><th scope="row"><span class="mist-code">W6</span></th><td>Push, else email</td><td>Your 10% ends in 2 days</td><td>Use it on any coffee</td><td><b>Shop coffee</b> → coffee page</td></tr>
+            <tr><th scope="row"><span class="mist-code">B1</span></th><td>Push, else email</td><td>Still thinking about {product}?</td><td>Plus 2 more for {brew method}</td><td><b>View coffee</b> → product page</td></tr>
+            <tr><th scope="row"><span class="mist-code">C1</span></th><td>Push, else email</td><td>Your cart is saved</td><td>{product} and {n} more items</td><td><b>Back to cart</b> → cart</td></tr>
+            <tr><th scope="row"><span class="mist-code">C2</span></th><td>Email</td><td>What {product} tastes like</td><td>Tasting notes, reviews, €{x} to free shipping</td><td><b>Complete order</b> → cart</td></tr>
+            <tr><th scope="row"><span class="mist-code">C3</span></th><td>Email + in-app</td><td>Last reminder: your cart</td><td>Under €35: free-shipping code for 48 h</td><td><b>Complete order</b> → cart</td></tr>
+            <tr><th scope="row"><span class="mist-code">P1</span></th><td>Email; in-app tip</td><td>How to brew your {product}</td><td>Grind size, ratio and water temperature for {brew method}</td><td><b>Watch the 2-min guide</b> → guide page</td></tr>
+            <tr><th scope="row"><span class="mist-code">P2</span></th><td>Email; push</td><td>How was {product}?</td><td>Rate it in one tap</td><td><b>Rate it</b> → review form</td></tr>
+            <tr><th scope="row"><span class="mist-code">P3</span></th><td>Push, else email</td><td>Running low on {product}?</td><td>Order today, it arrives before you run out</td><td><b>Reorder</b> → prefilled cart</td></tr>
+            <tr><th scope="row"><span class="mist-code">P4a</span></th><td>Email</td><td>Ready for a second roast?</td><td>A new coffee picked for {brew method}</td><td><b>Try it</b> → product page</td></tr>
+            <tr><th scope="row"><span class="mist-code">P4b</span></th><td>Email + in-app</td><td>Never run out: subscribe and save 10%</td><td>Every 2, 4 or 6 weeks; pause or skip in the app</td><td><b>Start subscription</b> → subscription page</td></tr>
+            <tr><th scope="row"><span class="mist-code">P5</span></th><td>Email</td><td>Get more from your beans</td><td>The grinder or filters for {brew method}</td><td><b>Shop gear</b> → gear page</td></tr>
+            <tr><th scope="row"><span class="mist-code">R1</span></th><td>Email</td><td>New on the roaster since {last order month}</td><td>3 coffees you haven’t tried</td><td><b>See new roasts</b> → new arrivals</td></tr>
+            <tr><th scope="row"><span class="mist-code">R2</span></th><td>Push + email</td><td>Free shipping on your next bag</td><td>Valid 14 days</td><td><b>Shop coffee</b> → coffee page</td></tr>
+            <tr><th scope="row"><span class="mist-code">R3</span></th><td>Email</td><td>Should we write less?</td><td>Fewer emails, a different coffee, or unsubscribe</td><td><b>Update preferences</b> → preference center</td></tr>
+            <tr><th scope="row"><span class="mist-code">Save</span></th><td>Email; in-app</td><td>Before you go: pause instead?</td><td>Tell us why, or pause for up to 8 weeks</td><td><b>Pause subscription</b> → subscription page</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mist-build">
+        <div>
+          <h3 class="qa-list-h">Build notes (Braze)</h3>
+          <ul class="ff-prod">
+            <li>Every <code>{field}</code> has a fallback. The greeting, for example:</li>
+          </ul>
+          <div class="prompt mist-liquid">{% if ${language} == 'en' %}Hi{% else %}Hallo{% endif %} {{${first_name} | default: ''}}</div>
+        </div>
+        <ul class="ff-prod mist-build-list">
+          <li>W1 uses a unique code from a Braze promotion code list, so codes can’t be shared.</li>
+          <li>Push titles stay under 40 characters and bodies under 100, so they aren’t cut off on the lock screen.</li>
+          <li>Each message goes through pre-send QA (links, UTM, fallbacks, footer) before launch, for example with my <a href="campaign-qa">Campaign QA skill</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MEASUREMENT PLAN ================= -->
+  <section id="measure">
+    <div class="wrap">
+      <h2>Measurement plan</h2>
+      <p class="section-intro">Each stage is judged on one main metric, compared between the messaged group and its 10% control path. Nothing has been measured yet: this section defines what to measure and how to decide.</p>
+
+      <ol class="mist-kpis">
+        <li class="box">
+          <p class="label">Stage 1 · Welcome</p>
+          <h3>First-order rate</h3>
+          <p class="mist-kpi-when">within 14 days of sign-up</p>
+          <dl>
+            <div><dt>Supporting</dt><dd>Quiz completion; push opt-in rate of app users; code redemption</dd></div>
+            <div><dt>Guardrails</dt><dd>Unsubscribe and spam complaint rate</dd></div>
+          </dl>
+        </li>
+        <li class="box">
+          <p class="label">Stage 2 · Browse and cart</p>
+          <h3>Recovered-order rate</h3>
+          <p class="mist-kpi-when">within 3 days of entry</p>
+          <dl>
+            <div><dt>Supporting</dt><dd>Revenue per entrant; share of recoveries using the C3 code</dd></div>
+            <div><dt>Guardrails</dt><dd>Discount cost per recovered order; unsubscribes</dd></div>
+          </dl>
+        </li>
+        <li class="box">
+          <p class="label">Stage 3 · Post-purchase</p>
+          <h3>Second-order rate</h3>
+          <p class="mist-kpi-when">by run-out date + 14 days</p>
+          <dl>
+            <div><dt>Supporting</dt><dd>Subscription start rate; review rate</dd></div>
+            <div><dt>Guardrails</dt><dd>Push opt-out rate</dd></div>
+          </dl>
+        </li>
+        <li class="box">
+          <p class="label">Stage 4 · Win-back</p>
+          <h3>Reactivation rate</h3>
+          <p class="mist-kpi-when">within 30 days of entry</p>
+          <dl>
+            <div><dt>Supporting</dt><dd>Revenue per entrant; number sunset at R4</dd></div>
+            <div><dt>Guardrails</dt><dd>Spam complaint rate</dd></div>
+          </dl>
+        </li>
+      </ol>
+
+      <div class="mist-read">
+        <div>
+          <h3 class="qa-list-h">How results are read</h3>
+          <ul class="ff-prod">
+            <li>Like an A/B test: the gap between messaged and control, with a 95% range. A range that crosses zero means no proven effect.</li>
+            <li>Revenue is read as spend per customer, counting customers who spent nothing, so the stages can be compared in euros.</li>
+            <li>Clicks and orders count; opens don’t, because Apple Mail Privacy Protection inflates them.</li>
+            <li>Before reading a stage, check that both groups have enough customers. A small stage may need several weeks of entrants.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="qa-list-h">Review rhythm</h3>
+          <ol class="steps mist-rhythm">
+            <li><div><strong>Weekly</strong><span>Volume per step, errors, unsubscribes and complaints.</span></div></li>
+            <li><div><strong>Once a stage has enough entrants</strong><span>Read the main metric; keep, change or stop each step.</span></div></li>
+            <li><div><strong>One change at a time</strong><span>Timing, channel or offer, so the next read shows what caused the change.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= A/B TEST ================= -->
+  <section id="ab-test">
+    <div class="wrap">
+      <h2>A/B test: winter blend discount</h2>
+      <p class="section-intro">The winter blend launch tests two questions at once: does a discount earn more than no discount, and does a percentage or a euro amount convert better? Recipients are split at random into three equal groups that get the same email and push, except for the offer.</p>
+
+      <div class="mist-split">
+        <div class="mist-arm is-control">
+          <p class="label">Control · 1/3</p>
+          <p class="mist-offer">No discount</p>
+          <p class="mist-arm-foot">Order attribution only</p>
+        </div>
+        <div class="mist-arm">
+          <p class="label">Test A · 1/3</p>
+          <p class="mist-offer">15% off</p>
+          <p class="mist-arm-min">minimum order €35</p>
+          <p class="mist-arm-foot">Unique code list A</p>
+        </div>
+        <div class="mist-arm">
+          <p class="label">Test B · 1/3</p>
+          <p class="mist-offer">€5 off</p>
+          <p class="mist-arm-min">minimum order €35</p>
+          <p class="mist-arm-foot">Unique code list B</p>
+        </div>
+      </div>
+      <p class="note mist-equal"><strong>Same value, different format.</strong> At the €35 minimum, 15% is €5.25, about the same as €5 off. So the test compares the format, not the size of the discount.</p>
+
+      <h3 class="qa-sub mist-sub">Questions and decision rules, set before launch</h3>
+      <div class="table-wrap">
+        <table class="mist-table">
+          <thead><tr><th scope="col">Question</th><th scope="col">Comparison</th><th scope="col">Main metric</th><th scope="col">Decision</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Is a discount worth it?</th><td>Test A vs. control; Test B vs. control</td><td>Revenue per recipient after the discount</td><td>Send a discount only if its 95% range is above zero</td></tr>
+            <tr><th scope="row">Which format converts more?</th><td>Test A vs. Test B</td><td>Order rate within 14 days</td><td>Pick the format with the higher rate if the gap is real; otherwise the one with more revenue per recipient</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="mist-notes mist-notes-after">
+        <li>The control group shows how many people buy the winter blend without any discount. Orders above that level are what the discount adds.</li>
+        <li>Revenue is counted after the discount, so a higher order rate that gives away too much margin doesn’t count as a win.</li>
+      </ul>
+
+      <div class="mist-read">
+        <div>
+          <h3 class="qa-list-h">Setup rules</h3>
+          <ul class="ff-prod">
+            <li><strong>Audience:</strong> customers with marketing email or push consent. Excluded: subscribers (they already get 10%), anyone who used a discount in the last 30 days, and the global control group.</li>
+            <li>Same subject line, content, send time and channel order in all three groups. Only the offer changes.</li>
+            <li><strong>In Braze:</strong> one campaign with three variants, one of them a control with no offer line, and a separate promotion code list per test group.</li>
+            <li>Before launch, calculate the group size needed from the current order rate. If the list is too small, run the test longer or drop one test group.</li>
+          </ul>
+          <div class="qa-answer mist-hypo">
+            <p class="label">Hypothesis</p>
+            <p>On baskets under €100, a percentage feels bigger than the same euro amount, so Test A converts more.</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="qa-list-h">Guardrails</h3>
+          <ul class="ff-prod">
+            <li>Unsubscribe rate per group.</li>
+            <li>Average order value: does the €35 minimum push small baskets up, or stop people from ordering?</li>
+            <li>Full-price orders in the 60 days after: does a discount teach customers to wait for the next one?</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="qa-sub mist-sub">More test ideas</h3>
+      <p class="sub-intro">Each test changes one thing, and keeps a control where the question is “does this step help at all?”</p>
+      <div class="table-wrap">
+        <table class="mist-table">
+          <thead><tr><th scope="col">Test</th><th scope="col">Variants</th><th scope="col">Main metric</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="mist-code">P3</span>Reorder timing</th><td>3 days vs. 6 days before run-out</td><td>Second-order rate</td></tr>
+            <tr><th scope="row"><span class="mist-code">C1</span>Channel for app users</th><td>Push vs. email</td><td>Recovered-order rate; push opt-out as guardrail</td></tr>
+            <tr><th scope="row"><span class="mist-code">P4b</span>Subscription framing</th><td>“Save 10%” vs. “Never run out”</td><td>Subscription start rate</td></tr>
+            <tr><th scope="row"><span class="mist-code">W1</span>Welcome offer</th><td>10% off vs. free shipping</td><td>First-order rate and revenue per sign-up</td></tr>
+            <tr><th scope="row"><span class="mist-code">R2</span>Win-back offer</th><td>Free shipping vs. no offer</td><td>Reactivation rate</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAGER ================= -->
+  <section>
+    <div class="wrap pager">
+      <a href="campaign-qa"><small>Previous</small>Campaign QA skill</a>
+      <a href="feedback-classifier" style="text-align:right"><small>Next</small>Automated Feedback Classifier</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year></span> Trang Nguyen</span>
+    <span><a href="../#contact">Contact</a></span>
+  </div>
+</footer>
+
+<!-- Scroll rail: section markers on the left (wide screens only); the current section lights up (script.js) -->
+<nav class="scroll-rail" aria-label="Sections" data-show="0.55">
+  <span class="rail-fill" aria-hidden="true"></span>
+  <a href="#scope"><span class="rail-dot">1</span><span class="rail-label">Scope</span></a>
+  <a href="#shop"><span class="rail-dot">2</span><span class="rail-label">The shop</span></a>
+  <a href="#journey"><span class="rail-dot">3</span><span class="rail-label">Journey map</span></a>
+  <a href="#data"><span class="rail-dot">4</span><span class="rail-label">Customer data</span></a>
+  <a href="#channels"><span class="rail-dot">5</span><span class="rail-label">Channel rules</span></a>
+  <a href="#messages"><span class="rail-dot">6</span><span class="rail-label">Messages</span></a>
+  <a href="#measure"><span class="rail-dot">7</span><span class="rail-label">Measurement</span></a>
+  <a href="#ab-test"><span class="rail-dot">8</span><span class="rail-label">A/B test</span></a>
+</nav>
+
+<a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+
+<script src="../script.js"></script>
+</body>
+</html>
