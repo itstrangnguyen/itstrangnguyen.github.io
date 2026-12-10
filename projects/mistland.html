@@ -129,7 +129,7 @@
           </ol>
         </aside>
 
-        <p class="mist-sub">What this document is, and isn’t</p>
+        <p class="mist-kicker">What this document is, and isn’t</p>
         <ul class="ff-prod">
           <li><strong>A CRM specification, not a build.</strong> Strategy, journey logic, data and QA specs are settled here, so platform time goes into building, not deciding.</li>
           <li><strong>No platform account.</strong> Nothing has been built or sent. Every message, trigger and rule is written out as it would be built.</li>
@@ -154,7 +154,7 @@
             <tr><th scope="row">Coffee, beans or ground</th><td>1 kg</td><td>€45</td><td>Repeat buyers; runs out in about 1 month</td></tr>
             <tr><th scope="row">Drip bags</th><td>Box of 10</td><td>€9</td><td>Low-risk first order; a good sample for gifts</td></tr>
             <tr><th scope="row">Brewing gear</th><td>Grinder, filters, pour-over</td><td>€8–79</td><td>Cross-sell after the first coffee order</td></tr>
-            <tr><th scope="row">Subscription</th><td>Every 2, 4 or 6 weeks</td><td>10% off each delivery</td><td>Goal of the second-order stage; pause or skip in the app</td></tr>
+            <tr><th scope="row">Subscription</th><td>Every 2, 4 or 6 weeks</td><td>10% off each delivery</td><td>Goal of the second-order stage; skip a delivery or pause up to 8 weeks in the app</td></tr>
           </tbody>
         </table>
       </div>
@@ -172,7 +172,7 @@
         <div class="box">
           <p class="label">Customer types</p>
           <dl class="mist-types">
-            <div><dt>Subscriber</dt><dd>Has an active subscription</dd></div>
+            <div><dt>Subscriber</dt><dd>Has an active or paused subscription</dd></div>
             <div><dt>First-time buyer</dt><dd>Exactly 1 order, no subscription</dd></div>
             <div><dt>Repeat buyer</dt><dd>2 or more one-off orders, no subscription</dd></div>
           </dl>
@@ -298,13 +298,14 @@
                 <tr><th scope="row"><span class="mist-code">B1</span>Browse reminder</th><td>4 h after <code>product_viewed</code>, no add to cart</td><td>Push if enabled, else email</td><td>Not in a cart flow; max once per 7 days</td><td>The viewed coffee plus 2 others for their brew method</td></tr>
                 <tr><th scope="row"><span class="mist-code">C1</span>Cart reminder</th><td>1 h after <code>added_to_cart</code>; 30 min after <code>checkout_started</code></td><td>Push if enabled, else email</td><td>No order</td><td>Show the cart; no discount</td></tr>
                 <tr><th scope="row"><span class="mist-code">C2</span>Second reminder</th><td>24 h</td><td>Email</td><td>No order</td><td>Taste notes and reviews; amount left to free shipping</td></tr>
-                <tr><th scope="row"><span class="mist-code">C3</span>Last reminder</th><td>72 h</td><td>Email + in-app</td><td>No order</td><td>Cart under €35 and no discount in 30 days: free-shipping code. Otherwise a plain reminder</td></tr>
+                <tr><th scope="row"><span class="mist-code">C3</span>Last reminder</th><td>72 h</td><td>Email + in-app</td><td>No order</td><td>Two checks at send time, in order: cart under €35, then no discount in 30 days. Both pass: free-shipping code. Either fails: plain reminder with no shipping offer</td></tr>
               </tbody>
             </table>
           </div>
           <ul class="mist-notes">
             <li>Only known profiles enter: signed-in customers, or people who clicked a Mistland email on this device. Anonymous visitors can’t be reached.</li>
             <li>Entering the cart flow ends the browse flow. Items out of stock are left out of the reminder.</li>
+            <li>C3 reads the cart value when it sends, not when the flow started. A €40 cart already ships free, so it never sees a free-shipping promise.</li>
           </ul>
         </div>
 
@@ -330,14 +331,15 @@
           </div>
           <ul class="mist-notes">
             <li>Order confirmation, shipping and delivery messages are transactional and sit outside this stage.</li>
-            <li>Subscribers skip P3–P5. Before each delivery they get a service message to skip or change it.</li>
+            <li>Subscribers, active or paused, skip P1 and P3–P5. Before each delivery they get a service message to skip or change it.</li>
+            <li>A subscriber’s one-off order (another roast, drip bags or gear) gets P2 only. It doesn’t change the subscription’s delivery dates or set a run-out date.</li>
           </ul>
         </div>
 
         <!-- Stage 4 -->
         <div class="mist-pane" role="tabpanel" aria-label="Stage 4: Win-back" data-tab-pane="s4" hidden>
           <dl class="mist-eeg">
-            <div><dt>Entry</dt><dd>No order 30 days after the run-out date, no active subscription. Without a run-out date: 60 days after the last order</dd></div>
+            <div><dt>Entry</dt><dd>No order 30 days after the run-out date, and no active or paused subscription. Without a run-out date: 60 days after the last order</dd></div>
             <div><dt>Exit</dt><dd><code>order_placed</code>, which moves the customer back to Stage 3</dd></div>
             <div><dt>Goal</dt><dd>One more order, or a clean exit from the list</dd></div>
           </dl>
@@ -358,6 +360,32 @@
           </ul>
         </div>
       </figure>
+
+      <!-- Boundary cases a technical review will ask about -->
+      <h3 class="qa-sub mist-sub" id="edge-cases">Handoffs and edge cases</h3>
+      <p class="section-intro">Where one stage hands over to the next, and what happens when data is missing. <code>order_placed</code> is the main handoff: it ends Stage 1 and every abandonment flow at once, and starts Stage 3.</p>
+      <div class="table-wrap">
+        <table class="mist-table mist-edge">
+          <thead><tr><th scope="col">Case</th><th scope="col">What happens</th></tr></thead>
+          <tbody>
+            <tr class="mist-edge-group"><th scope="rowgroup" colspan="2">Welcome handoff</th></tr>
+            <tr><th scope="row">First order on day 13, after W6 went out on day 12</th><td>Stage 1 ends at once: no more welcome steps, and the W1 in-app message is removed. The customer enters Stage 3 as a first-time buyer, with P1 after delivery. A step already sent can’t be recalled.</td></tr>
+            <tr><th scope="row">First order before day 12</th><td>W6 is never sent. Exit criteria are checked before every step.</td></tr>
+            <tr><th scope="row">Day 14, no order</th><td>The code expires and Stage 1 ends: no new code and no more welcome steps. The customer stays opted in and gets the newsletter; Stage 2 still catches browsing and carts.</td></tr>
+            <tr><th scope="row">First order on day 25, at full price</th><td>Enters Stage 3 as a first-time buyer (<code>orders_count</code> = 1), like an order on day 3. Stage 1 doesn’t restart.</td></tr>
+            <tr><th scope="row">Signed up, never ordered</th><td>Never enters Stage 4: win-back needs a past order.</td></tr>
+            <tr class="mist-edge-group"><th scope="rowgroup" colspan="2">Subscriptions</th></tr>
+            <tr><th scope="row">Subscription paused (up to 8 weeks)</th><td>Counts as a subscriber: no P3–P5, no subscription offers, no Stage 4 entry. Delivery service messages stop and restart with the deliveries.</td></tr>
+            <tr><th scope="row">Cancelled during a pause</th><td><code>subscription_cancelled</code> sends the one save message. After that the customer is treated as a one-off buyer, and Stage 4 timing counts from their last order.</td></tr>
+            <tr><th scope="row">Active subscriber places a one-off order (another roast, drip bags or gear)</th><td>Stays a subscriber. Gets P2 only: no run-out date is set, so no P3, and no P4 or P5. Abandonment flows end as usual.</td></tr>
+            <tr class="mist-edge-group"><th scope="rowgroup" colspan="2">Missing data</th></tr>
+            <tr><th scope="row">No <code>brew_method</code> (quiz not done)</th><td>Product picks show the 3 bestsellers; P1 sends a general brewing guide.</td></tr>
+            <tr><th scope="row">No <code>cups_per_day</code></th><td>The run-out date uses 2 cups a day.</td></tr>
+            <tr><th scope="row">Gear-only order, no coffee</th><td>Keeps the run-out date from the last coffee order. With none, there’s no P3, and Stage 4 counts 60 days from the last order.</td></tr>
+            <tr><th scope="row">No <code>first_name</code> or <code>language</code></th><td>Greeting falls back to “Hallo” (de) or “Hi there” (en); messages go out in German.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -377,18 +405,18 @@
             <table class="mist-table">
               <thead><tr><th scope="col">Attribute</th><th scope="col">Example</th><th scope="col">Used for</th><th scope="col">Braze note</th></tr></thead>
               <tbody>
-                <tr><th scope="row"><code>first_name</code></th><td>Lena</td><td>Greeting, with fallback “Hallo”</td><td>Standard attribute</td></tr>
-                <tr><th scope="row"><code>language</code></th><td>de / en</td><td>Message language</td><td>Standard attribute</td></tr>
+                <tr><th scope="row"><code>first_name</code></th><td>Lena</td><td>Greeting; fallback “Hallo” (de) or “Hi there” (en)</td><td>Standard attribute</td></tr>
+                <tr><th scope="row"><code>language</code></th><td>de / en</td><td>Message language; fallback de</td><td>Standard attribute</td></tr>
                 <tr><th scope="row"><code>email_subscribe</code></th><td>opted_in</td><td>Email consent after double opt-in</td><td>Standard state: opted_in / subscribed / unsubscribed</td></tr>
                 <tr><th scope="row"><code>push_subscribe</code> + push enabled</th><td>opted_in, true</td><td>Push only goes to users with both</td><td>Standard state + valid push token</td></tr>
                 <tr><th scope="row"><code>app_installed</code></th><td>true</td><td>Branch: app user or not</td><td>Custom attribute</td></tr>
-                <tr><th scope="row"><code>brew_method</code></th><td>filter</td><td>Product picks in messages</td><td>Custom attribute, from the quiz</td></tr>
-                <tr><th scope="row"><code>cups_per_day</code></th><td>2</td><td>Reorder rule</td><td>Custom attribute, from the quiz; default 2</td></tr>
+                <tr><th scope="row"><code>brew_method</code></th><td>filter</td><td>Product picks in messages; fallback: the 3 bestsellers, and a general brewing guide in P1</td><td>Custom attribute, from the quiz</td></tr>
+                <tr><th scope="row"><code>cups_per_day</code></th><td>2</td><td>Reorder rule; fallback 2</td><td>Custom attribute, from the quiz</td></tr>
                 <tr><th scope="row"><code>orders_count</code></th><td>1</td><td>Customer type, stage entry</td><td>Custom attribute, updated by the shop</td></tr>
                 <tr><th scope="row"><code>last_order_date</code></th><td>2026-11-20</td><td>Win-back timing</td><td>Custom attribute (date)</td></tr>
                 <tr><th scope="row"><code>last_order_grams</code></th><td>1000</td><td>Reorder rule</td><td>Custom attribute</td></tr>
                 <tr><th scope="row"><code>expected_runout_date</code></th><td>2026-12-23</td><td>Reorder reminder</td><td>Custom attribute, set by the shop at each order</td></tr>
-                <tr><th scope="row"><code>subscription_status</code></th><td>none / active / paused / cancelled</td><td>Who gets subscription offers</td><td>Custom attribute</td></tr>
+                <tr><th scope="row"><code>subscription_status</code></th><td>none / active / paused / cancelled</td><td>Who gets subscription offers; paused counts as a subscriber</td><td>Custom attribute</td></tr>
               </tbody>
             </table>
           </div>

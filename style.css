@@ -2231,8 +2231,13 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
 .mist-why-list a{margin-top:4px;font-size:13px;font-weight:500;color:var(--accent);text-decoration:none;}
 .mist-why-list a::after{content:" ›";}
 .mist-why-list a:hover{text-decoration:underline;}
-.mist-sub{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);}
+.mist-kicker{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);}
 @media (max-width:760px){
   .mist-why{padding:20px 16px 16px;}
   .mist-why-list{grid-template-columns:minmax(0,1fr);}
 }
+/* Mistland: handoffs and edge cases table, grouped by area with full-width heading rows */
+.mist-edge .mist-edge-group th{padding-top:18px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);
+  border-top:1px solid color-mix(in srgb, var(--brand) 40%, var(--line));}
+.mist-edge th[scope="row"]{width:34%;}
+@media (max-width:760px){ .mist-edge th[scope="row"]{width:auto;min-width:130px;} }
