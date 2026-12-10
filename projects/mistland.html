@@ -75,7 +75,7 @@
         <div><dt>Platform</dt><dd>Braze (reference)</dd></div>
         <div><dt>Channels</dt><dd>Email, push, in-app, sign-up form</dd></div>
       </dl>
-      <p class="ff-about"><strong>About this project:</strong> Mistland is a fictional brand. This is a design document, not a build: there is no platform account, and every message, trigger and rule is written out as it would be built. All numbers are design choices (wait times, caps, discount sizes) or targets to measure. None are results. A web search found no coffee brand named Mistland; a trademark check is still open.</p>
+      <p class="ff-about"><strong>About this project:</strong> Mistland is a fictional brand. This is a CRM specification, written so strategy and QA are settled before any platform build time: there is no platform account, and every message, trigger and rule is written out as it would be built. All numbers are design choices (wait times, caps, discount sizes) or targets to measure. None are results. A web search found no coffee brand named Mistland; a trademark check is still open.</p>
       <nav class="subnav ff-subnav" aria-label="On this page">
         <a href="#scope">01 · Scope</a>
         <a href="#shop">02 · The shop</a>
@@ -101,11 +101,40 @@
           <li><b>3</b>Post-purchase and second order</li>
           <li><b>4</b>Win-back</li>
         </ol>
+        <!-- Why these rules: the reasoning behind four high-signal choices, each linked to where it lives -->
+        <aside class="mist-why" aria-labelledby="mist-why-h">
+          <h3 id="mist-why-h">Why these rules</h3>
+          <p class="mist-why-lead">Four choices that shape the whole journey, and the reason behind each.</p>
+          <ol class="mist-why-list">
+            <li>
+              <p class="mw-rule"><span class="mist-code">P3</span>Remind 3 days before <code>expected_runout_date</code></p>
+              <p>Delivery in Germany takes 1–3 working days. Three days’ notice means the new bag arrives before the old one is empty.</p>
+              <a href="#shop">02 · The shop: reorder rule</a>
+            </li>
+            <li>
+              <p class="mw-rule"><span class="mist-code">C1</span>No discount in the first cart reminder</p>
+              <p>A code this early would discount orders that might come back on their own, so it protects margin. A free-shipping code waits for C3, and only for carts under €35.</p>
+              <a href="#journey">03 · Journey map: stage 2</a>
+            </li>
+            <li>
+              <p class="mw-rule"><span class="mist-code">R4</span>Clicks and site visits, not opens</p>
+              <p>Apple Mail Privacy Protection marks many emails as opened that nobody read. Opens would keep inactive customers on the list; clicks and visits show who is really there.</p>
+              <a href="#journey">03 · Journey map: stage 4</a>
+            </li>
+            <li>
+              <p class="mw-rule"><span class="mist-code">5% + 10%</span>Two holdout groups</p>
+              <p>The 5% global control group shows what all CRM messages add together. The 10% control path in each journey shows what that journey adds on its own.</p>
+              <a href="#channels">05 · Channel rules: holdout groups</a>
+            </li>
+          </ol>
+        </aside>
+
+        <p class="mist-sub">What this document is, and isn’t</p>
         <ul class="ff-prod">
-          <li><strong>Design only.</strong> No platform account. Every message, trigger and rule is written out as it would be built.</li>
-          <li><strong>Reference platform: Braze.</strong> Terms such as Canvas, custom events and Content Cards follow Braze.</li>
-          <li><strong>Channels:</strong> email, push, in-app messages and an on-site sign-up form.</li>
-          <li><strong>No invented results.</strong> Numbers on this page are design choices or targets to measure.</li>
+          <li><strong>A CRM specification, not a build.</strong> Strategy, journey logic, data and QA specs are settled here, so platform time goes into building, not deciding.</li>
+          <li><strong>No platform account.</strong> Nothing has been built or sent. Every message, trigger and rule is written out as it would be built.</li>
+          <li><strong>No invented results.</strong> Numbers on this page are design choices (wait times, caps, discount sizes) or targets to measure.</li>
+          <li><strong>Reference platform: Braze.</strong> Terms such as Canvas, custom events and Content Cards follow Braze. Channels: email, push, in-app messages and an on-site sign-up form.</li>
         </ul>
       </div>
     </div>

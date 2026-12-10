@@ -2217,3 +2217,22 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
   .feature-trio .feature-facts b{font-size:20px;}
   .feature-trio .card .feature-facts,.feature-trio .card-feature .feature-facts{font-size:12px;}
 }
+/* Mistland, Scope: "Why these rules" callout, four reasons in a 2 × 2 grid, each linked to its section */
+.mist-why{margin:4px 0 36px;padding:24px 24px 22px;border-radius:20px;
+  background:color-mix(in srgb, var(--brand) 12%, var(--surface));border:1px solid color-mix(in srgb, var(--brand) 45%, var(--line));}
+.mist-why h3{margin:0 0 4px;font-size:20px;}
+.mist-why-lead{margin:0 0 18px;font-size:15px;color:var(--ink-2);}
+.mist-why-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;}
+.mist-why-list li{display:flex;flex-direction:column;gap:8px;padding:16px 16px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);}
+.mist-why .mw-rule{margin:0;text-wrap:balance;font-size:15.5px;font-weight:600;line-height:1.4;color:var(--ink);}
+.mist-why .mw-rule code{font-family:var(--mono);font-size:.84em;color:var(--accent);overflow-wrap:anywhere;}
+.mist-why .mw-rule .mist-code{display:table;margin:0 0 8px;}
+.mist-why-list li > p:not(.mw-rule){margin:0 0 auto;font-size:14.5px;line-height:1.55;color:var(--ink-2);}
+.mist-why-list a{margin-top:4px;font-size:13px;font-weight:500;color:var(--accent);text-decoration:none;}
+.mist-why-list a::after{content:" ›";}
+.mist-why-list a:hover{text-decoration:underline;}
+.mist-sub{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);}
+@media (max-width:760px){
+  .mist-why{padding:20px 16px 16px;}
+  .mist-why-list{grid-template-columns:minmax(0,1fr);}
+}
