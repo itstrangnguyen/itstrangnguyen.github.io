@@ -361,6 +361,27 @@
         </div>
       </figure>
 
+      <!-- One view of every Canvas: how it starts, what ends it, and which flow wins -->
+      <h3 class="qa-sub mist-sub" id="canvas-logic">Canvas logic at a glance</h3>
+      <p class="section-intro">Every stage as a Braze Canvas: what starts it, what ends it, and which one wins when two could send. Stage 2 is three Canvases with a fixed order:</p>
+      <div class="mist-preempt">
+        <p class="mist-prio"><span>Checkout</span><i aria-hidden="true">›</i><span>Cart</span><i aria-hidden="true">›</i><span>Browse</span></p>
+        <p>Entering a higher flow exits the lower ones. <code>order_placed</code> exits all three.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="mist-table mist-canvas">
+          <thead><tr><th scope="col">Canvas</th><th scope="col">Starts on</th><th scope="col">Exits on</th><th scope="col">Runs with</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="mist-code">1</span>Welcome</th><td><code>signed_up</code>, action-based; once per profile</td><td><code>order_placed</code> (moves to Stage 3), or day 14 when the code expires</td><td>Stage 2 can run alongside</td></tr>
+            <tr><th scope="row"><span class="mist-code">2</span>Checkout</th><td><code>checkout_started</code>, no order</td><td><code>order_placed</code></td><td>Highest: exits Cart and Browse</td></tr>
+            <tr><th scope="row"><span class="mist-code">2</span>Cart</th><td><code>added_to_cart</code>, no order</td><td><code>checkout_started</code> (moves to Checkout), <code>order_placed</code></td><td>Exits Browse</td></tr>
+            <tr><th scope="row"><span class="mist-code">2</span>Browse</th><td><code>product_viewed</code>, no add to cart; max once per 7 days</td><td><code>added_to_cart</code> or <code>checkout_started</code> (moves up), <code>order_placed</code></td><td>Lowest</td></tr>
+            <tr><th scope="row"><span class="mist-code">3</span>Post-purchase</th><td><code>order_placed</code> for a one-off order; not for subscribers</td><td>The next <code>order_placed</code> restarts it; <code>subscription_started</code> ends the offers</td><td>Stage 2 can run alongside</td></tr>
+            <tr><th scope="row"><span class="mist-code">4</span>Win-back</th><td>Scheduled daily: no order 30 days after the run-out date, no active or paused subscription</td><td><code>order_placed</code> (moves to Stage 3), or R4 sunset</td><td>Starts only after Stage 3 has ended</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <!-- Boundary cases a technical review will ask about -->
       <h3 class="qa-sub mist-sub" id="edge-cases">Handoffs and edge cases</h3>
       <p class="section-intro">Where one stage hands over to the next, and what happens when data is missing. <code>order_placed</code> is the main handoff: it ends Stage 1 and every abandonment flow at once, and starts Stage 3.</p>
@@ -452,6 +473,73 @@
           </ul>
         </div>
       </div>
+      <!-- Copy-ready build artifacts: sample payloads and one eligibility rule -->
+      <h3 class="qa-sub mist-sub" id="build-artifacts">Build artifacts</h3>
+      <p class="section-intro">What the shop would send to Braze, and how C3 decides on its offer. These are written to the Braze formats but not run in a live workspace; IDs, dates and amounts are examples.</p>
+      <div class="mist-artifacts">
+        <div class="mist-artifact">
+          <p class="label">1 · <code>order_placed</code>, sent as a purchase</p>
+          <p class="mist-artifact-note">One <code>/users/track</code> call per order: the attributes the reorder rule needs, plus one purchase per product.</p>
+<pre class="prompt mist-json"><code>{
+  "attributes": [{
+    "external_id": "cust_48213",
+    "orders_count": 1,
+    "last_order_date": "2026-11-20T09:14:00Z",
+    "last_order_grams": 1000,
+    "expected_runout_date": "2026-12-23T00:00:00Z"
+  }],
+  "purchases": [{
+    "external_id": "cust_48213",
+    "product_id": "dak-lak-robusta-1kg",
+    "currency": "EUR",
+    "price": 45.00,
+    "quantity": 1,
+    "time": "2026-11-20T09:14:00Z",
+    "properties": {
+      "order_id": "MST-100482",
+      "value": 45.00,
+      "grams": 1000
+    }
+  }]
+}</code></pre>
+          <p class="mist-artifact-note">1,000 g ÷ (15 g × 2 cups) = 33 days, so the run-out date is 23 December and P3 goes out on 20 December.</p>
+        </div>
+        <div class="mist-artifact">
+          <p class="label">2 · <code>checkout_started</code>, a custom event</p>
+          <p class="mist-artifact-note">Starts the checkout flow, the highest of the three abandonment flows.</p>
+<pre class="prompt mist-json"><code>{
+  "events": [{
+    "external_id": "cust_48213",
+    "name": "checkout_started",
+    "time": "2026-12-04T19:42:00Z",
+    "properties": {
+      "cart_value": 28.50,
+      "items": 2
+    }
+  }]
+}</code></pre>
+          <p class="label mist-artifact-h">3 · C3 eligibility, in the message (Liquid)</p>
+          <p class="mist-artifact-note">C3 asks the shop for the current cart at send time, then runs the two checks in order: under €35 first, then no discount in 30 days.</p>
+<pre class="prompt mist-json"><code>{% connected_content https://shop.mistland.example/api/cart/{{${user_id}}} :save cart :retry %}
+{% if cart.items == 0 %}{% abort_message('cart already ordered or emptied') %}{% endif %}
+
+{% assign offer = false %}
+{% if cart.value &lt; 35 %}
+  {% if cart.discount_in_30d == false %}{% assign offer = true %}{% endif %}
+{% endif %}
+
+{% if offer %}
+Free shipping for 48 hours: {% promotion('c3_free_shipping') %}
+{% else %}
+Your cart is saved. Pick up where you left off.
+{% endif %}</code></pre>
+        </div>
+      </div>
+      <ul class="mist-notes mist-notes-after">
+        <li><code>abort_message</code> skips the send if the cart was ordered or emptied in the meantime, so the message never shows an empty cart.</li>
+        <li>The 30-day check lives in the shop, which knows every discount used, so no extra Braze attribute is needed. <code>c3_free_shipping</code> is a promotion code list of single-use codes.</li>
+      </ul>
+
     </div>
   </section>
 
@@ -562,33 +650,70 @@
       <h2>Message specs</h2>
       <p class="section-intro">Each step has one job and one call to action. The copy below is an English outline; German versions are written at build time and picked by the <code>language</code> attribute.</p>
 
-      <div class="table-wrap" data-collapse="7" data-collapse-label="messages">
-        <table class="mist-table mist-specs">
-          <thead><tr><th scope="col">Step</th><th scope="col">Channel</th><th scope="col">Subject / title</th><th scope="col">Preheader / body</th><th scope="col">CTA → destination</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><span class="mist-code">W0</span></th><td>Email</td><td>Confirm your sign-up</td><td>One click and your 10% code is on its way</td><td><b>Confirm my email</b> → confirmation link</td></tr>
-            <tr><th scope="row"><span class="mist-code">W1</span></th><td>Email + in-app</td><td>Hi {first name}, here’s your 10%</td><td>Valid 14 days on your first order</td><td><b>Shop coffee</b> → coffee page</td></tr>
-            <tr><th scope="row"><span class="mist-code">W2</span></th><td>Email; in-app</td><td>Phin, filter or espresso?</td><td>3 questions, then we pick your coffee</td><td><b>Take the quiz</b> → quiz</td></tr>
-            <tr><th scope="row"><span class="mist-code">W3</span></th><td>Email</td><td>3 coffees for your {brew method}</td><td>Picked by our roasters for how you brew</td><td><b>See the picks</b> → filtered coffee page</td></tr>
-            <tr><th scope="row"><span class="mist-code">W4</span></th><td>In-app</td><td>Want a heads-up when your coffee ships?</td><td>Delivery and reorder reminders, max 3 a week</td><td><b>Allow notifications</b> → phone prompt; Not now</td></tr>
-            <tr><th scope="row"><span class="mist-code">W5</span></th><td>Email</td><td>Not sure yet? Start with drip bags</td><td>10 cups, no grinder needed, €9</td><td><b>Try drip bags</b> → product page</td></tr>
-            <tr><th scope="row"><span class="mist-code">W6</span></th><td>Push, else email</td><td>Your 10% ends in 2 days</td><td>Use it on any coffee</td><td><b>Shop coffee</b> → coffee page</td></tr>
-            <tr><th scope="row"><span class="mist-code">B1</span></th><td>Push, else email</td><td>Still thinking about {product}?</td><td>Plus 2 more for {brew method}</td><td><b>View coffee</b> → product page</td></tr>
-            <tr><th scope="row"><span class="mist-code">C1</span></th><td>Push, else email</td><td>Your cart is saved</td><td>{product} and {n} more items</td><td><b>Back to cart</b> → cart</td></tr>
-            <tr><th scope="row"><span class="mist-code">C2</span></th><td>Email</td><td>What {product} tastes like</td><td>Tasting notes, reviews, €{x} to free shipping</td><td><b>Complete order</b> → cart</td></tr>
-            <tr><th scope="row"><span class="mist-code">C3</span></th><td>Email + in-app</td><td>Last reminder: your cart</td><td>Under €35: free-shipping code for 48 h</td><td><b>Complete order</b> → cart</td></tr>
-            <tr><th scope="row"><span class="mist-code">P1</span></th><td>Email; in-app tip</td><td>How to brew your {product}</td><td>Grind size, ratio and water temperature for {brew method}</td><td><b>Watch the 2-min guide</b> → guide page</td></tr>
-            <tr><th scope="row"><span class="mist-code">P2</span></th><td>Email; push</td><td>How was {product}?</td><td>Rate it in one tap</td><td><b>Rate it</b> → review form</td></tr>
-            <tr><th scope="row"><span class="mist-code">P3</span></th><td>Push, else email</td><td>Running low on {product}?</td><td>Order today, it arrives before you run out</td><td><b>Reorder</b> → prefilled cart</td></tr>
-            <tr><th scope="row"><span class="mist-code">P4a</span></th><td>Email</td><td>Ready for a second roast?</td><td>A new coffee picked for {brew method}</td><td><b>Try it</b> → product page</td></tr>
-            <tr><th scope="row"><span class="mist-code">P4b</span></th><td>Email + in-app</td><td>Never run out: subscribe and save 10%</td><td>Every 2, 4 or 6 weeks; pause or skip in the app</td><td><b>Start subscription</b> → subscription page</td></tr>
-            <tr><th scope="row"><span class="mist-code">P5</span></th><td>Email</td><td>Get more from your beans</td><td>The grinder or filters for {brew method}</td><td><b>Shop gear</b> → gear page</td></tr>
-            <tr><th scope="row"><span class="mist-code">R1</span></th><td>Email</td><td>New on the roaster since {last order month}</td><td>3 coffees you haven’t tried</td><td><b>See new roasts</b> → new arrivals</td></tr>
-            <tr><th scope="row"><span class="mist-code">R2</span></th><td>Push + email</td><td>Free shipping on your next bag</td><td>Valid 14 days</td><td><b>Shop coffee</b> → coffee page</td></tr>
-            <tr><th scope="row"><span class="mist-code">R3</span></th><td>Email</td><td>Should we write less?</td><td>Fewer emails, a different coffee, or unsubscribe</td><td><b>Update preferences</b> → preference center</td></tr>
-            <tr><th scope="row"><span class="mist-code">Save</span></th><td>Email; in-app</td><td>Before you go: pause instead?</td><td>Tell us why, or pause for up to 8 weeks</td><td><b>Pause subscription</b> → subscription page</td></tr>
-          </tbody>
-        </table>
+      <div class="stage mist-data mist-msgs" data-tabs>
+        <div class="lens-tabs" role="tablist" aria-label="Messages by stage">
+          <button type="button" role="tab" data-tab="m1" aria-selected="true"><span class="part-num">1</span>Welcome <span class="mist-count">7</span></button>
+          <button type="button" role="tab" data-tab="m2" aria-selected="false" tabindex="-1"><span class="part-num">2</span>Browse and cart <span class="mist-count">4</span></button>
+          <button type="button" role="tab" data-tab="m3" aria-selected="false" tabindex="-1"><span class="part-num">3</span>Post-purchase <span class="mist-count">6</span></button>
+          <button type="button" role="tab" data-tab="m4" aria-selected="false" tabindex="-1"><span class="part-num">4</span>Win-back and save <span class="mist-count">4</span></button>
+        </div>
+        <div role="tabpanel" aria-label="Stage 1 messages" data-tab-pane="m1">
+          <div class="table-wrap">
+            <table class="mist-table mist-specs">
+              <thead><tr><th scope="col">Step</th><th scope="col">Channel</th><th scope="col">Subject / title</th><th scope="col">Preheader / body</th><th scope="col">CTA → destination</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="mist-code">W0</span></th><td>Email</td><td>Confirm your sign-up</td><td>One click and your 10% code is on its way</td><td><b>Confirm my email</b> → confirmation link</td></tr>
+                <tr><th scope="row"><span class="mist-code">W1</span></th><td>Email + in-app</td><td>Hi {first name}, here’s your 10%</td><td>Valid 14 days on your first order</td><td><b>Shop coffee</b> → coffee page</td></tr>
+                <tr><th scope="row"><span class="mist-code">W2</span></th><td>Email; in-app</td><td>Phin, filter or espresso?</td><td>3 questions, then we pick your coffee</td><td><b>Take the quiz</b> → quiz</td></tr>
+                <tr><th scope="row"><span class="mist-code">W3</span></th><td>Email</td><td>3 coffees for your {brew method}</td><td>Picked by our roasters for how you brew</td><td><b>See the picks</b> → filtered coffee page</td></tr>
+                <tr><th scope="row"><span class="mist-code">W4</span></th><td>In-app</td><td>Want a heads-up when your coffee ships?</td><td>Delivery and reorder reminders, max 3 a week</td><td><b>Allow notifications</b> → phone prompt; Not now</td></tr>
+                <tr><th scope="row"><span class="mist-code">W5</span></th><td>Email</td><td>Not sure yet? Start with drip bags</td><td>10 cups, no grinder needed, €9</td><td><b>Try drip bags</b> → product page</td></tr>
+                <tr><th scope="row"><span class="mist-code">W6</span></th><td>Push, else email</td><td>Your 10% ends in 2 days</td><td>Use it on any coffee</td><td><b>Shop coffee</b> → coffee page</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div role="tabpanel" aria-label="Stage 2 messages" data-tab-pane="m2" hidden>
+          <div class="table-wrap">
+            <table class="mist-table mist-specs">
+              <thead><tr><th scope="col">Step</th><th scope="col">Channel</th><th scope="col">Subject / title</th><th scope="col">Preheader / body</th><th scope="col">CTA → destination</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="mist-code">B1</span></th><td>Push, else email</td><td>Still thinking about {product}?</td><td>Plus 2 more for {brew method}</td><td><b>View coffee</b> → product page</td></tr>
+                <tr><th scope="row"><span class="mist-code">C1</span></th><td>Push, else email</td><td>Your cart is saved</td><td>{product} and {n} more items</td><td><b>Back to cart</b> → cart</td></tr>
+                <tr><th scope="row"><span class="mist-code">C2</span></th><td>Email</td><td>What {product} tastes like</td><td>Tasting notes, reviews, €{x} to free shipping</td><td><b>Complete order</b> → cart</td></tr>
+                <tr><th scope="row"><span class="mist-code">C3</span></th><td>Email + in-app</td><td>Last reminder: your cart</td><td>Under €35: free-shipping code for 48 h</td><td><b>Complete order</b> → cart</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div role="tabpanel" aria-label="Stage 3 messages" data-tab-pane="m3" hidden>
+          <div class="table-wrap">
+            <table class="mist-table mist-specs">
+              <thead><tr><th scope="col">Step</th><th scope="col">Channel</th><th scope="col">Subject / title</th><th scope="col">Preheader / body</th><th scope="col">CTA → destination</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="mist-code">P1</span></th><td>Email; in-app tip</td><td>How to brew your {product}</td><td>Grind size, ratio and water temperature for {brew method}</td><td><b>Watch the 2-min guide</b> → guide page</td></tr>
+                <tr><th scope="row"><span class="mist-code">P2</span></th><td>Email; push</td><td>How was {product}?</td><td>Rate it in one tap</td><td><b>Rate it</b> → review form</td></tr>
+                <tr><th scope="row"><span class="mist-code">P3</span></th><td>Push, else email</td><td>Running low on {product}?</td><td>Order today, it arrives before you run out</td><td><b>Reorder</b> → prefilled cart</td></tr>
+                <tr><th scope="row"><span class="mist-code">P4a</span></th><td>Email</td><td>Ready for a second roast?</td><td>A new coffee picked for {brew method}</td><td><b>Try it</b> → product page</td></tr>
+                <tr><th scope="row"><span class="mist-code">P4b</span></th><td>Email + in-app</td><td>Never run out: subscribe and save 10%</td><td>Every 2, 4 or 6 weeks; pause or skip in the app</td><td><b>Start subscription</b> → subscription page</td></tr>
+                <tr><th scope="row"><span class="mist-code">P5</span></th><td>Email</td><td>Get more from your beans</td><td>The grinder or filters for {brew method}</td><td><b>Shop gear</b> → gear page</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div role="tabpanel" aria-label="Stage 4 and save messages" data-tab-pane="m4" hidden>
+          <div class="table-wrap">
+            <table class="mist-table mist-specs">
+              <thead><tr><th scope="col">Step</th><th scope="col">Channel</th><th scope="col">Subject / title</th><th scope="col">Preheader / body</th><th scope="col">CTA → destination</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="mist-code">R1</span></th><td>Email</td><td>New on the roaster since {last order month}</td><td>3 coffees you haven’t tried</td><td><b>See new roasts</b> → new arrivals</td></tr>
+                <tr><th scope="row"><span class="mist-code">R2</span></th><td>Push + email</td><td>Free shipping on your next bag</td><td>Valid 14 days</td><td><b>Shop coffee</b> → coffee page</td></tr>
+                <tr><th scope="row"><span class="mist-code">R3</span></th><td>Email</td><td>Should we write less?</td><td>Fewer emails, a different coffee, or unsubscribe</td><td><b>Update preferences</b> → preference center</td></tr>
+                <tr><th scope="row"><span class="mist-code">Save</span></th><td>Email; in-app</td><td>Before you go: pause instead?</td><td>Tell us why, or pause for up to 8 weeks</td><td><b>Pause subscription</b> → subscription page</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
       <div class="mist-build">
@@ -602,8 +727,33 @@
         <ul class="ff-prod mist-build-list">
           <li>W1 uses a unique code from a Braze promotion code list, so codes can’t be shared.</li>
           <li>Push titles stay under 40 characters and bodies under 100, so they aren’t cut off on the lock screen.</li>
-          <li>Each message goes through pre-send QA (links, UTM, fallbacks, footer) before launch, for example with my <a href="campaign-qa">Campaign QA skill</a>.</li>
+          <li>Each message goes through pre-send QA before launch: see <a href="#pre-send-qa">what is checked, and how</a>.</li>
         </ul>
+      </div>
+
+      <!-- Pre-send QA: what the Campaign QA skill covers here, and what stays a manual check in Braze -->
+      <div class="mist-qa" id="pre-send-qa">
+        <div class="box">
+          <p class="label">Checked by my <a href="campaign-qa">Campaign QA skill</a></p>
+          <p class="mist-qa-note">The skill reads each email’s HTML exported from Braze, next to a brief sheet with one row per step.</p>
+          <ul>
+            <li><strong>Personalization (B):</strong> every Liquid tag has a fallback, like the greeting above; no test names left in.</li>
+            <li><strong>Links (A):</strong> UTM tags on every link, with the right step per email, for example <code>utm_campaign=mist_w1</code>.</li>
+            <li><strong>Brief match (I):</strong> each email calls the promotion list its brief row names, so W1 can’t send a C3 code.</li>
+            <li><strong>Subject and preheader (D):</strong> the dates match the rules, such as “ends in 2 days” in W6 and “48 h” in C3.</li>
+            <li><strong>Consent and legal (E):</strong> unsubscribe link and imprint in every marketing email.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <p class="label">Checked by hand in Braze</p>
+          <p class="mist-qa-note">The skill reads files only, so platform settings stay a manual check before each Canvas goes live.</p>
+          <ul>
+            <li><strong>Promotion code lists:</strong> single-use codes, enough left for the expected sends, and an expiry that matches the message (14 days for W1, 48 h for C3).</li>
+            <li><strong>Quiet hours and caps:</strong> no push from 21:00 to 08:00, and the 1 a day and 3 a week caps applied to every step.</li>
+            <li><strong>Push and in-app:</strong> title and body length, deep links, and a test send to a real phone.</li>
+            <li><strong>Rendering:</strong> test sends to Gmail, Outlook and a phone, in German and English.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -660,18 +810,34 @@
             <li>Like an A/B test: the gap between messaged and control, with a 95% range. A range that crosses zero means no proven effect.</li>
             <li>Revenue is read as spend per customer, counting customers who spent nothing, so the stages can be compared in euros.</li>
             <li>Clicks and orders count; opens don’t, because Apple Mail Privacy Protection inflates them.</li>
-            <li>Before reading a stage, check that both groups have enough customers. A small stage may need several weeks of entrants.</li>
+            <li>Before reading a stage, check that both groups have enough customers. A small stage may need several weeks of entrants: see <a href="#test-length">test length</a>.</li>
           </ul>
         </div>
         <div>
           <h3 class="qa-list-h">Review rhythm</h3>
           <ol class="steps mist-rhythm">
-            <li><div><strong>Weekly</strong><span>Volume per step, errors, unsubscribes and complaints.</span></div></li>
+            <li><div><strong>Weekly</strong><span>Volume per step, errors, unsubscribes and complaints, checked against the <a href="#guardrails">guardrail triggers</a>.</span></div></li>
             <li><div><strong>Once a stage has enough entrants</strong><span>Read the main metric; keep, change or stop each step.</span></div></li>
             <li><div><strong>One change at a time</strong><span>Timing, channel or offer, so the next read shows what caused the change.</span></div></li>
           </ol>
         </div>
       </div>
+      <h3 class="qa-sub mist-sub" id="guardrails">When a guardrail trips</h3>
+      <p class="section-intro">Each guardrail has a trigger and an action, for running flows and for tests. Thresholds are design choices set before launch and checked in the weekly review.</p>
+      <div class="table-wrap">
+        <table class="mist-table mist-guard">
+          <thead><tr><th scope="col">Guardrail</th><th scope="col">Trips when</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Spam complaints</th><td>Above 0.1% of delivered emails in any step or test group</td><td>Pause that step or group; check audience and frequency before restarting. Gmail and Yahoo require staying under 0.3%.</td></tr>
+            <tr><th scope="row">Unsubscribes</th><td>A step or test group at twice its 4-week average, or twice the control</td><td>Stop the test group. For a flow step, review copy and timing, then restart it.</td></tr>
+            <tr><th scope="row">Push opt-outs</th><td>Weekly opt-out rate at twice the 4-week average</td><td>Lower push to 2 a week for that flow and move sends away from early morning and late evening.</td></tr>
+            <tr><th scope="row">Full-price repeat orders</th><td>A discount group orders less at full price in the next 60 days than control, with the 95% range below zero</td><td>Don’t roll the discount out, even if it won on orders. Control stays the default.</td></tr>
+            <tr><th scope="row">€35 minimum</th><td>A discount group’s order rate falls below control while its order value rises</td><td>The minimum stops small baskets. Retest with a lower minimum.</td></tr>
+            <tr><th scope="row">C3 code share</th><td>More than half of C3 recoveries use the free-shipping code</td><td>The code may be paying for orders that would come anyway. Test C3 without the code against C3 with it.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
     </div>
   </section>
 
@@ -724,7 +890,7 @@
             <li><strong>Audience:</strong> customers with marketing email or push consent. Excluded: subscribers (they already get 10%), anyone who used a discount in the last 30 days, and the global control group.</li>
             <li>Same subject line, content, send time and channel order in all three groups. Only the offer changes.</li>
             <li><strong>In Braze:</strong> one campaign with three variants, one of them a control with no offer line, and a separate promotion code list per test group.</li>
-            <li>Before launch, calculate the group size needed from the current order rate. If the list is too small, run the test longer or drop one test group.</li>
+            <li>Group size is set before launch: see <a href="#test-length">sample size and test length</a>.</li>
           </ul>
           <div class="qa-answer mist-hypo">
             <p class="label">Hypothesis</p>
@@ -737,6 +903,28 @@
             <li>Unsubscribe rate per group.</li>
             <li>Average order value: does the €35 minimum push small baskets up, or stop people from ordering?</li>
             <li>Full-price orders in the 60 days after: does a discount teach customers to wait for the next one?</li>
+            <li>Each one has a trigger and an action: see <a href="#guardrails">when a guardrail trips</a>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="qa-sub mist-sub" id="test-length">Sample size and test length</h3>
+      <div class="mist-read">
+        <div>
+          <h3 class="qa-list-h">Sample size</h3>
+          <ul class="ff-prod">
+            <li>Set before launch, from the current winter-blend order rate and the smallest lift worth acting on.</li>
+            <li><strong>Example, with design numbers:</strong> a 4% order rate and a 1-point lift to detect, at 95% confidence and 80% power, need about 6,700 recipients per group, so about 20,000 across the three.</li>
+            <li>The launch is one send, so a longer run doesn’t add recipients. If the list is smaller, test a bigger difference or drop one test group.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="qa-list-h">Timing and season</h3>
+          <ul class="ff-prod">
+            <li>All three groups get the send at the same time; spreading it across days would mix weekday effects into the offer.</li>
+            <li>Results are read after the full 14-day order window, never earlier. Two whole weeks count every weekday and weekend equally, and no group wins on an early lead.</li>
+            <li>Winter is the blend’s season, and December adds gift orders and the holiday shipping cutoff. All groups share it, so the comparison holds, but the lift may not carry over to January.</li>
+            <li>Flow tests fill slowly: weeks needed = group size ÷ weekly entrants per group. Cart (C1) and win-back (R2) get the fewest entrants. If a test would need more than 8 weeks, test a bigger change or keep two variants.</li>
           </ul>
         </div>
       </div>
