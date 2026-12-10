@@ -486,3 +486,20 @@ document.querySelectorAll('.scroll-rail').forEach(function (rail) {
   window.addEventListener('resize', request);
   update();
 });
+
+// Folded specs (<details>): open the fold when a link or the URL points inside it
+(function () {
+  function openFor(hash, scroll) {
+    if (!hash || hash.length < 2) return;
+    var t = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!t || !t.closest('details')) return;
+    for (var d = t.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    if (scroll) t.scrollIntoView();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openFor(a.getAttribute('href'), false);
+  }, true);
+  window.addEventListener('hashchange', function () { openFor(location.hash, true); });
+  if (location.hash) openFor(location.hash, true);
+})();
