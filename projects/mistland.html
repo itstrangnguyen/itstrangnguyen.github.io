@@ -792,110 +792,72 @@ Your cart is saved. Pick up where you left off.
   <section id="ab-test">
     <div class="wrap">
       <h2>A/B test: winter blend discount</h2>
-      <p class="mist-lead">Is a discount worth it, and does 15% or €5 sell better? Three random groups, one changed offer.</p>
+      <p class="mist-lead">Is a discount worth it? And does 15% or €5 sell better?</p>
 
       <div class="mist-split">
-        <div class="mist-arm is-control">
-          <p class="label">Control · 1/3</p>
-          <p class="mist-offer">No discount</p>
-          <p class="mist-arm-foot">Order attribution only</p>
-        </div>
-        <div class="mist-arm">
-          <p class="label">Test A · 1/3</p>
-          <p class="mist-offer">15% off</p>
-          <p class="mist-arm-min">minimum order €35</p>
-          <p class="mist-arm-foot">Unique code list A</p>
-        </div>
-        <div class="mist-arm">
-          <p class="label">Test B · 1/3</p>
-          <p class="mist-offer">€5 off</p>
-          <p class="mist-arm-min">minimum order €35</p>
-          <p class="mist-arm-foot">Unique code list B</p>
-        </div>
+        <div class="mist-arm is-control"><p class="label">Control</p><p class="mist-offer">No discount</p></div>
+        <div class="mist-arm"><p class="label">Test A</p><p class="mist-offer">15% off</p><p class="mist-arm-foot">from €35</p></div>
+        <div class="mist-arm"><p class="label">Test B</p><p class="mist-offer">€5 off</p><p class="mist-arm-foot">from €35</p></div>
       </div>
-      <p class="note mist-equal"><strong>Same value, different format:</strong> at €35, 15% is €5.25.</p>
-      <ol class="mist-abflow" aria-label="From send to decision">
-        <li><b>~20,000</b><span>recipients, ~6,700 per group (example)</span></li>
-        <li><b>1 send</b><span>same time, same email and push</span></li>
-        <li><b>14 days</b><span>order window, two full weeks</span></li>
-        <li><b>Decide</b><span>by rules set before launch</span></li>
-      </ol>
+      <div class="mist-glance mist-ab-facts">
+        <div><p class="mg-big">~6,700</p><p>Per group, as an example</p></div>
+        <div><p class="mg-big">1 <small>send</small></p><p>Same time and content for all</p></div>
+        <div><p class="mg-big">14 <small>days</small></p><p>Order window, two full weeks</p></div>
+        <div><p class="mg-big">95% <small>range</small></p><p>Decides, by rules set before</p></div>
+      </div>
+      <p class="mist-cap">At €35 the offers are about equal (15% is €5.25); on bigger orders, 15% is worth more.</p>
 
       <details class="mist-spec">
-      <summary>Decision rules, setup, guardrails, sample size and more tests <span>tables</span></summary>
+      <summary>Decisions, setup, sample size and more tests <span>4 tables</span></summary>
       <div class="mist-spec-body">
 
-      <h3 class="qa-sub mist-sub">Questions and decision rules, set before launch</h3>
+      <h3 class="qa-sub mist-sub">Decision rules</h3>
       <div class="table-wrap">
-        <table class="mist-table">
-          <thead><tr><th scope="col">Question</th><th scope="col">Comparison</th><th scope="col">Main metric</th><th scope="col">Decision</th></tr></thead>
+        <table class="mist-table mist-ab-table">
+          <thead><tr><th scope="col">Question</th><th scope="col">Compare</th><th scope="col">Decide</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Is a discount worth it?</th><td>Test A vs. control; Test B vs. control</td><td>Revenue per recipient after the discount</td><td>Send a discount only if its 95% range is above zero</td></tr>
-            <tr><th scope="row">Which format converts more?</th><td>Test A vs. Test B</td><td>Order rate within 14 days</td><td>Pick the format with the higher rate if the gap is real; otherwise the one with more revenue per recipient</td></tr>
+            <tr><th scope="row">Is a discount worth it?</th><td>A and B vs. control, on revenue per recipient after the discount</td><td>Discount only if its 95% range is above zero</td></tr>
+            <tr><th scope="row">Which format sells better?</th><td>A vs. B, on order rate within 14 days</td><td>The higher rate if the gap is real; if not, the higher revenue per recipient</td></tr>
           </tbody>
         </table>
       </div>
-      <ul class="mist-notes mist-notes-after">
-        <li>The control group shows how many people buy the winter blend without any discount. Orders above that level are what the discount adds.</li>
-        <li>Revenue is counted after the discount, so a higher order rate that gives away too much margin doesn’t count as a win.</li>
-      </ul>
 
-      <div class="mist-read">
-        <div>
-          <h3 class="qa-list-h">Setup rules</h3>
-          <ul class="ff-prod">
-            <li><strong>Audience:</strong> customers with marketing email or push consent. Excluded: subscribers (they already get 10%), anyone who used a discount in the last 30 days, and the global control group.</li>
-            <li>Same subject line, content, send time and channel order in all three groups. Only the offer changes.</li>
-            <li><strong>In Braze:</strong> one campaign with three variants, one of them a control with no offer line, and a separate promotion code list per test group.</li>
-            <li>Group size is set before launch: see <a href="#test-length">sample size and test length</a>.</li>
-          </ul>
-          <div class="qa-answer mist-hypo">
-            <p class="label">Hypothesis</p>
-            <p>On baskets under €100, a percentage feels bigger than the same euro amount, so Test A converts more.</p>
-          </div>
-        </div>
-        <div>
-          <h3 class="qa-list-h">Guardrails</h3>
-          <ul class="ff-prod">
-            <li>Unsubscribe rate per group.</li>
-            <li>Average order value: does the €35 minimum push small baskets up, or stop people from ordering?</li>
-            <li>Full-price orders in the 60 days after: does a discount teach customers to wait for the next one?</li>
-            <li>Each one has a trigger and an action: see <a href="#guardrails">when a guardrail trips</a>.</li>
-          </ul>
-        </div>
+      <h3 class="qa-sub mist-sub">Setup</h3>
+      <div class="table-wrap">
+        <table class="mist-table mist-rule-table">
+          <thead><tr><th scope="col">Rule</th><th scope="col">How it works</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Hypothesis</th><td>Under €100, a percentage feels bigger than the same amount in euros, so Test A converts more.</td></tr>
+            <tr><th scope="row">Audience</th><td>Customers with email or push consent. Not subscribers, the global control group, or anyone who used a discount in the last 30 days.</td></tr>
+            <tr><th scope="row">In Braze</th><td>One campaign, three random variants, one code list per test group.</td></tr>
+            <tr><th scope="row">Guardrails</th><td>Unsubscribes, order value, and full-price orders for 60 days: see <a href="#guardrails">triggers</a>.</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <h3 class="qa-sub mist-sub" id="test-length">Sample size and test length</h3>
-      <div class="mist-read">
-        <div>
-          <h3 class="qa-list-h">Sample size</h3>
-          <ul class="ff-prod">
-            <li>Set before launch, from the current winter-blend order rate and the smallest lift worth acting on.</li>
-            <li><strong>Example, with design numbers:</strong> a 4% order rate and a 1-point lift to detect, at 95% confidence and 80% power, need about 6,700 recipients per group, so about 20,000 across the three.</li>
-            <li>The launch is one send, so a longer run doesn’t add recipients. If the list is smaller, test a bigger difference or drop one test group.</li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="qa-list-h">Timing and season</h3>
-          <ul class="ff-prod">
-            <li>All three groups get the send at the same time; spreading it across days would mix weekday effects into the offer.</li>
-            <li>Results are read after the full 14-day order window, never earlier. Two whole weeks count every weekday and weekend equally, and no group wins on an early lead.</li>
-            <li>Winter is the blend’s season, and December adds gift orders and the holiday shipping cutoff. All groups share it, so the comparison holds, but the lift may not carry over to January.</li>
-            <li>Flow tests fill slowly: weeks needed = group size ÷ weekly entrants per group. Cart (C1) and win-back (R2) get the fewest entrants. If a test would need more than 8 weeks, test a bigger change or keep two variants.</li>
-          </ul>
-        </div>
+      <div class="table-wrap">
+        <table class="mist-table mist-rule-table">
+          <thead><tr><th scope="col">Rule</th><th scope="col">How it works</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Group size</th><td>Example: finding a rise from 4% to 5% takes about 6,700 per group, 20,000 in total (95% confidence, 80% power).</td></tr>
+            <tr><th scope="row">List too small</th><td>Test a bigger difference, or drop a group. It’s one send, so waiting adds nobody.</td></tr>
+            <tr><th scope="row">Reading</th><td>Only after the full 14 days; no early winners.</td></tr>
+            <tr><th scope="row">Season</th><td>December gifts affect all groups equally, but the lift may not hold in January.</td></tr>
+            <tr><th scope="row">Flow tests</th><td>Weeks needed = group size ÷ weekly entrants per group. Over 8 weeks, as is likeliest for C1 and R2: test a bigger change or fewer variants.</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <h3 class="qa-sub mist-sub">More test ideas</h3>
-      <p class="sub-intro">Each test changes one thing, and keeps a control where the question is “does this step help at all?”</p>
       <div class="table-wrap">
-        <table class="mist-table">
+        <table class="mist-table mist-ab-table">
           <thead><tr><th scope="col">Test</th><th scope="col">Variants</th><th scope="col">Main metric</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><span class="mist-code">P3</span>Reorder timing</th><td>3 days vs. 6 days before run-out</td><td>Second-order rate</td></tr>
-            <tr><th scope="row"><span class="mist-code">C1</span>Channel for app users</th><td>Push vs. email</td><td>Recovered-order rate; push opt-out as guardrail</td></tr>
-            <tr><th scope="row"><span class="mist-code">P4b</span>Subscription framing</th><td>“Save 10%” vs. “Never run out”</td><td>Subscription start rate</td></tr>
-            <tr><th scope="row"><span class="mist-code">W1</span>Welcome offer</th><td>10% off vs. free shipping</td><td>First-order rate and revenue per sign-up</td></tr>
+            <tr><th scope="row"><span class="mist-code">W1</span>Welcome offer</th><td>10% off vs. free shipping</td><td>First-order rate, revenue per sign-up</td></tr>
+            <tr><th scope="row"><span class="mist-code">C1</span>Channel in the app</th><td>Push vs. email</td><td>Recovered-order rate</td></tr>
+            <tr><th scope="row"><span class="mist-code">P3</span>Reorder timing</th><td>3 vs. 6 days before run-out</td><td>Second-order rate</td></tr>
+            <tr><th scope="row"><span class="mist-code">P4b</span>Subscription pitch</th><td>“Save 10%” vs. “Never run out”</td><td>Subscription start rate</td></tr>
             <tr><th scope="row"><span class="mist-code">R2</span>Win-back offer</th><td>Free shipping vs. no offer</td><td>Reactivation rate</td></tr>
           </tbody>
         </table>
