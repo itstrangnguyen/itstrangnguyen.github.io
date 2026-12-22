@@ -614,114 +614,46 @@ Your cart is saved. Pick up where you left off.
   <section id="channels">
     <div class="wrap">
       <h2>Channel rules</h2>
-      <p class="mist-lead">Email in every stage; push for time-sensitive nudges; in-app while the app is open.</p>
+      <p class="mist-lead">Four channels, four limits.</p>
+      <!-- One panel: channels on top, limits below -->
       <div class="mist-glance">
-        <div><span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><h3>Email</h3><p>Offers, picks and tips</p></div>
-        <div><span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3M9.5 7.5h5v3h-5z"/></svg></span><h3>Push</h3><p>Cart, delivery, reorder</p></div>
-        <div><span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><rect x="8.5" y="8" width="7" height="6" rx="1"/></svg></span><h3>In-app</h3><p>Quiz, push explainer, offers</p></div>
-        <div><span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6"/><path d="M15 14h2"/></svg></span><h3>Sign-up form</h3><p>Email + the welcome offer</p></div>
-      </div>
-      <div class="mist-glance mist-rules-glance">
-        <div><p class="mist-caps"><span><b>1</b>/day</span><span><b>3</b>/week</span></p><p>Cap per channel</p></div>
-        <div><p class="mg-big">21–08 <small>Berlin</small></p><p>No push at night; it waits until 08:00</p></div>
-        <div><p class="mg-big">1 <small>per 30 days</small></p><p>Discounts per customer</p></div>
-        <div class="mist-holdout"><div class="mist-hold-bars" aria-hidden="true"><span class="hb-row"><i style="width:5%"></i><em>5% global control</em></span><span class="hb-row"><i style="width:10%"></i><em>10% per journey</em></span></div><p>Never messaged, to measure the lift</p></div>
+        <div class="mg-ch"><span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg></span><div><h3>Email</h3><p>Every stage</p></div></div>
+        <div class="mg-ch"><span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-push"/></svg></span><div><h3>Push</h3><p>Timely nudges</p></div></div>
+        <div class="mg-ch"><span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-inapp"/></svg></span><div><h3>In-app</h3><p>While the app is open</p></div></div>
+        <div class="mg-ch"><span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6"/><path d="M15 14h2"/></svg></span><div><h3>Sign-up form</h3><p>New visitors</p></div></div>
+        <div><p class="mg-big">1<small>/day</small> 3<small>/week</small></p><p>Email and push, each</p></div>
+        <div><p class="mg-big">21–08<small> h</small></p><p>No push at night</p></div>
+        <div><p class="mg-big">1<small> in 30 days</small></p><p>Discount per customer</p></div>
+        <div><p class="mg-big">5% + 10%</p><p>Held out to measure lift</p></div>
       </div>
 
       <details class="mist-spec">
-      <summary>Consent, channel order, exits and holdouts <span>full rules</span></summary>
+      <summary>Consent, order, exits and holdouts <span>2 tables</span></summary>
       <div class="mist-spec-body">
-      <div class="mist-channels">
-        <div class="box mist-ch">
-          <span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-          <h3>Email</h3>
-          <dl>
-            <div><dt>Reaches</dt><dd>Profiles with <code>email_subscribe</code> = opted_in</dd></div>
-            <div><dt>Consent</dt><dd>Double opt-in; for buyers, possibly the existing-customer exception (§7(3) UWG)</dd></div>
-            <div><dt>Use for</dt><dd>Offers, product picks, tips; one email in every stage</dd></div>
-            <div class="is-not"><dt>Not for</dt><dd>Nudges that must land within the hour</dd></div>
-          </dl>
-        </div>
-        <div class="box mist-ch">
-          <span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3M9.5 7.5h5v3h-5z"/></svg></span>
-          <h3>Push</h3>
-          <dl>
-            <div><dt>Reaches</dt><dd>App users with <code>push_subscribe</code> = opted_in and push enabled</dd></div>
-            <div><dt>Consent</dt><dd>Phone permission, asked after an in-app explainer</dd></div>
-            <div><dt>Use for</dt><dd>Cart reminder, delivery, reorder reminder</dd></div>
-            <div class="is-not"><dt>Not for</dt><dd>Long content; more than 1 a day</dd></div>
-          </dl>
-        </div>
-        <div class="box mist-ch">
-          <span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><rect x="8.5" y="8" width="7" height="6" rx="1"/></svg></span>
-          <h3>In-app message</h3>
-          <dl>
-            <div><dt>Reaches</dt><dd>App users while the app is open</dd></div>
-            <div><dt>Consent</dt><dd>No extra consent assumed; Compliance to confirm for promotional content</dd></div>
-            <div><dt>Use for</dt><dd>Push explainer, brewing quiz, offers with an end date at the next app visit</dd></div>
-            <div class="is-not"><dt>Not for</dt><dd>Anything that must reach the customer today</dd></div>
-          </dl>
-        </div>
-        <div class="box mist-ch">
-          <span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6"/><path d="M15 14h2"/></svg></span>
-          <h3>On-site sign-up form</h3>
-          <dl>
-            <div><dt>Reaches</dt><dd>Web visitors not signed in</dd></div>
-            <div><dt>Consent</dt><dd>Collects email consent and starts double opt-in</dd></div>
-            <div><dt>Use for</dt><dd>Sign-up with the welcome offer</dd></div>
-            <div class="is-not"><dt>Not for</dt><dd>Customers who are already subscribed</dd></div>
-          </dl>
-        </div>
+      <div class="table-wrap">
+        <table class="mist-table mist-ch-table">
+          <thead><tr><th scope="col">Channel</th><th scope="col">Reaches</th><th scope="col">Consent</th><th scope="col">Not for</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Email</th><td><code>email_subscribe</code> = opted_in</td><td>Double opt-in; for buyers, possibly §7(3) UWG</td><td>Nudges due within the hour</td></tr>
+            <tr><th scope="row">Push</th><td>App users with <code>push_subscribe</code> = opted_in and push enabled</td><td>Phone permission, after an in-app explainer</td><td>Long content</td></tr>
+            <tr><th scope="row">In-app</th><td>App users with the app open</td><td>None assumed; to confirm for promotions</td><td>Anything due today</td></tr>
+            <tr><th scope="row">Sign-up form</th><td>Web visitors, not signed in</td><td>Collects it; starts double opt-in</td><td>Existing subscribers</td></tr>
+          </tbody>
+        </table>
       </div>
-
-      <h3 class="qa-sub mist-sub">Rules every stage follows</h3>
-      <div class="mist-rules">
-        <div class="box">
-          <p class="label">Frequency and timing</p>
-          <p class="mist-caps"><span><b>1</b>/day</span><span><b>3</b>/week</span><small>email and push, each</small></p>
-          <ul>
-            <li>In-app: max 1 per app session. In Braze: global frequency capping.</li>
-            <li>Order confirmation and shipping are transactional: outside the caps, no promotional content.</li>
-            <li>Quiet hours: no push from 21:00 to 08:00 Berlin time. A push due then waits until 08:00.</li>
-          </ul>
-        </div>
-        <div class="box">
-          <p class="label">Channel order inside a step</p>
-          <ol class="mist-order">
-            <li><b>App user with push enabled</b><span>Push first; email follows only if the customer hasn’t acted after the wait</span></li>
-            <li><b>Everyone else</b><span>Email only</span></li>
-          </ol>
-        </div>
-        <div class="box">
-          <p class="label">Priority and exits</p>
-          <p class="mist-prio"><span>Checkout</span><i aria-hidden="true">›</i><span>Cart</span><i aria-hidden="true">›</i><span>Browse</span></p>
-          <ul>
-            <li>One conversion flow at a time. Entering a higher flow exits the lower ones.</li>
-            <li><code>order_placed</code> exits every abandonment flow and stops welcome offer reminders.</li>
-            <li>An email unsubscribe stops email steps only; push and in-app continue if allowed.</li>
-            <li><code>subscription_started</code> exits all subscription offers.</li>
-          </ul>
-        </div>
-        <div class="box">
-          <p class="label">Discount rules</p>
-          <ul>
-            <li>Welcome: 10% off the first order, valid 14 days.</li>
-            <li>Abandonment: no discount in the first reminder.</li>
-            <li>Max one discount per customer in 30 days. Win-back offers free shipping before any % off.</li>
-          </ul>
-        </div>
-        <div class="box mist-holdout">
-          <p class="label">Holdout groups</p>
-          <div class="mist-hold-bars" aria-hidden="true">
-            <span class="hb-row"><i style="width:5%"></i><em>5% global control</em></span>
-            <span class="hb-row"><i style="width:10%"></i><em>10% control path per journey</em></span>
-          </div>
-          <ul>
-            <li>5% of customers sit in a Braze Global Control Group and get no journey messages.</li>
-            <li>Each journey sends 10% of entrants down a no-message control path.</li>
-            <li>Results are read as an A/B test: spend per customer, messaged vs. control.</li>
-          </ul>
-        </div>
+      <p class="mist-cap">Consent rules are design assumptions for Germany; Compliance confirms them before launch.</p>
+      <div class="table-wrap">
+        <table class="mist-table mist-rule-table">
+          <thead><tr><th scope="col">Rule</th><th scope="col">How it works</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Channel order</th><td>Push first if enabled; email follows if there’s no action after the wait. Everyone else: email only.</td></tr>
+            <tr><th scope="row">Caps</th><td>In-app: 1 per session. Order and shipping messages don’t count, and carry no promotion.</td></tr>
+            <tr><th scope="row">Quiet hours</th><td>A push due at night waits until 08:00 Berlin time.</td></tr>
+            <tr><th scope="row">Exits</th><td><code>order_placed</code> ends abandonment flows and welcome reminders; <code>subscription_started</code> ends subscription offers. An email unsubscribe stops email only.</td></tr>
+            <tr><th scope="row">Discounts</th><td>Welcome: 10%, valid 14 days. First cart reminder: none. Win-back: free shipping before any % off.</td></tr>
+            <tr><th scope="row">Holdouts</th><td>5% of customers get no journey messages (Braze Global Control Group). 10% of each journey’s entrants take a control path. Both are compared on spend per customer.</td></tr>
+          </tbody>
+        </table>
       </div>
       </div>
       </details>
