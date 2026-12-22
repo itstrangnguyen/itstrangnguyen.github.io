@@ -2276,7 +2276,6 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
 .mist-products svg{width:44px;height:44px;margin-bottom:8px;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
 .mist-products b{font-size:15.5px;color:var(--ink);}
 .mist-products .mp-price{font-size:22px;font-weight:600;color:var(--ink);line-height:1.2;}
-.mist-products .mp-note{font-size:13.5px;color:var(--ink-3);}
 .mist-products .is-goal{border-color:color-mix(in srgb, var(--brand) 55%, var(--line));background:color-mix(in srgb, var(--brand) 12%, var(--surface));}
 
 /* Journey: step timeline per stage */
@@ -2372,3 +2371,5 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
   .mist-products li{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:10px;}
   .mist-products svg{width:34px;height:34px;margin:0;}
 }
+/* Mistland, products table: keep the last column readable on phones (scrolls in its frame) */
+@media (max-width:760px){ #shop .mist-table{min-width:640px;} }
