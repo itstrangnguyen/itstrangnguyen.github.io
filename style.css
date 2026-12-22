@@ -2008,28 +2008,14 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
 .mist-braze{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);}
 .mist-braze .label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;}
 
-/* Channel rules: four channel cards, then the shared rules */
-.mist-ch-icon{display:grid;place-items:center;width:40px;height:40px;margin-bottom:12px;border-radius:12px;background:color-mix(in srgb, var(--brand) 30%, var(--surface-2));}
-.mist-ch-icon svg{width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
 .mist-sub{margin-bottom:18px;}
 .mist-prio{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px !important;}
 .mist-prio span{padding:3px 11px;border-radius:100px;font-size:13px;font-weight:600;background:var(--surface-2);color:var(--ink);}
 .mist-prio span:first-child{background:color-mix(in srgb, var(--brand) 40%, var(--surface-2));color:var(--accent);}
 .mist-prio i{font-style:normal;color:var(--ink-3);}
 
-/* Message specs: build notes in two columns */
-
-/* Measurement: one card per stage */
-.mist-kpis{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;}
-.mist-kpis .box{display:flex;flex-direction:column;border-color:color-mix(in srgb, var(--brand) 40%, var(--line));}
-.mist-kpis h3{margin:0;font-size:21px;}
-.mist-kpi-when{margin:2px 0 14px !important;font-size:14px !important;color:var(--ink-3);}
-.mist-kpis dl{margin:auto 0 0;}
-.mist-kpis dl > div{padding:9px 0;border-top:1px solid var(--line);}
-.mist-kpis dt{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);}
-.mist-kpis dd{margin:2px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink-2);}
+/* Two text columns side by side */
 .mist-read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:44px;}
-.mist-rhythm{gap:16px;}
 
 /* A/B test: three equal groups side by side */
 .mist-split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid color-mix(in srgb, var(--brand) 45%, var(--line));border-radius:20px;overflow:hidden;}
@@ -2046,7 +2032,6 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
 .mist-hypo{margin-top:22px;}
 
 @media (max-width:1040px){
-  .mist-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media (max-width:900px){
   .mist-runout,.mist-read{grid-template-columns:minmax(0,1fr);gap:28px;}
@@ -2060,7 +2045,6 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
   .mist-eeg{grid-template-columns:1fr;}
   .mist-eeg > div{border-left:0;border-top:1px solid var(--line);}
   .mist-eeg > div:first-child{border-top:0;}
-  .mist-kpis{grid-template-columns:minmax(0,1fr);}
   .mist-split{grid-template-columns:minmax(0,1fr);}
   .mist-arm + .mist-arm{border-left:0;border-top:1px solid color-mix(in srgb, var(--brand) 45%, var(--line));}
   .mist-stage .lens-tabs,.mist-data .lens-tabs{position:relative;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;}
@@ -2196,7 +2180,7 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
 .mist-json{margin:8px 0 12px;font-size:12.5px;line-height:1.6;white-space:pre;overflow-x:auto;color:var(--ink);}
 .mist-json code{font-family:inherit;}
 /* Canvas logic: the preemption chips above the table */
-.mist-preempt{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:0 0 16px;}
+.mist-preempt{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:24px 0 16px;}
 .mist-preempt .mist-prio{margin:0 !important;}
 .mist-preempt p:not(.mist-prio){margin:0;font-size:14.5px;color:var(--ink-2);}
 .mist-preempt code,.mist-canvas code,.mist-guard code{font-family:var(--mono);font-size:.86em;color:var(--accent);}
@@ -2258,21 +2242,11 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
 /* Channels and rules at a glance */
 
 
-/* Measurement: how a result reads */
-.mist-ranges{margin:28px 0 0;padding:20px 22px;border-radius:18px;background:var(--surface);border:1px solid var(--line);}
-.mr-row{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;gap:16px;padding:8px 0;}
-.mr-row p{margin:0;display:flex;flex-direction:column;}
-.mr-row b{font-size:15px;font-weight:600;color:var(--ink);}
-.mr-row p span{font-size:13.5px;color:var(--ink-3);}
 .mr-track{position:relative;height:28px;}
 .mr-track::before{content:"";position:absolute;left:50%;top:-8px;bottom:-8px;border-left:1.5px dashed var(--ink-3);}
-.mr-head .mr-track{height:18px;}
-.mr-head .mr-track::before{display:none;}
-.mr-head small{position:absolute;left:50%;transform:translateX(-50%);font-size:12.5px;color:var(--ink-3);white-space:nowrap;}
 .mr-track i{position:absolute;top:11px;height:6px;border-radius:6px;}
 .mr-track i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);}
 .mr-keep{background:#6FCF97;} .mr-none{background:var(--ink-3);} .mr-stop{background:var(--accent);}
-@media (max-width:600px){ .mr-row{grid-template-columns:minmax(0,1fr);gap:6px;} .mr-head span{display:none;} }
 
 /* A/B: send to read strip */
 .mist-abflow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:20px 0 0;padding:0;counter-reset:ab;}
@@ -2305,11 +2279,9 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
 }
 /* Mistland, products table: keep the last column readable on phones (scrolls in its frame) */
 @media (max-width:760px){ #shop .mist-table{min-width:640px;} }
-/* Mistland, channel rules: one panel, channels on top and limits below */
+/* Mistland: compact panels with hairline cells (sending limits, metrics, results) */
 .mist-glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--line);}
 .mist-glance > div{padding:16px 18px;background:var(--surface);}
-.mist-glance .mg-ch{display:flex;align-items:center;gap:12px;}
-.mist-glance .mist-ch-icon{flex:none;width:36px;height:36px;margin:0;}
 .mist-glance h3{margin:0;font-size:15.5px;line-height:1.3;}
 .mist-glance p{margin:0;font-size:13.5px;line-height:1.4;color:var(--ink-3);}
 .mist-glance .mg-big{margin-bottom:2px;font-size:24px;font-weight:600;line-height:1.2;color:var(--ink);}
@@ -2318,9 +2290,7 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
 .mist-rule-table th[scope="row"]{width:24%;}
 @media (max-width:1080px){ .mist-glance{grid-template-columns:repeat(2,minmax(0,1fr));} }
 @media (max-width:760px){
-  .mist-ch-table{min-width:640px;}
   .mist-glance > div{padding:14px 12px;}
-  .mist-glance .mg-ch{gap:10px;}
 }
 /* Mistland, messages: three columns, detail in small type under each main line */
 .mist-specs{table-layout:fixed;width:100%;}
@@ -2340,3 +2310,21 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
 .mist-ph{padding:1px 6px;border-radius:7px;background:color-mix(in srgb, var(--brand) 32%, var(--surface-2));color:var(--accent);
   -webkit-box-decoration-break:clone;box-decoration-break:clone;}
 .mist-lead .mist-ph{white-space:nowrap;}
+/* Mistland, measurement: four metrics, then the three ways a result can read */
+.mist-kpis{list-style:none;margin:0 0 12px;padding:0;}
+.mist-kpis > li{padding:16px 18px;background:var(--surface);}
+.mist-kpis .mist-code{margin:0 0 8px;}
+.mist-verdict{margin:0;}
+.mist-verdict .mist-glance{grid-template-columns:repeat(3,minmax(0,1fr));}
+.mist-verdict .mist-glance > div{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;}
+.mist-verdict b{display:block;font-size:15.5px;font-weight:600;color:var(--ink);}
+.mist-verdict .mr-track::before{top:-4px;bottom:-4px;}
+.mist-verdict figcaption{margin-top:10px;font-size:13.5px;color:var(--ink-3);}
+@media (max-width:1080px){ .mist-verdict .mist-glance > div{grid-template-columns:minmax(0,1fr);gap:10px;} }
+@media (max-width:760px){
+  .mist-kpis > li{padding:14px 12px;}
+  .mist-verdict .mist-glance{grid-template-columns:minmax(0,1fr);}
+  .mist-verdict .mist-glance > div{grid-template-columns:130px minmax(0,1fr);gap:16px;}
+}
+.mist-limits{margin-bottom:0;}
+@media (max-width:760px){ .mist-consent{min-width:540px;} }

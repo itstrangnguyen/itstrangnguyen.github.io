@@ -86,10 +86,9 @@
         <a href="#shop">02 · The shop</a>
         <a href="#journey">03 · Journey map</a>
         <a href="#data">04 · Customer data</a>
-        <a href="#channels">05 · Channel rules</a>
-        <a href="#messages">06 · Messages</a>
-        <a href="#measure">07 · Measurement</a>
-        <a href="#ab-test">08 · A/B test</a>
+        <a href="#messages">05 · Messages</a>
+        <a href="#measure">06 · Measurement</a>
+        <a href="#ab-test">07 · A/B test</a>
       </nav>
     </div>
   </div>
@@ -405,8 +404,15 @@
         <p class="mist-prio"><span>Checkout</span><i aria-hidden="true">›</i><span>Cart</span><i aria-hidden="true">›</i><span>Browse</span></p>
         <p>One flow at a time: the higher one wins, and an order ends them all.</p>
       </div>
+      <!-- Sending limits: apply to every stage -->
+      <div class="mist-glance mist-limits">
+        <div><p class="mg-big">Push <small>then</small> email</p><p>Email follows if there’s no action</p></div>
+        <div><p class="mg-big">1<small>/day</small> 3<small>/week</small></p><p>Max for email and push, each</p></div>
+        <div><p class="mg-big">21–08<small> h</small></p><p>No push at night</p></div>
+        <div><p class="mg-big">1<small> in 30 days</small></p><p>Discount per customer</p></div>
+      </div>
       <details class="mist-spec">
-      <summary>Canvas logic, handoffs and edge cases <span>2 tables</span></summary>
+      <summary>Canvas logic, sending rules and edge cases <span>3 tables</span></summary>
       <div class="mist-spec-body">
       <h3 class="qa-sub mist-sub">Canvas logic at a glance</h3>
       <div class="table-wrap">
@@ -419,6 +425,18 @@
             <tr><th scope="row"><span class="mist-code">2</span>Browse</th><td><code>product_viewed</code>, no add to cart; max once per 7 days</td><td><code>added_to_cart</code> or <code>checkout_started</code> (moves up), <code>order_placed</code></td><td>Lowest</td></tr>
             <tr><th scope="row"><span class="mist-code">3</span>Post-purchase</th><td><code>order_placed</code> for a one-off order; not for subscribers</td><td>The next <code>order_placed</code> restarts it; <code>subscription_started</code> ends the offers</td><td>Stage 2 can run alongside</td></tr>
             <tr><th scope="row"><span class="mist-code">4</span>Win-back</th><td>Scheduled daily: no order 30 days after the run-out date, no active or paused subscription</td><td><code>order_placed</code> (moves to Stage 3), or R4 sunset</td><td>Starts only after Stage 3 has ended</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="qa-sub mist-sub" id="sending-rules">Sending rules</h3>
+      <div class="table-wrap">
+        <table class="mist-table mist-rule-table">
+          <thead><tr><th scope="col">Rule</th><th scope="col">How it works</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Channel order</th><td>App users with push on get push first; email follows if there’s no action after the wait. Everyone else gets email only.</td></tr>
+            <tr><th scope="row">Caps</th><td>In-app: 1 per session. Order and shipping messages don’t count, and carry no promotion.</td></tr>
+            <tr><th scope="row">Quiet hours</th><td>A push due at night waits until 08:00 Berlin time.</td></tr>
           </tbody>
         </table>
       </div>
@@ -479,7 +497,7 @@
       </div>
 
       <details class="mist-spec">
-      <summary>Attributes, events and sample payloads <span>tables, JSON, Liquid</span></summary>
+      <summary>Attributes, events, consent and sample payloads <span>tables, JSON, Liquid</span></summary>
       <div class="mist-spec-body">
       <div class="stage mist-data" data-tabs>
         <div class="lens-tabs" role="tablist" aria-label="Customer data">
@@ -538,6 +556,21 @@
           </ul>
         </div>
       </div>
+
+      <h3 class="qa-sub mist-sub" id="consent">Consent per channel</h3>
+      <div class="table-wrap">
+        <table class="mist-table mist-consent">
+          <thead><tr><th scope="col">Channel</th><th scope="col">Reaches</th><th scope="col">Consent</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Email</th><td><code>email_subscribe</code> = opted_in</td><td>Double opt-in; for buyers, possibly §7(3) UWG</td></tr>
+            <tr><th scope="row">Push</th><td><code>push_subscribe</code> = opted_in, push enabled</td><td>Phone permission, after an in-app explainer</td></tr>
+            <tr><th scope="row">In-app</th><td>App users with the app open</td><td>None assumed; to confirm for promotions</td></tr>
+            <tr><th scope="row">Sign-up form</th><td>Web visitors, not signed in</td><td>Collects it; starts double opt-in</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mist-cap">Design assumptions for Germany; Compliance confirms them before launch.</p>
+
       <!-- Copy-ready build artifacts: sample payloads and one eligibility rule -->
       <h3 class="qa-sub mist-sub" id="build-artifacts">Build artifacts</h3>
       <p class="section-intro">What the shop would send to Braze, and how C3 decides on its offer. These are written to the Braze formats but not run in a live workspace; IDs, dates and amounts are examples.</p>
@@ -607,56 +640,6 @@ Your cart is saved. Pick up where you left off.
       </div>
       </details>
 
-    </div>
-  </section>
-
-  <!-- ================= CHANNEL RULES ================= -->
-  <section id="channels">
-    <div class="wrap">
-      <h2>Channel rules</h2>
-      <p class="mist-lead">Four channels, four limits.</p>
-      <!-- One panel: channels on top, limits below -->
-      <div class="mist-glance">
-        <div class="mg-ch"><span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg></span><div><h3>Email</h3><p>Every stage</p></div></div>
-        <div class="mg-ch"><span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-push"/></svg></span><div><h3>Push</h3><p>Timely nudges</p></div></div>
-        <div class="mg-ch"><span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-inapp"/></svg></span><div><h3>In-app</h3><p>While the app is open</p></div></div>
-        <div class="mg-ch"><span class="mist-ch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6"/><path d="M15 14h2"/></svg></span><div><h3>Sign-up form</h3><p>New visitors</p></div></div>
-        <div><p class="mg-big">1<small>/day</small> 3<small>/week</small></p><p>Email and push, each</p></div>
-        <div><p class="mg-big">21–08<small> h</small></p><p>No push at night</p></div>
-        <div><p class="mg-big">1<small> in 30 days</small></p><p>Discount per customer</p></div>
-        <div><p class="mg-big">5% + 10%</p><p>Held out to measure lift</p></div>
-      </div>
-
-      <details class="mist-spec">
-      <summary>Consent, order, exits and holdouts <span>2 tables</span></summary>
-      <div class="mist-spec-body">
-      <div class="table-wrap">
-        <table class="mist-table mist-ch-table">
-          <thead><tr><th scope="col">Channel</th><th scope="col">Reaches</th><th scope="col">Consent</th><th scope="col">Not for</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Email</th><td><code>email_subscribe</code> = opted_in</td><td>Double opt-in; for buyers, possibly §7(3) UWG</td><td>Nudges due within the hour</td></tr>
-            <tr><th scope="row">Push</th><td>App users with <code>push_subscribe</code> = opted_in and push enabled</td><td>Phone permission, after an in-app explainer</td><td>Long content</td></tr>
-            <tr><th scope="row">In-app</th><td>App users with the app open</td><td>None assumed; to confirm for promotions</td><td>Anything due today</td></tr>
-            <tr><th scope="row">Sign-up form</th><td>Web visitors, not signed in</td><td>Collects it; starts double opt-in</td><td>Existing subscribers</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="mist-cap">Consent rules are design assumptions for Germany; Compliance confirms them before launch.</p>
-      <div class="table-wrap">
-        <table class="mist-table mist-rule-table">
-          <thead><tr><th scope="col">Rule</th><th scope="col">How it works</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Channel order</th><td>Push first if enabled; email follows if there’s no action after the wait. Everyone else: email only.</td></tr>
-            <tr><th scope="row">Caps</th><td>In-app: 1 per session. Order and shipping messages don’t count, and carry no promotion.</td></tr>
-            <tr><th scope="row">Quiet hours</th><td>A push due at night waits until 08:00 Berlin time.</td></tr>
-            <tr><th scope="row">Exits</th><td><code>order_placed</code> ends abandonment flows and welcome reminders; <code>subscription_started</code> ends subscription offers. An email unsubscribe stops email only.</td></tr>
-            <tr><th scope="row">Discounts</th><td>Welcome: 10%, valid 14 days. First cart reminder: none. Win-back: free shipping before any % off.</td></tr>
-            <tr><th scope="row">Holdouts</th><td>5% of customers get no journey messages (Braze Global Control Group). 10% of each journey’s entrants take a control path. Both are compared on spend per customer.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      </div>
-      </details>
     </div>
   </section>
 
@@ -737,89 +720,69 @@ Your cart is saved. Pick up where you left off.
   <section id="measure">
     <div class="wrap">
       <h2>Measurement plan</h2>
-      <p class="mist-lead">One main metric per stage, always against a control group that got no messages.</p>
-
-      <ol class="mist-kpis">
-        <li class="box">
-          <p class="label">Stage 1 · Welcome</p>
-          <h3>First-order rate</h3>
-          <p class="mist-kpi-when">within 14 days of sign-up</p>
-        </li>
-        <li class="box">
-          <p class="label">Stage 2 · Browse and cart</p>
-          <h3>Recovered-order rate</h3>
-          <p class="mist-kpi-when">within 3 days of entry</p>
-        </li>
-        <li class="box">
-          <p class="label">Stage 3 · Post-purchase</p>
-          <h3>Second-order rate</h3>
-          <p class="mist-kpi-when">by run-out date + 14 days</p>
-        </li>
-        <li class="box">
-          <p class="label">Stage 4 · Win-back</p>
-          <h3>Reactivation rate</h3>
-          <p class="mist-kpi-when">within 30 days of entry</p>
-        </li>
+      <p class="mist-lead">One main metric per stage, messaged vs. control: 5% of all customers, plus 10% per journey.</p>
+      <ol class="mist-glance mist-kpis">
+        <li><span class="mist-code">1</span><h3>First-order rate</h3><p>14 days from sign-up</p></li>
+        <li><span class="mist-code">2</span><h3>Recovered-order rate</h3><p>3 days from entry</p></li>
+        <li><span class="mist-code">3</span><h3>Second-order rate</h3><p>Run-out date + 14 days</p></li>
+        <li><span class="mist-code">4</span><h3>Reactivation rate</h3><p>30 days from entry</p></li>
       </ol>
 
       <!-- Illustration: how a result is read (shapes only, no data) -->
-      <figure class="mist-ranges" role="img" aria-label="Three example results: a range above zero means keep, a range crossing zero means no proven effect, a range below zero means stop">
-        <div class="mr-row mr-head"><span></span><div class="mr-track"><small>same as control</small></div></div>
-        <div class="mr-row"><p><b>Range above zero</b><span>keep the step</span></p><div class="mr-track"><i class="mr-keep" style="left:58%;width:34%"></i></div></div>
-        <div class="mr-row"><p><b>Range crosses zero</b><span>no proven effect</span></p><div class="mr-track"><i class="mr-none" style="left:34%;width:36%"></i></div></div>
-        <div class="mr-row"><p><b>Range below zero</b><span>stop or change it</span></p><div class="mr-track"><i class="mr-stop" style="left:8%;width:36%"></i></div></div>
-        <figcaption>Messaged minus control, with a 95% range. Shapes only: nothing has been measured.</figcaption>
+      <figure class="mist-verdict">
+        <div class="mist-glance">
+          <div><p><b>Above zero</b>Keep it</p><span class="mr-track" aria-hidden="true"><i class="mr-keep" style="left:58%;width:34%"></i></span></div>
+          <div><p><b>Crosses zero</b>No proven effect</p><span class="mr-track" aria-hidden="true"><i class="mr-none" style="left:34%;width:36%"></i></span></div>
+          <div><p><b>Below zero</b>Stop or change it</p><span class="mr-track" aria-hidden="true"><i class="mr-stop" style="left:8%;width:36%"></i></span></div>
+        </div>
+        <figcaption>Messaged minus control, 95% range; the dashed line is zero. Shapes only, no results yet.</figcaption>
       </figure>
 
       <details class="mist-spec">
-      <summary>Supporting metrics, review rhythm and guardrail triggers <span>tables</span></summary>
+      <summary>Other metrics, reading rules and guardrails <span>3 tables</span></summary>
       <div class="mist-spec-body">
       <div class="table-wrap">
         <table class="mist-table">
-          <thead><tr><th scope="col">Stage</th><th scope="col">Supporting metrics</th><th scope="col">Guardrails</th></tr></thead>
+          <thead><tr><th scope="col">Stage</th><th scope="col">Also watch</th><th scope="col">Guardrails</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><span class="mist-code">1</span>Welcome</th><td>Quiz completion; push opt-in rate of app users; code redemption</td><td>Unsubscribe and spam complaint rate</td></tr>
-            <tr><th scope="row"><span class="mist-code">2</span>Browse and cart</th><td>Revenue per entrant; share of recoveries using the C3 code</td><td>Discount cost per recovered order; unsubscribes</td></tr>
-            <tr><th scope="row"><span class="mist-code">3</span>Post-purchase</th><td>Subscription start rate; review rate</td><td>Push opt-out rate</td></tr>
-            <tr><th scope="row"><span class="mist-code">4</span>Win-back</th><td>Revenue per entrant; number sunset at R4</td><td>Spam complaint rate</td></tr>
+            <tr><th scope="row"><span class="mist-code">1</span>Welcome</th><td>Quiz completion, push opt-ins, code use</td><td>Unsubscribes, complaints</td></tr>
+            <tr><th scope="row"><span class="mist-code">2</span>Browse and cart</th><td>Revenue per entrant, C3 code share</td><td>Discount cost per order, unsubscribes</td></tr>
+            <tr><th scope="row"><span class="mist-code">3</span>Post-purchase</th><td>Subscription starts, reviews</td><td>Push opt-outs</td></tr>
+            <tr><th scope="row"><span class="mist-code">4</span>Win-back</th><td>Revenue per entrant, R4 sunsets</td><td>Complaints</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="mist-read">
-        <div>
-          <h3 class="qa-list-h">How results are read</h3>
-          <ul class="ff-prod">
-            <li>Like an A/B test: the gap between messaged and control, with a 95% range. A range that crosses zero means no proven effect.</li>
-            <li>Revenue is read as spend per customer, counting customers who spent nothing, so the stages can be compared in euros.</li>
-            <li>Clicks and orders count; opens don’t, because Apple Mail Privacy Protection inflates them.</li>
-            <li>Before reading a stage, check that both groups have enough customers. A small stage may need several weeks of entrants: see <a href="#test-length">test length</a>.</li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="qa-list-h">Review rhythm</h3>
-          <ol class="steps mist-rhythm">
-            <li><div><strong>Weekly</strong><span>Volume per step, errors, unsubscribes and complaints, checked against the <a href="#guardrails">guardrail triggers</a>.</span></div></li>
-            <li><div><strong>Once a stage has enough entrants</strong><span>Read the main metric; keep, change or stop each step.</span></div></li>
-            <li><div><strong>One change at a time</strong><span>Timing, channel or offer, so the next read shows what caused the change.</span></div></li>
-          </ol>
-        </div>
+      <h3 class="qa-sub mist-sub">Reading rules</h3>
+      <div class="table-wrap">
+        <table class="mist-table mist-rule-table">
+          <thead><tr><th scope="col">Rule</th><th scope="col">How it works</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Control</th><td>5% of customers get no journey messages (Braze Global Control Group). 10% of each journey’s entrants take a control path.</td></tr>
+            <tr><th scope="row">Every week</th><td>Check volume, errors and guardrails.</td></tr>
+            <tr><th scope="row">Main metric</th><td>Read it once both groups are big enough: see <a href="#test-length">test length</a>.</td></tr>
+            <tr><th scope="row">Revenue</th><td>Spend per customer, including those who spent nothing.</td></tr>
+            <tr><th scope="row">Opens</th><td>Not counted; Apple Mail inflates them. Clicks and orders count.</td></tr>
+            <tr><th scope="row">Changes</th><td>One at a time: timing, channel or offer.</td></tr>
+          </tbody>
+        </table>
       </div>
+
       <h3 class="qa-sub mist-sub" id="guardrails">When a guardrail trips</h3>
-      <p class="section-intro">Each guardrail has a trigger and an action, for running flows and for tests. Thresholds are design choices set before launch and checked in the weekly review.</p>
       <div class="table-wrap">
         <table class="mist-table mist-guard">
           <thead><tr><th scope="col">Guardrail</th><th scope="col">Trips when</th><th scope="col">Action</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Spam complaints</th><td>Above 0.1% of delivered emails in any step or test group</td><td>Pause that step or group; check audience and frequency before restarting. Gmail and Yahoo require staying under 0.3%.</td></tr>
-            <tr><th scope="row">Unsubscribes</th><td>A step or test group at twice its 4-week average, or twice the control</td><td>Stop the test group. For a flow step, review copy and timing, then restart it.</td></tr>
-            <tr><th scope="row">Push opt-outs</th><td>Weekly opt-out rate at twice the 4-week average</td><td>Lower push to 2 a week for that flow and move sends away from early morning and late evening.</td></tr>
-            <tr><th scope="row">Full-price repeat orders</th><td>A discount group orders less at full price in the next 60 days than control, with the 95% range below zero</td><td>Don’t roll the discount out, even if it won on orders. Control stays the default.</td></tr>
-            <tr><th scope="row">€35 minimum</th><td>A discount group’s order rate falls below control while its order value rises</td><td>The minimum stops small baskets. Retest with a lower minimum.</td></tr>
-            <tr><th scope="row">C3 code share</th><td>More than half of C3 recoveries use the free-shipping code</td><td>The code may be paying for orders that would come anyway. Test C3 without the code against C3 with it.</td></tr>
+            <tr><th scope="row">Spam complaints</th><td>Above 0.1% of delivered emails</td><td>Pause the step or test group; check audience and frequency. Gmail and Yahoo’s limit is 0.3%.</td></tr>
+            <tr><th scope="row">Unsubscribes</th><td>2× the 4-week average, or 2× control</td><td>Stop the test group, or pause the step and fix copy and timing.</td></tr>
+            <tr><th scope="row">Push opt-outs</th><td>2× the 4-week average</td><td>Cut push to 2 a week in that flow; avoid early and late sends.</td></tr>
+            <tr><th scope="row">Full-price repeat orders</th><td>Discount group below control for 60 days, 95% range below zero</td><td>Don’t roll the discount out, even if it won on orders.</td></tr>
+            <tr><th scope="row">€35 minimum</th><td>Order rate below control while order value rises</td><td>Retest with a lower minimum.</td></tr>
+            <tr><th scope="row">C3 code share</th><td>Over half of C3 recoveries use the code</td><td>Test C3 with and without the code.</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="mist-cap">Thresholds are design choices, set before launch.</p>
       </div>
       </details>
     </div>
@@ -966,10 +929,9 @@ Your cart is saved. Pick up where you left off.
   <a href="#shop"><span class="rail-dot">2</span><span class="rail-label">The shop</span></a>
   <a href="#journey"><span class="rail-dot">3</span><span class="rail-label">Journey map</span></a>
   <a href="#data"><span class="rail-dot">4</span><span class="rail-label">Customer data</span></a>
-  <a href="#channels"><span class="rail-dot">5</span><span class="rail-label">Channel rules</span></a>
-  <a href="#messages"><span class="rail-dot">6</span><span class="rail-label">Messages</span></a>
-  <a href="#measure"><span class="rail-dot">7</span><span class="rail-label">Measurement</span></a>
-  <a href="#ab-test"><span class="rail-dot">8</span><span class="rail-label">A/B test</span></a>
+  <a href="#messages"><span class="rail-dot">5</span><span class="rail-label">Messages</span></a>
+  <a href="#measure"><span class="rail-dot">6</span><span class="rail-label">Measurement</span></a>
+  <a href="#ab-test"><span class="rail-dot">7</span><span class="rail-label">A/B test</span></a>
 </nav>
 
 <a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
