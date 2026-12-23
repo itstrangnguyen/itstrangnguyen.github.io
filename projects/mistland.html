@@ -475,109 +475,97 @@
   <section id="data">
     <div class="wrap">
       <h2>Customer data</h2>
-      <p class="mist-lead">The shop sends what customers do; Braze keeps who they are; each Canvas reads both.</p>
-      <div class="mist-flow">
-        <div>
-          <span class="mf-num">15</span><h3>events from the shop and app</h3>
-          <p>What the customer did</p>
-          <div class="mf-chips"><code>signed_up</code><code>added_to_cart</code><code>checkout_started</code><code>order_placed</code></div>
-        </div>
-        <i aria-hidden="true">→</i>
-        <div>
-          <span class="mf-num">12</span><h3>attributes on the Braze profile</h3>
-          <p>Who the customer is now</p>
-          <div class="mf-chips"><code>brew_method</code><code>cups_per_day</code><code>expected_runout_date</code></div>
-        </div>
-        <i aria-hidden="true">→</i>
-        <div>
-          <span class="mf-num">6</span><h3>Canvases</h3>
-          <p>Events start and end them; attributes pick the content</p>
-          <div class="mf-chips"><code>entry</code><code>exit</code><code>{{ personalization }}</code></div>
-        </div>
-      </div>
-
-      <details class="mist-spec">
-      <summary>Attributes, events, consent and sample payloads <span>tables, JSON, Liquid</span></summary>
-      <div class="mist-spec-body">
+      <p class="mist-lead">Events say what a customer just did; attributes say who they are now.</p>
       <div class="stage mist-data" data-tabs>
         <div class="lens-tabs" role="tablist" aria-label="Customer data">
-          <button type="button" role="tab" data-tab="attrs" aria-selected="true"><span class="part-num">12</span>Profile attributes</button>
+          <button type="button" role="tab" data-tab="attrs" aria-selected="true"><span class="part-num">12</span>Attributes</button>
           <button type="button" role="tab" data-tab="events" aria-selected="false" tabindex="-1"><span class="part-num">15</span>Events</button>
+          <button type="button" role="tab" data-tab="consent" aria-selected="false" tabindex="-1"><span class="part-num">4</span>Consent</button>
         </div>
-        <div role="tabpanel" aria-label="Profile attributes" data-tab-pane="attrs">
+        <div role="tabpanel" aria-label="Attributes" data-tab-pane="attrs">
           <div class="table-wrap">
-            <table class="mist-table">
-              <thead><tr><th scope="col">Attribute</th><th scope="col">Example</th><th scope="col">Used for</th><th scope="col">Braze note</th></tr></thead>
+            <table class="mist-table mist-fields">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Example</th><th scope="col">Used for</th></tr></thead>
               <tbody>
-                <tr><th scope="row"><code>first_name</code></th><td>Lena</td><td>Greeting; fallback “Hallo” (de) or “Hi there” (en)</td><td>Standard attribute</td></tr>
-                <tr><th scope="row"><code>language</code></th><td>de / en</td><td>Message language; fallback de</td><td>Standard attribute</td></tr>
-                <tr><th scope="row"><code>email_subscribe</code></th><td>opted_in</td><td>Email consent after double opt-in</td><td>Standard state: opted_in / subscribed / unsubscribed</td></tr>
-                <tr><th scope="row"><code>push_subscribe</code> + push enabled</th><td>opted_in, true</td><td>Push only goes to users with both</td><td>Standard state + valid push token</td></tr>
-                <tr><th scope="row"><code>app_installed</code></th><td>true</td><td>Branch: app user or not</td><td>Custom attribute</td></tr>
-                <tr><th scope="row"><code>brew_method</code></th><td>filter</td><td>Product picks in messages; fallback: the 3 bestsellers, and a general brewing guide in P1</td><td>Custom attribute, from the quiz</td></tr>
-                <tr><th scope="row"><code>cups_per_day</code></th><td>2</td><td>Reorder rule; fallback 2</td><td>Custom attribute, from the quiz</td></tr>
-                <tr><th scope="row"><code>orders_count</code></th><td>1</td><td>Customer type, stage entry</td><td>Custom attribute, updated by the shop</td></tr>
-                <tr><th scope="row"><code>last_order_date</code></th><td>2026-11-20</td><td>Win-back timing</td><td>Custom attribute (date)</td></tr>
-                <tr><th scope="row"><code>last_order_grams</code></th><td>1000</td><td>Reorder rule</td><td>Custom attribute</td></tr>
-                <tr><th scope="row"><code>expected_runout_date</code></th><td>2026-12-23</td><td>Reorder reminder</td><td>Custom attribute, set by the shop at each order</td></tr>
-                <tr><th scope="row"><code>subscription_status</code></th><td>none / active / paused / cancelled</td><td>Who gets subscription offers; paused counts as a subscriber</td><td>Custom attribute</td></tr>
+                <tr class="mist-group"><th colspan="3" scope="rowgroup">Braze standard</th></tr>
+                <tr><th scope="row"><code>first_name</code></th><td>Lena</td><td>Greeting; default “Hallo” or “Hi there”</td></tr>
+                <tr><th scope="row"><code>language</code></th><td>de</td><td>German or English; default German</td></tr>
+                <tr><th scope="row"><code>email_subscribe</code></th><td>opted_in</td><td>Who can get marketing email</td></tr>
+                <tr><th scope="row"><code>push_subscribe</code></th><td>opted_in</td><td>Who can get push, if it’s on for the phone</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="mist-group"><th colspan="3" scope="rowgroup">Custom, from the quiz</th></tr>
+                <tr><th scope="row"><code>brew_method</code></th><td>filter</td><td>Product picks; default: 3 bestsellers</td></tr>
+                <tr><th scope="row"><code>cups_per_day</code></th><td>2</td><td>Reorder date; default 2</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="mist-group"><th colspan="3" scope="rowgroup">Custom, from the shop and app</th></tr>
+                <tr><th scope="row"><code>app_installed</code></th><td>true</td><td>App or email path</td></tr>
+                <tr><th scope="row"><code>orders_count</code></th><td>1</td><td>Customer type, stage entry</td></tr>
+                <tr><th scope="row"><code>last_order_date</code></th><td>2026-11-20</td><td>Win-back timing</td></tr>
+                <tr><th scope="row"><code>last_order_grams</code></th><td>1000</td><td>Reorder date</td></tr>
+                <tr><th scope="row"><code>expected_runout_date</code></th><td>2026-12-23</td><td>Reorder reminder; the shop calculates it at each order</td></tr>
+                <tr><th scope="row"><code>subscription_status</code></th><td>active</td><td>Who gets subscription offers; active and paused don’t</td></tr>
               </tbody>
             </table>
           </div>
         </div>
         <div role="tabpanel" aria-label="Events" data-tab-pane="events" hidden>
           <div class="table-wrap">
-            <table class="mist-table">
-              <thead><tr><th scope="col">Event</th><th scope="col">Key properties</th><th scope="col">Role in the journey</th></tr></thead>
+            <table class="mist-table mist-fields">
+              <thead><tr><th scope="col">Event</th><th scope="col">Properties</th><th scope="col">What it does</th></tr></thead>
               <tbody>
-                <tr><th scope="row"><code>signed_up</code></th><td>source (pop-up, checkout, app)</td><td>Starts the welcome stage</td></tr>
-                <tr><th scope="row"><code>email_confirmed</code></th><td>–</td><td>Double opt-in done; unlocks marketing email</td></tr>
+                <tr class="mist-group"><th colspan="3" scope="rowgroup">Sign-up and consent</th></tr>
+                <tr><th scope="row"><code>signed_up</code></th><td>source</td><td>Starts Welcome</td></tr>
+                <tr><th scope="row"><code>email_confirmed</code></th><td>–</td><td>Unlocks marketing email</td></tr>
                 <tr><th scope="row"><code>quiz_completed</code></th><td>brew_method, cups_per_day</td><td>Personalizes product picks</td></tr>
-                <tr><th scope="row"><code>app_installed</code></th><td>platform</td><td>Moves the customer to app-first messages</td></tr>
+                <tr><th scope="row"><code>app_installed</code></th><td>platform</td><td>Switches to app-first messages</td></tr>
                 <tr><th scope="row"><code>push_permission_granted</code></th><td>–</td><td>Unlocks push</td></tr>
-                <tr><th scope="row"><code>product_viewed</code></th><td>product_id, category</td><td>Starts browse abandonment</td></tr>
-                <tr><th scope="row"><code>added_to_cart</code></th><td>product_id, cart_value</td><td>Starts cart abandonment</td></tr>
-                <tr><th scope="row"><code>checkout_started</code></th><td>cart_value</td><td>Upgrades browse or cart to checkout abandonment</td></tr>
-                <tr><th scope="row"><code>order_placed</code></th><td>order_id, value, grams, items</td><td>Ends abandonment flows; starts post-purchase</td></tr>
-                <tr><th scope="row"><code>order_delivered</code></th><td>order_id</td><td>Times the review and tips messages</td></tr>
+                <tr><th scope="row"><code>unsubscribed</code></th><td>–</td><td>Stops email; push may continue</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="mist-group"><th colspan="3" scope="rowgroup">Browse and cart</th></tr>
+                <tr><th scope="row"><code>product_viewed</code></th><td>product_id, category</td><td>Starts the browse flow</td></tr>
+                <tr><th scope="row"><code>added_to_cart</code></th><td>product_id, cart_value</td><td>Starts the cart flow</td></tr>
+                <tr><th scope="row"><code>checkout_started</code></th><td>cart_value, items</td><td>Starts the checkout flow, ends the other two</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="mist-group"><th colspan="3" scope="rowgroup">Orders and subscription</th></tr>
+                <tr><th scope="row"><code>order_placed</code></th><td>order_id, value, grams</td><td>Ends abandonment flows, starts Post-purchase</td></tr>
+                <tr><th scope="row"><code>order_delivered</code></th><td>order_id</td><td>Times the tips and review messages</td></tr>
                 <tr><th scope="row"><code>review_submitted</code></th><td>rating</td><td>Ends the review ask</td></tr>
-                <tr><th scope="row"><code>subscription_started</code> / <code>paused</code> / <code>cancelled</code></th><td>interval</td><td>Ends subscription offers; starts the save flow on cancel</td></tr>
-                <tr><th scope="row"><code>unsubscribed</code> (email)</th><td>–</td><td>Stops email steps; push may continue</td></tr>
+                <tr><th scope="row"><code>subscription_started</code></th><td>interval</td><td>Ends subscription offers</td></tr>
+                <tr><th scope="row"><code>subscription_paused</code></th><td>interval</td><td>Still a subscriber: no offers</td></tr>
+                <tr><th scope="row"><code>subscription_cancelled</code></th><td>interval</td><td>Sends one save message</td></tr>
               </tbody>
             </table>
           </div>
+          <p class="mist-cap"><code>order_placed</code> is a Braze purchase, one per product, so revenue shows in reports. The rest are custom events.</p>
         </div>
-        <div class="mist-braze">
-          <p class="label">Braze notes</p>
-          <ul class="mist-notes">
-            <li><code>order_placed</code> is sent as a Braze purchase event, one per product, so revenue shows in Canvas reports.</li>
-            <li>The other events are custom events with properties. Canvas uses them as entry triggers (action-based delivery) and as exit criteria.</li>
-            <li>The shop, not Braze, calculates <code>expected_runout_date</code> and sends it as an attribute. Braze only reads it.</li>
-          </ul>
+        <div role="tabpanel" aria-label="Consent" data-tab-pane="consent" id="consent" hidden>
+          <div class="table-wrap">
+            <table class="mist-table mist-fields">
+              <thead><tr><th scope="col">Channel</th><th scope="col">Reaches</th><th scope="col">Consent</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Email</th><td>Opted-in addresses</td><td>Double opt-in; for buyers, possibly §7(3) UWG</td></tr>
+                <tr><th scope="row">Push</th><td>Opted-in phones with push on</td><td>Phone permission, after an in-app explainer</td></tr>
+                <tr><th scope="row">In-app</th><td>Anyone with the app open</td><td>None assumed; to confirm for promotions</td></tr>
+                <tr><th scope="row">Sign-up form</th><td>Web visitors, not signed in</td><td>Collects it; starts double opt-in</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mist-cap">Design assumptions for Germany; Compliance confirms them before launch.</p>
         </div>
       </div>
 
-      <h3 class="qa-sub mist-sub" id="consent">Consent per channel</h3>
-      <div class="table-wrap">
-        <table class="mist-table mist-consent">
-          <thead><tr><th scope="col">Channel</th><th scope="col">Reaches</th><th scope="col">Consent</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Email</th><td><code>email_subscribe</code> = opted_in</td><td>Double opt-in; for buyers, possibly §7(3) UWG</td></tr>
-            <tr><th scope="row">Push</th><td><code>push_subscribe</code> = opted_in, push enabled</td><td>Phone permission, after an in-app explainer</td></tr>
-            <tr><th scope="row">In-app</th><td>App users with the app open</td><td>None assumed; to confirm for promotions</td></tr>
-            <tr><th scope="row">Sign-up form</th><td>Web visitors, not signed in</td><td>Collects it; starts double opt-in</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="mist-cap">Design assumptions for Germany; Compliance confirms them before launch.</p>
-
-      <!-- Copy-ready build artifacts: sample payloads and one eligibility rule -->
-      <h3 class="qa-sub mist-sub" id="build-artifacts">Build artifacts</h3>
-      <p class="section-intro">What the shop would send to Braze, and how C3 decides on its offer. These are written to the Braze formats but not run in a live workspace; IDs, dates and amounts are examples.</p>
+      <details class="mist-spec" id="build-artifacts">
+      <summary>Sample payloads and the C3 offer rule <span>JSON, Liquid</span></summary>
+      <div class="mist-spec-body">
+      <p class="mist-cap mist-cap-top">Written to Braze formats, not run in a live workspace. IDs, dates and amounts are examples.</p>
       <div class="mist-artifacts">
         <div class="mist-artifact">
           <p class="label">1 · <code>order_placed</code>, sent as a purchase</p>
-          <p class="mist-artifact-note">One <code>/users/track</code> call per order: the attributes the reorder rule needs, plus one purchase per product.</p>
+          <p class="mist-artifact-note">One <code>/users/track</code> call per order.</p>
 <pre class="prompt mist-json"><code>{
   "attributes": [{
     "external_id": "cust_48213",
@@ -600,11 +588,11 @@
     }
   }]
 }</code></pre>
-          <p class="mist-artifact-note">1,000 g ÷ (15 g × 2 cups) = 33 days, so the run-out date is 23 December and P3 goes out on 20 December.</p>
+          <p class="mist-artifact-note">1,000 g ÷ (15 g × 2 cups) = 33 days: runs out 23 December, P3 goes out 20 December.</p>
         </div>
         <div class="mist-artifact">
           <p class="label">2 · <code>checkout_started</code>, a custom event</p>
-          <p class="mist-artifact-note">Starts the checkout flow, the highest of the three abandonment flows.</p>
+          <p class="mist-artifact-note">Starts the checkout flow.</p>
 <pre class="prompt mist-json"><code>{
   "events": [{
     "external_id": "cust_48213",
@@ -617,7 +605,7 @@
   }]
 }</code></pre>
           <p class="label mist-artifact-h">3 · C3 eligibility, in the message (Liquid)</p>
-          <p class="mist-artifact-note">C3 asks the shop for the current cart at send time, then runs the two checks in order: under €35 first, then no discount in 30 days.</p>
+          <p class="mist-artifact-note">Checks the live cart at send time: under €35, and no discount in 30 days.</p>
 <pre class="prompt mist-json"><code>{% connected_content https://shop.mistland.example/api/cart/{{${user_id}}} :save cart :retry %}
 {% if cart.items == 0 %}{% abort_message('cart already ordered or emptied') %}{% endif %}
 
@@ -633,10 +621,7 @@ Your cart is saved. Pick up where you left off.
 {% endif %}</code></pre>
         </div>
       </div>
-      <ul class="mist-notes mist-notes-after">
-        <li><code>abort_message</code> skips the send if the cart was ordered or emptied in the meantime, so the message never shows an empty cart.</li>
-        <li>The 30-day check lives in the shop, which knows every discount used, so no extra Braze attribute is needed. <code>c3_free_shipping</code> is a promotion code list of single-use codes.</li>
-      </ul>
+      <p class="mist-cap"><code>abort_message</code> skips the send if the cart is empty or ordered. The shop tracks the 30-day limit; <code>c3_free_shipping</code> is a list of single-use codes.</p>
       </div>
       </details>
 

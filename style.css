@@ -1923,7 +1923,7 @@ button.qa-tab[aria-selected="true"]{color:var(--accent);border-color:color-mix(i
 
 /* Tables: row headers in white, step codes as small pills, inline code in the accent */
 .mist-table th[scope="row"]{font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);}
-.mist-table code,.mist-eeg code,.mist-notes code,.section-intro code{font-family:var(--mono);font-size:.86em;color:var(--accent);}
+.mist-table code,.mist-eeg code,.mist-notes code,.mist-cap code,.section-intro code{font-family:var(--mono);font-size:.86em;color:var(--accent);}
 .mist-table th[scope="row"] code{font-size:13.5px;}
 .mist-code{display:inline-block;min-width:38px;margin:0 10px 0 0;padding:1px 8px;border-radius:100px;text-align:center;
   background:color-mix(in srgb, var(--brand) 32%, var(--surface-2));color:var(--accent);font-family:var(--mono);font-size:12.5px;font-weight:600;}
@@ -2000,13 +2000,10 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
 .mist-notes{margin:0;padding-left:20px;font-size:15px;color:var(--ink-2);}
 .mist-notes li{margin:4px 0;}
 .mist-notes li::marker{color:var(--accent);}
-.mist-notes-after{margin-top:16px;}
 
-/* Customer data: two tabs on a stage, Braze notes below */
+/* Customer data: tabs on a stage */
 .mist-data .lens-tabs{margin-bottom:22px;}
 .mist-data .part-num{min-width:30px;}
-.mist-braze{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);}
-.mist-braze .label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;}
 
 .mist-sub{margin-bottom:18px;}
 .mist-prio{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px !important;}
@@ -2043,7 +2040,6 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
   .mist-stage .lens-tabs,.mist-data .lens-tabs{position:relative;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;}
   .mist-stage .lens-tabs::-webkit-scrollbar{display:none;}
   .mist-stage .lens-tabs button,.mist-data .lens-tabs button{flex:0 0 auto;white-space:nowrap;}
-  .mist-data .lens-tabs .part-num{display:inline-grid;}
   .mist-seg legend{float:none;width:100%;margin-bottom:4px;}
 }
 @media (max-width:420px){ .mist-arc{grid-template-columns:minmax(0,1fr);} }
@@ -2222,15 +2218,6 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
 .mist-tl .is-end .tl-dot{background:var(--surface-2);border:2px solid var(--ink-3);}
 .mist-tl .is-end b{color:var(--ink-2);font-weight:500;}
 
-/* Data: shop -> Braze -> Canvas flow */
-.mist-flow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch;margin:0 0 8px;}
-.mist-flow > div{padding:20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);}
-.mist-flow > i{display:grid;place-items:center;color:var(--accent);font-style:normal;font-size:22px;}
-.mist-flow .mf-num{display:block;font-size:34px;font-weight:600;line-height:1.1;color:var(--ink);}
-.mist-flow h3{margin:2px 0 10px;font-size:16px;}
-.mist-flow p{margin:0 0 10px;font-size:14px;color:var(--ink-3);}
-.mf-chips{display:flex;flex-wrap:wrap;gap:6px;}
-.mf-chips code{padding:3px 8px;border-radius:8px;background:var(--surface-2);font-family:var(--mono);font-size:12px;color:var(--accent);}
 
 /* Channels and rules at a glance */
 
@@ -2246,8 +2233,6 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
   .mist-products{grid-template-columns:repeat(3,minmax(0,1fr));}
 }
 @media (max-width:760px){
-  .mist-flow{grid-template-columns:minmax(0,1fr);}
-  .mist-flow > i{height:32px;transform:rotate(90deg);}
   /* Timeline turns vertical */
   .mist-tl{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;}
   .mist-tl li{display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:14px;row-gap:3px;padding:0 0 16px;}
@@ -2312,11 +2297,28 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
   .mist-verdict .mist-glance > div{grid-template-columns:130px minmax(0,1fr);gap:16px;}
 }
 .mist-limits{margin-bottom:0;}
-@media (max-width:760px){ .mist-consent{min-width:540px;} }
 /* Mistland, A/B test: facts strip under the three groups */
 .mist-ab-facts{margin-top:12px;}
 @media (max-width:760px){
   .mist-arm{padding:14px 12px;}
   .mist-offer{font-size:20px;}
   .mist-ab-table{min-width:560px;}
+}
+/* Mistland, customer data: grouped field tables, same column widths in every tab */
+.mist-fields{table-layout:fixed;width:100%;}
+.mist-fields thead th:first-child{width:30%;}
+.mist-fields thead th:nth-child(2){width:27%;}
+.mist-fields td,.mist-fields tbody th{padding-top:9px;padding-bottom:9px;}
+.mist-fields .mist-group th{padding-top:14px;padding-bottom:6px;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-3);}
+.mist-cap-top{margin:0 0 14px;}
+.mist-fields tbody tr:last-child > *{border-bottom:0;}
+@media (min-width:761px){ .mist-fields tbody + tbody .mist-group th{border-top:1px solid var(--line);} }
+@media (max-width:760px){
+  .mist-data .mist-fields,.mist-data .mist-fields tbody{display:block;min-width:0;}
+  .mist-data .mist-fields thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .mist-data .mist-fields tbody tr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:10px 14px;border-bottom:1px solid var(--line);}
+  .mist-data .mist-fields tbody:last-child tr:last-child{border-bottom:0;}
+  .mist-data .mist-fields tbody tr > *{width:auto;min-width:0;padding:0;border:0;}
+  .mist-data .mist-fields td:nth-child(2){font-size:13.5px;color:var(--ink-3);}
+  .mist-data .mist-fields td:last-child{flex:0 0 100%;}
 }
