@@ -1923,12 +1923,11 @@ button.qa-tab[aria-selected="true"]{color:var(--accent);border-color:color-mix(i
 
 /* Tables: row headers in white, step codes as small pills, inline code in the accent */
 .mist-table th[scope="row"]{font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);}
-.mist-table code,.mist-eeg code,.mist-notes code,.mist-cap code,.section-intro code{font-family:var(--mono);font-size:.86em;color:var(--accent);}
+.mist-table code,.mist-cap code,.section-intro code{font-family:var(--mono);font-size:.86em;color:var(--accent);}
 .mist-table th[scope="row"] code{font-size:13.5px;}
 .mist-code{display:inline-block;min-width:38px;margin:0 10px 0 0;padding:1px 8px;border-radius:100px;text-align:center;
   background:color-mix(in srgb, var(--brand) 32%, var(--surface-2));color:var(--accent);font-family:var(--mono);font-size:12.5px;font-weight:600;}
 .mist-table td b{color:var(--ink);font-weight:600;}
-.mist-steps th[scope="row"]{white-space:nowrap;}
 .mist-cap{margin:10px 0 0;font-size:14px;color:var(--ink-3);}
 .mist-shop-boxes{margin-top:28px;}
 .mist-types{margin:0;}
@@ -1974,7 +1973,7 @@ button.qa-tab[aria-selected="true"]{color:var(--accent);border-color:color-mix(i
 /* Journey map: the diagram (SVG, viewBox 990 wide) on the stage, stage tabs below it */
 .mist-stage{padding-top:22px;}
 .mist-stage .lens-hint svg,.mist-data .lens-hint svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margin:0 0 26px;font-family:var(--sans);}
+svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margin:0 0 18px;font-family:var(--sans);}
 .mj rect{fill:var(--surface-2);stroke:var(--line);stroke-width:1.2;transition:stroke .15s ease, fill .15s ease;}
 .mj-static rect{fill:var(--bg);stroke:var(--ink-3);stroke-dasharray:4 3;}
 .mj-goal rect{fill:color-mix(in srgb, var(--accent) 14%, var(--surface));stroke:var(--accent);stroke-width:2;}
@@ -1990,26 +1989,13 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
 .mj-lbl-start{text-anchor:start;}
 .mist-stage .lens-tabs{margin-bottom:24px;}
 .mist-pane > * + *{margin-top:18px;}
-/* Entry, exit and goal of a stage in one strip */
-.mist-eeg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);}
-.mist-eeg > div{padding:14px 18px;border-left:1px solid var(--line);}
-.mist-eeg > div:first-child{border-left:0;}
-.mist-eeg dt{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
-.mist-eeg dd{margin:0;font-size:15px;line-height:1.5;color:var(--ink);}
 .mist-stage .table-wrap,.mist-data .table-wrap{background:var(--bg);}
-.mist-notes{margin:0;padding-left:20px;font-size:15px;color:var(--ink-2);}
-.mist-notes li{margin:4px 0;}
-.mist-notes li::marker{color:var(--accent);}
 
 /* Customer data: tabs on a stage */
 .mist-data .lens-tabs{margin-bottom:22px;}
 .mist-data .part-num{min-width:30px;}
 
 .mist-sub{margin-bottom:18px;}
-.mist-prio{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px !important;}
-.mist-prio span{padding:3px 11px;border-radius:100px;font-size:13px;font-weight:600;background:var(--surface-2);color:var(--ink);}
-.mist-prio span:first-child{background:color-mix(in srgb, var(--brand) 40%, var(--surface-2));color:var(--accent);}
-.mist-prio i{font-style:normal;color:var(--ink-3);}
 
 
 /* A/B test: three equal groups side by side */
@@ -2034,9 +2020,6 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
   .art-mist .mm-h{font-size:15px;}
   .art-mist .mm-body{padding:12px 12px 14px;}
   .mist-runout{padding:22px 18px;}
-  .mist-eeg{grid-template-columns:1fr;}
-  .mist-eeg > div{border-left:0;border-top:1px solid var(--line);}
-  .mist-eeg > div:first-child{border-top:0;}
   .mist-stage .lens-tabs,.mist-data .lens-tabs{position:relative;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;}
   .mist-stage .lens-tabs::-webkit-scrollbar{display:none;}
   .mist-stage .lens-tabs button,.mist-data .lens-tabs button{flex:0 0 auto;white-space:nowrap;}
@@ -2168,11 +2151,8 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
 .mist-artifact-note code{font-family:var(--mono);font-size:.88em;color:var(--accent);}
 .mist-json{margin:8px 0 12px;font-size:12.5px;line-height:1.6;white-space:pre;overflow-x:auto;color:var(--ink);}
 .mist-json code{font-family:inherit;}
-/* Canvas logic: the preemption chips above the table */
-.mist-preempt{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:24px 0 16px;}
-.mist-preempt .mist-prio{margin:0 !important;}
-.mist-preempt p:not(.mist-prio){margin:0;font-size:14.5px;color:var(--ink-2);}
-.mist-preempt code,.mist-canvas code,.mist-guard code{font-family:var(--mono);font-size:.86em;color:var(--accent);}
+/* Entry and exits, guardrails */
+.mist-canvas code,.mist-guard code{font-family:var(--mono);font-size:.86em;color:var(--accent);}
 .mist-canvas th[scope="row"]{white-space:nowrap;}
 .mist-guard th[scope="row"]{white-space:nowrap;}
 /* Messages grouped by stage: the count after each tab name */
@@ -2296,7 +2276,6 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
   .mist-verdict .mist-glance{grid-template-columns:minmax(0,1fr);}
   .mist-verdict .mist-glance > div{grid-template-columns:130px minmax(0,1fr);gap:16px;}
 }
-.mist-limits{margin-bottom:0;}
 /* Mistland, A/B test: facts strip under the three groups */
 .mist-ab-facts{margin-top:12px;}
 @media (max-width:760px){
@@ -2321,4 +2300,19 @@ svg.mj{display:block;width:100%;min-width:820px;max-width:none;height:auto;margi
   .mist-data .mist-fields tbody tr > *{width:auto;min-width:0;padding:0;border:0;}
   .mist-data .mist-fields td:nth-child(2){font-size:13.5px;color:var(--ink-3);}
   .mist-data .mist-fields td:last-child{flex:0 0 100%;}
+}
+/* Mistland, journey: step tables with the same columns in every stage */
+.mist-steps{table-layout:fixed;width:100%;}
+.mist-steps thead th:first-child{width:27%;}
+.mist-steps thead th:nth-child(2),.mist-steps thead th:nth-child(3){width:21%;}
+.mist-steps td,.mist-steps tbody th,.mist-canvas td,.mist-canvas tbody th,.mist-edge td,.mist-edge tbody th{padding-top:9px;padding-bottom:9px;}
+@media (max-width:760px){
+  .mist-stage .mist-steps,.mist-stage .mist-steps tbody{display:block;min-width:0;}
+  .mist-stage .mist-steps thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .mist-stage .mist-steps tbody tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line);}
+  .mist-stage .mist-steps tbody tr:last-child{border-bottom:0;}
+  .mist-stage .mist-steps tbody tr > *{display:block;width:auto;min-width:0;padding:0;border:0;}
+  .mist-stage .mist-steps td:nth-child(2),.mist-stage .mist-steps td:nth-child(3){display:inline;font-size:13.5px;color:var(--ink-3);}
+  .mist-stage .mist-steps td:nth-child(3)::before{content:" · ";}
+  .mist-stage .mist-steps th[scope="row"]{margin-bottom:4px;}
 }
